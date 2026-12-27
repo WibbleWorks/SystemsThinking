@@ -69,6 +69,16 @@ Each level includes a nano-project with business and technical evidence routes. 
 
 `docs/curriculum/shared-case-packs.md` and `docs/curriculum/assessment-framework.md` are local copies so this repository does not depend on a parent workspace or sibling checkout. The Context Engineering repository has its own copies. Changes to common rules or case facts should be reviewed deliberately for cross-course consistency rather than assumed to synchronise automatically.
 
+## Existing course implementation reference
+
+Review of the existing GenAI, PBAC, and Quantum projects identified reusable patterns and known pitfalls:
+
+- **PBAC** is the strongest general-purpose static-shell reference: search, notes, glossary, multiple quiz types, PWA, validation, and accessibility tests.
+- **Quantum** provides the better pass-only lesson-completion behavior and all-lesson progress denominator.
+- **GenAI** provides JSON-authoring, code-block action, and capstone presentation patterns that may be borrowed selectively.
+
+Do not clone any course unchanged. Centralise prerequisite enforcement in the lesson controller rather than relying on sidebar locking; calculate progress against all lessons; use unique localStorage, export, service-worker, and optional cloud-sync namespaces; replace domain-specific tests and branding; and prevent the completion-logic and documentation drift found in the existing projects.
+
 ## Deferred implementation decisions
 
 - Visual design and interactive lab technology.
