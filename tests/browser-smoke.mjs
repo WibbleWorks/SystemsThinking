@@ -224,7 +224,6 @@ try {
   await page.locator('#proposal-revision-log').fill('Fixture revision log recording responses, decisions, and unresolved disagreements');
   await page.locator('#proposal-reviewer-name').fill('Fixture Reviewer (test data)');
   await page.locator('#proposal-reviewer-role').fill('Automated fixture metadata; not independent human review');
-  await page.locator('#proposal-reviewed-at').evaluate((input) => { input.value = new Date().toISOString(); });
   await page.locator('#proposal-local-attestation').check();
   await page.locator('#proposal-review-save').click();
   await page.waitForFunction(() => /Local approved proposal review recorded/.test(document.querySelector('#status-message').textContent));

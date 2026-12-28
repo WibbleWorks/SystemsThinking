@@ -129,6 +129,42 @@ test('passing a lesson unlocks next pagination without reload', async () => {
   }
 });
 
+test('Lesson 13 negative calculation answers pass native form validation and evaluate cleanly', async () => {
+  const id = 'ST-301-13';
+  const completed = lessons.slice(0, lessons.findIndex((lesson) => lesson.id === id)).map((lesson) => lesson.id);
+  const { context, page } = await openPage({ id, completed });
+  try {
+    const result = await page.evaluate(() => {
+      const lesson = window.SystemsCourse.lessons.find((item) => item.id === 'ST-301-13');
+      const data = lesson.lab.data;
+      for (const decision of data.decisions ?? []) {
+        const field = document.getElementById(`ST-301-13-${decision.id}`);
+        field.value = decision.expected;
+        field.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      for (const calculation of data.calculations ?? []) {
+        const field = document.getElementById(`ST-301-13-${calculation.id}`);
+        field.value = String(calculation.answer);
+        field.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      for (const fieldData of data.fields ?? []) {
+        const field = document.getElementById(`ST-301-13-${fieldData.id}`);
+        field.value = 'Scenario comparison with explicit assumptions, sensitivity, downside, reversibility, and decision owner evidence for each option';
+        field.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      return { valid: document.querySelector('#lab-root form.lab-form').checkValidity() };
+    });
+    assert.equal(result.valid, true, 'authored negative answers must be valid native form inputs');
+    await page.locator('#lab-root form.lab-form button[type="submit"]').click();
+    await page.waitForFunction(() => document.querySelector('#lab-root .lab-output').textContent.includes('Checked:'));
+    const output = await page.locator('#lab-root .lab-output').textContent();
+    assert.match(output, /Issues: none/);
+    assert.equal(await page.locator('#lab-root .lab-output').evaluate((element) => element.classList.contains('warning')), false);
+  } finally {
+    await context.close();
+  }
+});
+
 test('default first lesson reflows at 320px including the case selector', async () => {
   const { context, page } = await openPage({ width: 320 });
   try {

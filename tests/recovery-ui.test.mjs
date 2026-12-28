@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 import { startServer } from './server-helper.mjs';
@@ -64,7 +65,27 @@ try {
   assert.equal(afterFailedImport.exportDisabled, true, 'A failed import while read-only must not unlock Export');
   assert.equal(afterFailedImport.original, '{invalid-json', 'A failed import must not mutate stored invalid data');
   await page.evaluate(() => { Storage.prototype.setItem = window.__originalSetItem; });
-  console.log('Recovery UI smoke passed: invalid storage is preserved and read-only saves are rejected.');
+  assert.equal(await page.locator('#download-original-button').isVisible(), true);
+  assert.equal(await page.locator('#reset-progress-button').isVisible(), true);
+  const downloadPromise = page.waitForEvent('download');
+  await page.locator('#download-original-button').click();
+  const download = await downloadPromise;
+  assert.match(await download.path().then((file) => readFileSync(file, 'utf8')), /invalid-json/);
+  page.once('dialog', (dialog) => dialog.accept());
+  await page.locator('#reset-progress-button').click();
+  await page.waitForFunction(() => /Local progress was reset/i.test(document.querySelector('#status-message').textContent));
+  const resetState = await page.evaluate(() => ({
+    original: localStorage.getItem('systemsThinkingCourseProgress'),
+    backup: localStorage.getItem('systemsThinkingCourseProgress:invalid-backup'),
+    exportDisabled: document.querySelector('#export-button').disabled,
+  }));
+  assert.equal(resetState.backup, null);
+  const resetProgress = JSON.parse(resetState.original);
+  assert.deepEqual(resetProgress.completedLessons, []);
+  assert.equal(resetProgress.notes['ST-101-01'], undefined);
+  assert.equal(resetState.exportDisabled, false);
+  assert.equal(await page.locator('#download-original-button').isVisible(), false);
+  console.log('Recovery UI smoke passed: invalid storage is preserved, downloadable, resettable, and read-only saves are rejected.');
 } finally {
   await browser.close();
   await server.close();

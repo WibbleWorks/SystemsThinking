@@ -16,6 +16,7 @@ import {
   recordQuizAttempt,
   recordCapstoneResult as recordIndependentCapstone,
   saveProgress,
+  STORAGE_KEY,
 } from './js/progress.js';
 import { createNavigator, getAdjacentLessons, isLessonRouteHash, parseLessonHash } from './js/navigation.js';
 import { certificateEligible, createCertificateModel, renderCertificate, reviewScheduled } from './js/study-tools.js';
@@ -26,10 +27,12 @@ const lessons = flattenLessons(course);
 const questionLessonById = new Map(lessons.flatMap((lesson) => (lesson.quiz?.questions ?? []).map((question) => [question.id, lesson])));
 const authoritativeQuestionIds = new Set(questionLessonById.keys());
 const extensions = { quiz: null, lab: null, capstone: null };
-const loadedProgress = loadProgressResult(localStorage, lessons, course.capstone, course.nanoProjects);
+let loadedProgress = loadProgressResult(localStorage, lessons, course.capstone, course.nanoProjects);
 let progress = loadedProgress.progress;
 let progressReadOnly = Boolean(loadedProgress.error);
 let currentLessonId = null;
+let lastPersistedRaw = null;
+try { lastPersistedRaw = localStorage.getItem(STORAGE_KEY); } catch { lastPersistedRaw = null; }
 
 const byId = (id) => document.getElementById(id);
 const elements = {
@@ -70,6 +73,8 @@ const elements = {
   menu: byId('menu-toggle'),
   certificate: byId('certificate-button'),
   export: byId('export-button'),
+  downloadOriginal: byId('download-original-button'),
+  resetProgress: byId('reset-progress-button'),
 };
 
 function setStatus(message, isError = false) {
@@ -77,13 +82,21 @@ function setStatus(message, isError = false) {
   elements.status.classList.toggle('error', isError);
 }
 
+function setRecoveryControls(readOnly) {
+  elements.downloadOriginal.hidden = !readOnly;
+  elements.resetProgress.hidden = !readOnly;
+}
+
 if (progressReadOnly) {
   const backupMessage = loadedProgress.backupError
     ? 'The invalid original remains in storage, but the backup could not be written.'
     : 'The original data was backed up.';
-  setStatus(`Stored progress could not be validated. ${backupMessage} Progress is read-only; import a valid backup to continue.`, true);
+  setStatus(`Stored progress could not be validated. ${backupMessage} Progress is read-only; import a valid backup to continue, download the original data, or reset local progress.`, true);
   elements.export.disabled = true;
   elements.export.textContent = 'Export unavailable';
+  setRecoveryControls(true);
+} else {
+  setRecoveryControls(false);
 }
 
 function updateProgress() {
@@ -109,14 +122,29 @@ function persist(next = null) {
     return false;
   }
   const candidate = next ?? progress;
+  let storedRaw;
+  try {
+    storedRaw = localStorage.getItem(STORAGE_KEY);
+  } catch (error) {
+    lastPersistError = error;
+    setStatus(`Progress could not be saved: ${error.message}`, true);
+    return false;
+  }
+  if (storedRaw !== lastPersistedRaw) {
+    syncFromStorage(storedRaw);
+    setStatus('Progress changed in another tab; loaded the latest saved progress. Please retry your change.', true);
+    return false;
+  }
   try {
     const clean = normaliseProgress(candidate, lessons, {
       requirePassingAttempts: true,
       capstone: course.capstone,
       nanoProjects: course.nanoProjects,
     });
+    const serialized = JSON.stringify(clean);
     saveProgress(localStorage, clean);
     progress = clean;
+    lastPersistedRaw = serialized;
   } catch (error) {
     lastPersistError = error;
     setStatus(`Progress could not be saved: ${error.message}`, true);
@@ -124,6 +152,26 @@ function persist(next = null) {
   }
   updateProgress();
   return true;
+}
+
+function syncFromStorage() {
+  loadedProgress = loadProgressResult(localStorage, lessons, course.capstone, course.nanoProjects);
+  progress = loadedProgress.progress;
+  progressReadOnly = Boolean(loadedProgress.error);
+  try { lastPersistedRaw = localStorage.getItem(STORAGE_KEY); } catch { lastPersistedRaw = null; }
+  if (progressReadOnly) {
+    elements.export.disabled = true;
+    elements.export.textContent = 'Export unavailable';
+    setRecoveryControls(true);
+  } else {
+    elements.export.disabled = false;
+    elements.export.textContent = 'Export';
+    setRecoveryControls(false);
+  }
+  applyTheme();
+  renderSidebar();
+  updateProgress();
+  if (currentLessonId) renderLesson(currentLessonId, { persistState: false });
 }
 
 function canAccess(id) {
@@ -161,7 +209,7 @@ function renderSidebar() {
       button.append(
         makeElement('span', 'lesson-number', String(lesson.number).padStart(2, '0')),
         makeElement('span', 'lesson-link-title', lesson.title),
-        makeElement('span', 'lesson-state', lesson.id === 'ST-PHD-30' ? (complete ? 'Review recorded' : accessible ? 'Review required' : 'Locked') : complete ? 'Passed' : accessible ? 'Open' : 'Locked'),
+        makeElement('span', 'lesson-state', lesson.id === 'ST-PHD-30' ? (progress.capstoneResult ? 'Review recorded' : accessible ? 'Review required' : 'Locked') : complete ? 'Passed' : accessible ? 'Open' : 'Locked'),
       );
       button.addEventListener('click', () => navigator.goTo(lesson.id, 'sidebar'));
       group.append(button);
@@ -358,6 +406,9 @@ function renderProposalReview(lesson) {
     input.maxLength = multiline ? 20000 : 160;
     input.disabled = Boolean(progress.capstoneResult);
     input.value = key === 'reviewerName' ? record?.reviewer?.name ?? '' : key === 'reviewerRole' ? record?.reviewer?.role ?? '' : key === 'reviewedAt' ? record?.reviewedAt ?? new Date().toISOString() : record?.[key] ?? '';
+    if (key === 'reviewedAt') {
+      input.addEventListener('input', () => { input.dataset.userEdited = 'true'; });
+    }
     label.htmlFor = id;
     form.append(label, input);
     fields[key] = input;
@@ -388,12 +439,15 @@ function renderProposalReview(lesson) {
       return;
     }
     try {
+      const submittedReviewedAt = fields.reviewedAt.dataset.userEdited === 'true' || Boolean(record?.reviewedAt)
+        ? fields.reviewedAt.value
+        : new Date().toISOString();
       const next = recordLocalProposalReview(progress, {
         status: status.value,
         proposalArtifact: fields.proposalArtifact.value,
         panelFeedback: fields.panelFeedback.value,
         revisionLog: fields.revisionLog.value,
-        reviewedAt: fields.reviewedAt.value,
+        reviewedAt: submittedReviewedAt,
         reviewer: { name: fields.reviewerName.value, role: fields.reviewerRole.value },
         localAttestation: attestation.checked,
         attestationStatus: 'unverified-local',
@@ -578,6 +632,11 @@ function renderCapstone() {
   const selected = progress.selectedCase;
   if (capstone && selected?.source === 'course-pack' && capstone.caseSafetyMinimums?.[selected.id]) {
     capstone = { ...capstone, caseSafetyMinimums: { [COURSE_CASE_LABELS[selected.id] ?? selected.id]: capstone.caseSafetyMinimums[selected.id] } };
+  } else if (capstone && !selected) {
+    capstone = {
+      ...capstone,
+      caseSafetyMinimums: Object.fromEntries(Object.entries(capstone.caseSafetyMinimums ?? {}).map(([id, minimums]) => [COURSE_CASE_LABELS[id] ?? id, minimums])),
+    };
   } else if (capstone && selected?.source === 'own-organisation') {
     capstone = {
       ...capstone,
@@ -624,16 +683,18 @@ function renderPagination(lesson) {
   }
 }
 
-function renderLesson(id) {
+function renderLesson(id, { persistState = true } = {}) {
   const lesson = getLesson(lessons, id);
   if (!lesson) {
     setStatus(`Unknown lesson: ${id}`, true);
     return;
   }
   currentLessonId = id;
-  const visitedAt = new Date().toISOString();
-  const nextProgress = { ...progress, currentLessonId: id, lastVisited: visitedAt };
-  persist(nextProgress);
+  if (persistState) {
+    const visitedAt = new Date().toISOString();
+    const nextProgress = { ...progress, currentLessonId: id, lastVisited: visitedAt };
+    persist(nextProgress);
+  }
   document.title = `${lesson.title} · Systems Thinking & Design`;
   elements.kicker.textContent = `${lesson.levelId} · Lesson ${lesson.number} / ${lessons.length} · ${lesson.levelName}`;
   elements.title.textContent = lesson.title;
@@ -954,6 +1015,57 @@ byId('import-file').addEventListener('change', async (event) => {
   } finally {
     event.target.value = '';
   }
+});
+
+elements.downloadOriginal.addEventListener('click', () => {
+  let raw = null;
+  try {
+    raw = localStorage.getItem(`${STORAGE_KEY}:invalid-backup`) ?? localStorage.getItem(STORAGE_KEY);
+  } catch (error) {
+    setStatus(`Original data could not be read: ${error.message}`, true);
+    return;
+  }
+  if (!raw) {
+    setStatus('No stored original data is available to download.', true);
+    return;
+  }
+  const blob = new Blob([raw], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'systems-thinking-progress-original.txt';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+  setStatus('Original stored data downloaded for inspection.');
+});
+
+elements.resetProgress.addEventListener('click', () => {
+  if (!window.confirm('Reset local progress and discard the invalid stored record? This cannot be undone unless you downloaded or exported a backup.')) return;
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(`${STORAGE_KEY}:invalid-backup`);
+  } catch (error) {
+    setStatus(`Local progress could not be reset: ${error.message}`, true);
+    return;
+  }
+  progressReadOnly = false;
+  loadedProgress = loadProgressResult(localStorage, lessons, course.capstone, course.nanoProjects);
+  progress = loadedProgress.progress;
+  lastPersistedRaw = null;
+  elements.export.disabled = false;
+  elements.export.textContent = 'Export';
+  setRecoveryControls(false);
+  applyTheme();
+  renderSidebar();
+  updateProgress();
+  navigator.start();
+  setStatus('Local progress was reset. You can begin again or import a valid backup.');
+});
+
+window.addEventListener('storage', (event) => {
+  if (event.key !== STORAGE_KEY && event.key !== null) return;
+  syncFromStorage();
+  setStatus(event.newValue === null ? 'Local progress was cleared in another tab.' : 'Progress updated from another tab.');
 });
 
 function renderGlossary(filter = '') {

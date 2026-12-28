@@ -166,7 +166,21 @@ try {
   assert.match(recovery.status, /could not be written|not be written/i);
   assert.doesNotMatch(recovery.status, /was backed up/i);
   assert.deepEqual(backupErrors, []);
-  console.log('Recording UI smoke passed: validation, export, quota atomicity, later-save isolation, and backup-failure recovery.');
+  const tabContext = await sourceContext();
+  const tabA = await tabContext.newPage();
+  const tabB = await tabContext.newPage();
+  await tabA.goto(`${server.origin}/index.html`, { waitUntil: 'networkidle' });
+  await tabB.goto(`${server.origin}/index.html`, { waitUntil: 'networkidle' });
+  await tabA.locator('#notes-button').click();
+  await tabA.locator('#notes-text').fill('Note saved from tab A');
+  await tabA.locator('#save-note-button').click();
+  await tabB.waitForFunction(() => /updated from another tab/i.test(document.querySelector('#status-message').textContent));
+  await tabB.locator('#theme-toggle').click();
+  const synced = await tabA.evaluate(() => JSON.parse(localStorage.getItem('systemsThinkingCourseProgress')));
+  assert.equal(synced.notes['ST-101-01'], 'Note saved from tab A', 'A stale tab must not erase another tab’s saved note');
+  assert.equal(synced.theme, 'dark');
+  await tabContext.close();
+  console.log('Recording UI smoke passed: validation, export, quota atomicity, multi-tab sync, later-save isolation, and backup-failure recovery.');
 } finally {
   await Promise.all([context.close(), quotaContext.close(), backupContext.close()]);
   await browser.close();

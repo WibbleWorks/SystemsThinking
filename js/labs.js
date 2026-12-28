@@ -68,7 +68,7 @@ function genericFields(data) {
     resultFields.push(select(decision.id, decision.prompt, [{ value: '', label: 'Select an answer' }, ...options.map((option) => ({ value: option, label: option }))], ''));
   }
   for (const calculation of calculations) {
-    resultFields.push({ name: calculation.id, label: calculation.label, type: 'number', default: '', min: 0, step: 'any', unit: calculation.unit });
+    resultFields.push({ name: calculation.id, label: calculation.label, type: 'number', default: '', min: calculation.answer < 0 ? undefined : 0, step: 'any', unit: calculation.unit });
   }
   for (const field of fields) {
     resultFields.push({ name: field.id, label: field.label, type: 'textarea', default: '', required: true });
@@ -290,7 +290,7 @@ function renderField(field, lessonId) {
     input = document.createElement('input');
     input.type = field.type === 'number' ? 'number' : field.type === 'checkbox' ? 'checkbox' : 'text';
     if (field.type === 'number') {
-      input.min = String(field.min ?? 0);
+      if (field.min !== undefined) input.min = String(field.min);
       input.step = String(field.step ?? 'any');
     }
   }

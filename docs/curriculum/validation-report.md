@@ -66,7 +66,7 @@ Automated command evidence (`npm run check:final`):
 
 - Strict final validation: 30 lessons, 272 questions, 1,430 minutes, approved IDs/titles/prerequisites/lab types/question counts, six lessons per level.
 - Generated `course-data.js` and classic `course-bundle.js` drift checks pass; direct `file://` load works.
-- 209 Node tests, all 30 Chromium lesson/lab/quiz flows, security, recording/recovery/quota atomicity, offline update/route, targeted quiz, focus, and 10 axe states with 0 violations.
+- 210 Node tests, all 30 Chromium lesson/lab/quiz flows, security, recording/recovery/quota atomicity, offline update/route, targeted quiz, focus, and 10 axe states with 0 violations.
 - Evidence/chronology/capstone/nano/proposal boundaries, objective-only completion, protected lab answer redaction, and source/currency exclusions covered by tests.
 
 This remains technical evidence, not human certification: all human gates in `docs/RELEASE_GATE.md` (mixed learner pilot, Wardley/dynamics and negative-outcome/economic expert reviews, capstone calibration, qualified legal/regulatory/privacy/security review, manual accessibility review, exact bibliographic/current-source review, and human release approval) remain OPEN and are not claimed complete.

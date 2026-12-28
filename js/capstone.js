@@ -3,6 +3,7 @@ import { evaluateCapstone } from './capstone-shared.js';
 export { evaluateCapstone } from './capstone-shared.js';
 
 export function renderCapstoneAssessment(container, capstone, api) {
+  const existing = api?.getProgress?.()?.capstoneResult ?? null;
   const heading = document.createElement('h3');
   heading.textContent = 'Self-audit before independent review';
   container.append(heading);
@@ -80,6 +81,7 @@ export function renderCapstoneAssessment(container, capstone, api) {
     input.max = '4';
     input.step = '1';
     input.required = true;
+    if (existing?.scores && existing.scores[criterion.id] !== undefined) input.value = String(existing.scores[criterion.id]);
     input.setAttribute('aria-describedby', `capstone-${criterion.id}-help`);
     const help = document.createElement('p');
     help.id = `capstone-${criterion.id}-help`;
@@ -101,6 +103,7 @@ export function renderCapstoneAssessment(container, capstone, api) {
   const critical = document.createElement('input');
   critical.type = 'checkbox';
   critical.style.width = 'auto';
+  critical.checked = existing?.criticalIssue === true;
   criticalLabel.append(critical, document.createTextNode(' A critical unsafe, unlawful, or privacy-violating issue is present'));
   form.append(criticalLabel);
 
@@ -111,6 +114,12 @@ export function renderCapstoneAssessment(container, capstone, api) {
   evidenceNote.className = 'helper-text';
   evidenceNote.textContent = 'Record inspectable references for the selected case, every D1–D12 dossier component, the 10-minute or equivalent defence, reviewer feedback, and revisions. These fields do not verify reviewer identity or independence.';
   form.append(evidenceNote);
+  if (existing) {
+    const existingNote = document.createElement('p');
+    existingNote.className = 'metric warning';
+    existingNote.textContent = 'Existing unverified local capstone evidence is loaded below. Updating replaces the stored local record; re-check attestation before saving changes.';
+    form.append(existingNote);
+  }
   const dossierInputs = new Map();
   for (const requirement of capstone.dossierRequirements) {
     const label = document.createElement('label');
@@ -120,6 +129,7 @@ export function renderCapstoneAssessment(container, capstone, api) {
     input.id = label.htmlFor;
     input.required = true;
     input.maxLength = 20000;
+    input.value = existing?.dossierArtifacts?.[requirement.id] ?? '';
     form.append(label, input);
     dossierInputs.set(requirement.id, input);
   }
@@ -130,6 +140,7 @@ export function renderCapstoneAssessment(container, capstone, api) {
   defenceArtifact.id = defenceLabel.htmlFor;
   defenceArtifact.required = true;
   defenceArtifact.maxLength = 20000;
+  defenceArtifact.value = existing?.defenceArtifact ?? '';
   const durationLabel = document.createElement('label');
   durationLabel.htmlFor = 'capstone-defence-duration';
   durationLabel.textContent = 'Defence or equivalent duration (minutes, minimum 10)';
@@ -140,6 +151,7 @@ export function renderCapstoneAssessment(container, capstone, api) {
   defenceDuration.max = '600';
   defenceDuration.step = 'any';
   defenceDuration.required = true;
+  if (existing?.defenceDurationMinutes !== undefined) defenceDuration.value = String(existing.defenceDurationMinutes);
   form.append(defenceLabel, defenceArtifact, durationLabel, defenceDuration);
   const feedbackLabel = document.createElement('label');
   feedbackLabel.htmlFor = 'capstone-reviewer-feedback';
@@ -148,6 +160,7 @@ export function renderCapstoneAssessment(container, capstone, api) {
   reviewerFeedback.id = feedbackLabel.htmlFor;
   reviewerFeedback.required = true;
   reviewerFeedback.maxLength = 20000;
+  reviewerFeedback.value = existing?.reviewerFeedback ?? '';
   const revisionLabel = document.createElement('label');
   revisionLabel.htmlFor = 'capstone-revision-log';
   revisionLabel.textContent = 'Revision log and decision rationale';
@@ -155,6 +168,7 @@ export function renderCapstoneAssessment(container, capstone, api) {
   revisionLog.id = revisionLabel.htmlFor;
   revisionLog.required = true;
   revisionLog.maxLength = 20000;
+  revisionLog.value = existing?.revisionLog ?? '';
   form.append(feedbackLabel, reviewerFeedback, revisionLabel, revisionLog);
 
   const reviewerLabel = document.createElement('label');
@@ -165,6 +179,7 @@ export function renderCapstoneAssessment(container, capstone, api) {
   reviewer.type = 'text';
   reviewer.maxLength = 80;
   reviewer.autocomplete = 'name';
+  if (existing?.reviewer) reviewer.value = existing.reviewer;
   form.append(reviewerLabel, reviewer);
 
   const attestationLabel = document.createElement('label');
@@ -183,7 +198,7 @@ export function renderCapstoneAssessment(container, capstone, api) {
   recordReview.id = 'capstone-record-review';
   recordReview.type = 'button';
   recordReview.className = 'secondary';
-  recordReview.textContent = 'Record local review evidence (unverified)';
+  recordReview.textContent = existing ? 'Update local review evidence (unverified)' : 'Record local review evidence (unverified)';
   const output = document.createElement('div');
   output.className = 'lab-output';
   output.setAttribute('role', 'status');

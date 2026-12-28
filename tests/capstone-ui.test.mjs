@@ -60,7 +60,15 @@ try {
   assert.equal(progress.capstoneResult.independentVerification, 'external-required');
   assert.equal(progress.capstoneResult.independentAttestation, undefined);
   assert.equal(Object.keys(progress.capstoneResult.dossierArtifacts).length, 12);
-  console.log('Capstone UI smoke passed: self-audit is non-passing; complete local evidence is required and remains unverified.');
+  await page.reload({ waitUntil: 'networkidle' });
+  const loaded = await page.evaluate(() => JSON.parse(localStorage.getItem('systemsThinkingCourseProgress')).capstoneResult);
+  assert.equal(loaded.reviewer, 'Dr Review');
+  assert.equal(await page.locator(`.lesson-link[data-lesson-id="ST-PHD-30"] .lesson-state`).textContent(), 'Review recorded');
+  assert.equal(await page.locator('#capstone-C1').inputValue(), '4');
+  assert.match(await page.locator('#capstone-dossier-D1').inputValue(), /Fixture/);
+  assert.equal(await page.locator('#capstone-reviewer').inputValue(), 'Dr Review');
+  assert.match(await page.locator('#capstone-record-review').textContent(), /Update local review evidence/i);
+  console.log('Capstone UI smoke passed: self-audit is non-passing; complete local evidence is required, reloads, and remains unverified.');
 } finally {
   await context.close();
   await browser.close();
