@@ -1,0 +1,494 @@
+{
+  "id": "ST-PHD-30",
+  "number": 30,
+  "level": "PhD",
+  "title": "Independent Capstone: System Strategy and Design Dossier",
+  "subtitle": "Integrate evidence, options, design, governance, and evolution into one defensible dossier",
+  "estimatedMinutes": 210,
+  "difficulty": "PhD capstone",
+  "prerequisites": [
+    "ST-PHD-29"
+  ],
+  "outcomes": [
+    "Integrate a problem-system model, stakeholder/boundary analysis, and evidence plan into an independent dossier.",
+    "Compare at least three genuinely different options under uncertainty and support the choice with a Wardley Map and market positioning.",
+    "Deliver a service/socio-technical blueprint, pre-mortem controls/owners/triggers, metrics, and a conditional evolution roadmap.",
+    "Defend assumptions, limitations, negative outcomes, and evidence that would change the decision."
+  ],
+  "concepts": [
+    "independent capstone dossier",
+    "problem-system and boundary analysis",
+    "evidence and inquiry quality",
+    "genuine options under uncertainty",
+    "Wardley mapping and market positioning",
+    "socio-technical blueprint and metrics",
+    "anticipatory risk governance",
+    "conditional evolution and defence record"
+  ],
+  "openingExample": "A fictional dossier containing a Wardley Map and a polished dashboard but no defensible boundary, option mechanism, or risk decision is still a collection of artifacts rather than a system strategy. Each artifact must answer a distinct question and cross-reference the decision it informs.",
+  "businessLens": "The dossier must cohere as a strategy: diagnosis, beneficiary value, alternatives, choice, operating ownership, economics, and conditional investment. An independent reviewer should be able to trace how evidence shaped the recommendation and what would reverse it.",
+  "technicalLens": "The dossier must cohere as a socio-technical design: data and control flows, dependencies, controls, degraded operation, measures, and evolution or exit paths. Diagrams and models need text alternatives, readable assumptions, and evidence links so the reasoning is assessable.",
+  "content": [
+    {
+      "heading": "One reasoning chain, not a slide compilation",
+      "body": "<p>An independent capstone dossier integrates twelve required dimensions into a chain: evidence, problem-system model, stakeholder and boundary analysis, genuinely different options, evaluation under uncertainty, Wardley Map and positioning, service and socio-technical blueprint, pre-mortem and controls, metrics and feedback governance, evolution roadmap, and a reflection and defence record.</p><p>Each artifact answers a different question and cross-references the decision it informs. If the problem model does not shape the options, or the pre-mortem does not change a design decision, the dossier is a compilation rather than a system strategy. Earlier course work may inform the dossier, but the analysis must be the learner's own and critically revised.</p>"
+    },
+    {
+      "heading": "Options, uncertainty, and the Wardley Map",
+      "body": "<p>A strong dossier compares at least three <strong>genuinely different options</strong> that differ in causal mechanism, boundary, ownership, or commitment, including do-nothing or defer where relevant. Evaluate them against common scenarios, explicit assumptions, sensitivity, downside, reversibility or real options, and decision triggers.</p><p>The <strong>Wardley Map</strong> is user-anchored and evidence-labelled: user needs, value chain and visibility, evolution stages with evidence, constraints, inertia, gameplay, multiple perspectives, and limitations. Where dynamics matter, a complementary causal model or stock/flow explains feedback and delay; the map alone does not show dynamics, and the causal model alone does not show evolution.</p>"
+    },
+    {
+      "heading": "Service blueprint, controls, and feedback governance",
+      "body": "<p>The <strong>service and socio-technical blueprint</strong> shows user experience, human work, policy, data and control flows, responsibilities, dependencies, failure paths, and degraded operation. It should make invisible work visible and demonstrate feasibility, not just a happy path.</p><p>A <strong>pre-mortem and negative-outcome plan</strong> names specific failure scenarios, affected parties, preventive, detective, and corrective controls, owners, triggers, residual risk, and the design changes each risk produced. Metrics include outcomes, candidate leading indicators, guardrails, sources, owners, cadence, limitations, and trigger-linked actions. Compliance is a floor, not proof of ethical acceptance.</p>"
+    },
+    {
+      "heading": "Conditional evolution, independence, and the pass rule",
+      "body": "<p>The <strong>evolution and portfolio roadmap</strong> makes evidence-based stage hypotheses, signposts, build/buy/partner/sunset choices, exit and continuity plans, and plausible paths where differentiation persists. Recognise that commoditisation is conditional and may redistribute value rather than erase it everywhere.</p><p>The dossier is assessed independently against six criteria scored 0–4. Pass requires at least <strong>18/24</strong>, no criterion scored 0, criterion 6 (negative-outcome and risk governance) at least 2/4, and revision for any critical unsafe, unlawful, or privacy-violating recommendation regardless of total. The defence record must include the strongest counterargument, reviewer feedback, revisions, unresolved disagreements, and evidence that would change the choice.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "A learner has a fictional Northstar Logistics capstone containing a sector map, a dashboard mock-up, and a copilot proposal, but no defensible boundary, option mechanism, or risk decision. Reviewers ask for a coherence audit.",
+    "steps": [
+      "Trace the reasoning chain from evidence to problem-system model to divergent options to evaluation, then to chosen service and architecture, controls and metrics, and evolution triggers.",
+      "Identify missing links: options are copilot variants, the boundary excludes independent carriers, and the map is technology-first with no evolution evidence.",
+      "Rebuild the boundary and option set so each choice changes mechanism or ownership, then evaluate them under shared scenarios and uncertainty.",
+      "Link each artifact to the decision it informs: the map to positioning, the blueprint to controls, the pre-mortem to design changes and owners, and the roadmap to signposts and exit.",
+      "Record the strongest counterargument, reviewer feedback, revisions, unresolved disagreements, and the evidence that would change the recommendation."
+    ],
+    "result": "The dossier becomes auditable: every artifact supports an explicit decision, earlier work is critically revised, negative outcomes drive concrete controls, and the evolution path remains conditional rather than deterministic."
+  },
+  "exercise": {
+    "guided": [
+      "Run a final completeness and cross-reference audit against the dossier checklist, marking each artifact with the decision it informs.",
+      "Check that every problem claim links to evidence and every option links to evaluation criteria."
+    ],
+    "variation": [
+      "Independently red-team one load-bearing assumption, revise the affected artifacts, and record the residual disagreement.",
+      "Test the roadmap against a counter-scenario where differentiation persists."
+    ],
+    "transfer": [
+      "Submit the independent dossier, source and evidence log, proposal-defence record, and final response to review actions."
+    ]
+  },
+  "misconception": {
+    "claim": "The capstone is a compilation of earlier slides.",
+    "selfCheck": "Check that every artifact supports an explicit decision, earlier work has been critically revised, and the submission is the learner's own independent analysis."
+  },
+  "failureModes": [
+    {
+      "mode": "Reused or unoriginal submission, unsupported claims, or fewer than three genuine options.",
+      "signal": "Artifacts repeat prior slides without revision, options are superficial variants, or claims lack evidence and provenance.",
+      "response": "Produce original analysis, rebuild mechanism-different options, and link claims to traceable sources and limitations."
+    },
+    {
+      "mode": "Missing risk ownership, deterministic commoditisation, or an unreviewed critical harm.",
+      "signal": "Pre-mortem lacks owners, triggers, or residual-risk decisions; roadmap assumes inevitable commoditisation; a recommendation is unsafe, unlawful, or privacy-violating.",
+      "response": "Complete controls, owners, triggers, remedy, and stop conditions; add a persistent-differentiation path; revise any critical harm before review regardless of total score."
+    },
+    {
+      "mode": "Unassessable or inaccessible dossier artifacts.",
+      "signal": "Diagrams lack text alternatives, assumptions are hidden, or artifacts do not cross-reference decisions.",
+      "response": "Provide readable artifacts and text alternatives, state assumptions and limitations, and cross-reference each artifact to the decision it informs."
+    },
+    {
+      "mode": "Defence record missing counterargument, revisions, or decision-changing evidence.",
+      "signal": "Reflection says feedback was positive but records no counterargument, response, revision, or unresolved disagreement.",
+      "response": "Complete the reflection and defence record with the strongest challenge, revisions, remaining disagreements, and evidence that would change the choice."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "Use the capstone business artifact route: system problem brief, stakeholder and power analysis, evidence plan, strategy cards, Wardley and positioning canvas, service blueprint, pre-mortem register, outcome scorecard, and conditional roadmap.",
+    "technical": "Use the capstone technical artifact route: context and dependency model, event and queue analysis, study protocol and data provenance, architecture and reversibility cards, component and evolution map, socio-technical blueprint, control matrix, telemetry, and exit tests."
+  },
+  "lab": {
+    "type": "capstone-dossier",
+    "title": "Independent capstone dossier readiness review",
+    "description": "Compile the twelve dossier artifacts, record integer self-audit scores against the six capstone criteria, complete the required revisions, and determine whether the dossier is ready for independent human review. This lab never auto-passes.",
+    "data": {
+      "scenario": "You are preparing an original System Strategy and Design Dossier for one selected fictional case pack or an authorised sanitised case. Assemble D1–D12 artifacts, score C1–C6 against the capstone rubric, complete the required revisions below, and check whether the dossier satisfies the 18/24 pass rule with no zero, C6 at least 2/4, and no unreviewed critical unsafe, unlawful, or privacy-violating recommendation.",
+      "artifact": "An independent, accessible System Strategy and Design Dossier with D1–D12 artifacts, six self-audit scores, a completed revision record, defence record, and evidence log ready for independent human review.",
+      "requiredRevisions": [
+        "Rebuild the option set so at least three options differ in causal mechanism, boundary, ownership, or commitment, and include do-nothing or defer where relevant.",
+        "Strengthen the evidence plan with provenance, permissions and ethics, missingness, disconfirming evidence, and explicit claim limits for each key source.",
+        "Complete the Wardley Map with user-anchored needs, evolution evidence, constraints, inertia, limitations, and a complementary causal model where feedback or delay matters.",
+        "Close negative-outcome gaps by naming preventive, detective, and corrective controls with owners, triggers, appeal/remedy, residual risk, and stop conditions; revise any critical unsafe, unlawful, or privacy-violating recommendation before review."
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 80,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-PHD-30-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which option lists the required dossier components?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Problem-system model, stakeholder and boundary analysis, evidence plan, at least three genuine options, evaluation under uncertainty, Wardley Map, positioning and value, service blueprint, pre-mortem, metrics, evolution roadmap, and reflection and defence record."
+          },
+          {
+            "id": "b",
+            "text": "Executive summary, marketing plan, staff biographies, logo, revenue forecast, and slide template."
+          },
+          {
+            "id": "c",
+            "text": "Only a causal-loop diagram, a dashboard mock-up, and a risk disclaimer."
+          },
+          {
+            "id": "d",
+            "text": "A literature review, survey questionnaire, statistical appendix, and bibliography."
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "The capstone dossier requires twelve integrated dimensions covering the problem and boundary, evidence, genuine options and evaluation, Wardley and positioning, blueprint, risk, metrics, evolution, and reflection/defence. The other lists are not the required components.",
+        "difficulty": "foundational",
+        "concept": "required dossier components"
+      },
+      {
+        "id": "ST-PHD-30-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which statement states the capstone pass rule correctly?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pass at 16/24 with no criterion above 4 and no requirement on risk."
+          },
+          {
+            "id": "b",
+            "text": "Pass at 18/24 or higher with no criterion scored 0, C6 at least 2/4, and revision required for any critical unsafe, unlawful, or privacy-violating recommendation regardless of total."
+          },
+          {
+            "id": "c",
+            "text": "Pass at 18/24 even if one criterion scores 0, provided C6 scores at least 4/4."
+          },
+          {
+            "id": "d",
+            "text": "Pass on a high average only; critical safety or privacy concerns are noted but never require revision."
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "The capstone pass rule requires at least 18/24, no criterion scored 0, C6 (negative-outcome and risk governance) at least 2/4, and a critical unsafe, unlawful, or privacy-violating recommendation requires revision regardless of the total.",
+        "difficulty": "foundational",
+        "concept": "capstone pass rule"
+      },
+      {
+        "id": "ST-PHD-30-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A dossier includes D1, D2, D4, and D9, but lacks an evidence plan, Wardley Map, metrics, and evolution roadmap. Which audit finding is most accurate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The dossier is complete because it has four artifacts covering the core problem, stakeholders, options, and risks, and missing categories can be described in the executive summary."
+          },
+          {
+            "id": "b",
+            "text": "The missing artifacts can be ignored if the pre-mortem is detailed."
+          },
+          {
+            "id": "c",
+            "text": "The dossier only needs a longer executive summary to become assessable."
+          },
+          {
+            "id": "d",
+            "text": "The dossier is incomplete: it lacks D3 evidence, D6 Wardley, D10 metrics, and D11 evolution, and existing artifacts must cross-reference the decisions they inform."
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "Completeness requires all twelve dossier dimensions at assessable depth and cross-referenced decisions. Four artifacts cannot substitute for the missing evidence, Wardley, metrics, and evolution reasoning.",
+        "difficulty": "intermediate",
+        "concept": "dossier completeness audit"
+      },
+      {
+        "id": "ST-PHD-30-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A dossier presents three options: copilot model A, copilot model B, and copilot model C. Why do these fail the genuine-options requirement?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Three is too many options for a capstone dossier, which should present one preferred choice and a brief implementation schedule instead of multiple alternatives."
+          },
+          {
+            "id": "b",
+            "text": "Options must always involve buying a new platform."
+          },
+          {
+            "id": "c",
+            "text": "They share the same mechanism, boundary, and ownership; genuine options differ in causal mechanism, boundary, ownership, or commitment."
+          },
+          {
+            "id": "d",
+            "text": "The requirement only asks for one preferred option and no alternatives."
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "Genuine options must differ in causal mechanism, boundary, ownership, or commitment, not just model labels or interface details. Three copilot variants test only minor choices, not the underlying strategy.",
+        "difficulty": "intermediate",
+        "concept": "genuine options"
+      },
+      {
+        "id": "ST-PHD-30-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which finding shows that a Wardley Map and causal model properly complement each other?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The Wardley Map shows user-anchored evolution and constraints while a causal-loop or stock/flow model explains the feedback and delay that explain why a component is becoming standard or stuck."
+          },
+          {
+            "id": "b",
+            "text": "The Wardley Map replaces the causal model because both are diagrams."
+          },
+          {
+            "id": "c",
+            "text": "The causal model shows market evolution stages and adoption evidence while the Wardley Map computes stock updates, feedback delays, and rework totals, so the two diagrams share the same axes."
+          },
+          {
+            "id": "d",
+            "text": "Both diagrams use the same axes and therefore duplicate each other."
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Wardley maps show value-chain position and evolution evidence; causal or stock/flow models show feedback, accumulation, and delay. Together they connect evolution with dynamics rather than duplicating each other.",
+        "difficulty": "intermediate",
+        "concept": "Wardley and causal model complementarity"
+      },
+      {
+        "id": "ST-PHD-30-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "An evaluation compares a single favoured option under one optimistic scenario, has no downside case, ignores reversibility, and names no decision triggers. What is the best critique?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The evaluation is sufficient because it includes a scenario and a preferred option, and adding downside cases, reversibility analysis, or decision triggers would only create unnecessary complexity for decision-makers reviewing the dossier."
+          },
+          {
+            "id": "b",
+            "text": "The only problem is that it has too many criteria."
+          },
+          {
+            "id": "c",
+            "text": "The evaluation is strong because optimism reduces uncertainty."
+          },
+          {
+            "id": "d",
+            "text": "The evaluation fails under uncertainty: it needs multiple plausible scenarios, explicit assumptions, sensitivity, downside and reversibility analysis, and triggers that would change the commitment."
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "Evaluation under uncertainty requires comparing options across plausible scenarios, exposing assumptions, testing sensitivity and downside, considering reversibility/real options, and specifying decision triggers. One optimistic case provides no test of fragility.",
+        "difficulty": "advanced",
+        "concept": "evaluation under uncertainty"
+      },
+      {
+        "id": "ST-PHD-30-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "artifact",
+        "question": "A roadmap states that every layer of the offering will inevitably become a commodity, gives no signposts, omits exit and continuity, and ignores a persistent-differentiation scenario. Which critique of the roadmap artifact is most accurate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The roadmap is complete because it makes a clear prediction."
+          },
+          {
+            "id": "b",
+            "text": "The roadmap treats commoditisation as deterministic: it needs evidence-based stage hypotheses, signposts, build/buy/partner/sunset choices, exit and continuity, and plausible paths where differentiation persists."
+          },
+          {
+            "id": "c",
+            "text": "The only gap is adding dates to each stage."
+          },
+          {
+            "id": "d",
+            "text": "The roadmap should remove all evolution claims and report only current costs."
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "Commoditisation is conditional and redistributes value; it is not an inevitable law across all layers. A credible evolution artifact provides evidence-based stage hypotheses, signposts, portfolio choices, exit/continuity, and persistent-differentiation paths rather than deterministic dates or claims.",
+        "difficulty": "advanced",
+        "concept": "roadmap and non-commodity reasoning"
+      },
+      {
+        "id": "ST-PHD-30-Q8",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "Which finding is a critical failing pattern in a dossier?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A pre-mortem names specific affected parties, controls, owners, triggers, and residual risk."
+          },
+          {
+            "id": "b",
+            "text": "The dossier records an unresolved reviewer disagreement and explains why the choice remains provisional."
+          },
+          {
+            "id": "c",
+            "text": "An unsafe recommendation to route vehicles through a restricted area under cost pressure is left in the dossier with no control, or controls and owners for a privacy exposure are missing while the total score is high."
+          },
+          {
+            "id": "d",
+            "text": "The learner adds a decision-changing evidence threshold and a persistent-differentiation scenario."
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "A critical unsafe, unlawful, or privacy-violating recommendation requires revision regardless of total score, and missing controls or owners for a serious harm is a risk-governance failure. A high total cannot compensate for that gap.",
+        "difficulty": "intermediate",
+        "concept": "critical harm and missing controls"
+      },
+      {
+        "id": "ST-PHD-30-Q9",
+        "type": "constructed-response",
+        "cognitiveLevel": "artifact",
+        "question": "Defend the strongest counterargument to your capstone recommendation and the evidence that would change your decision. Identify the affected party, the risk control and owner, and a threshold or condition that would reverse the choice.",
+        "modelAnswer": "For the fictional Aster Health follow-up service, my recommendation is a staged service pilot with a human-approved assistant that assembles care gaps and drafts next actions while keeping clinicians accountable. The strongest counterargument is that the assistant adds verification work and may miss urgent needs when referral context is incomplete, so patients awaiting follow-up could be harmed while staff spend more time checking drafts. I would respond by making context completeness and freshness visible, suppressing drafts and escalating urgent gaps to a named coordinator when required information is missing, and limiting the pilot to settings with a comparator baseline. The affected party is patients awaiting follow-up, especially those with urgent needs and lower digital access; the named risk owner is the clinical safety officer, with the operations lead accountable for escalation and remedy. The pre-agreed trigger is that if matched evaluation shows urgent follow-up completion below the baseline threshold or verification work erases the coordination gain, the pilot pauses and the design changes; a safety-critical miss or privacy exposure triggers immediate rollback and revision regardless of other benefits. Evidence that would change my decision includes a comparative evaluation showing net verified completion below the agreed threshold, disproportionate missed urgent cases, or rework exceeding the benefit. I would record the evidence source, threshold, owner, response, and residual risk in the dossier and defence record rather than relying on persuasion.",
+        "rubric": [
+          {
+            "criterion": "States the strongest counterargument fairly and links it to an affected party and harm mechanism.",
+            "points": 2
+          },
+          {
+            "criterion": "Specifies a concrete control with a named owner, trigger, and escalation or remedy path.",
+            "points": 2
+          },
+          {
+            "criterion": "Names specific comparative evidence and a threshold that would reverse the decision.",
+            "points": 2
+          },
+          {
+            "criterion": "Connects the response to the dossier's risk governance and records residual risk or revision.",
+            "points": 2
+          }
+        ],
+        "explanation": "A strong defence engages the strongest challenge, links harm to affected parties, provides an owned control and trigger, and states bounded evidence that would change the decision rather than asserting confidence.",
+        "difficulty": "advanced",
+        "concept": "counterargument and decision-changing evidence"
+      },
+      {
+        "id": "ST-PHD-30-Q10",
+        "type": "constructed-response",
+        "cognitiveLevel": "artifact",
+        "question": "Evaluate the evidence plan in a capstone dossier: explain how it handles questions, sources, methods, provenance, ethics and permissions, uncertainties, disconfirming evidence, and claim limits, and how independent revision is demonstrated.",
+        "modelAnswer": "A strong evidence plan starts from the decision the dossier must inform and states answerable questions with defined constructs and boundaries. Sources and methods are proportionate and triangulated: operational records and telemetry are compared with observation, documents, and interviews with affected groups, including non-users where relevant. The plan records provenance for each source, who collected it, when, for what purpose, permissions and consent, how missing or conflicted evidence is handled, and the analysis rules so another reviewer could reproduce the reasoning. Uncertainties and limitations are explicit, including sampling gaps, confounded comparisons, stale data, and where secondary or vendor claims remain unverified. Disconfirming evidence is specified in advance: negative cases, safety events, affected-group challenges, and thresholds that would weaken or reverse the recommendation, with claims bounded to what the method supports. Independent revision is shown through a review log that records reviewer feedback, the learner's reasoned response, the revisions made to affected artifacts, unresolved disagreements, and the evidence that would change the choice. The dossier demonstrates originality by showing how the learner's own inquiry changed the design, not by reusing an entire prior submission or another learner's analysis.",
+        "rubric": [
+          {
+            "criterion": "Frames answerable questions, constructs, boundaries, and proportionate triangulated methods.",
+            "points": 2
+          },
+          {
+            "criterion": "Addresses provenance, permissions and ethics, missingness, and reproducibility of analysis.",
+            "points": 2
+          },
+          {
+            "criterion": "Specifies uncertainties, disconfirming evidence, and bounded claim limits with decision relevance.",
+            "points": 2
+          },
+          {
+            "criterion": "Demonstrates independent revision through a traceable review-and-response record and originality.",
+            "points": 2
+          }
+        ],
+        "explanation": "A strong evaluation shows how the evidence plan bounds claims, tests disconfirmation, handles provenance and ethics, and records independent revision rather than treating evidence as support for a predetermined answer.",
+        "difficulty": "advanced",
+        "concept": "evidence plan quality and independent revision"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Donella H. Meadows, Thinking in Systems: A Primer (Chelsea Green, 2008)"
+    },
+    {
+      "id": "S2",
+      "title": "Peter M. Senge, The Fifth Discipline: The Art and Practice of the Learning Organization (rev. ed., Doubleday, 2006)"
+    },
+    {
+      "id": "S3",
+      "title": "Peter Checkland, Systems Thinking, Systems Practice (Wiley, 1981; 1999 edition with soft systems methodology)"
+    },
+    {
+      "id": "S4",
+      "title": "John D. Sterman, Business Dynamics: Systems Thinking and Modeling for a Complex World (Irwin/McGraw-Hill, 2000)"
+    },
+    {
+      "id": "S5",
+      "title": "Simon Wardley and the Wardley mapping community, Wardley mapping materials on value chains, evolution, constraints, inertia, and gameplay"
+    },
+    {
+      "id": "S6",
+      "title": "Richard P. Rumelt, Good Strategy Bad Strategy: The Difference and Why It Matters (Crown Business, 2011)"
+    },
+    {
+      "id": "S7",
+      "title": "Gary Klein, “Performing a Project Premortem,” Harvard Business Review (September 2007)"
+    },
+    {
+      "id": "S8",
+      "title": "Nancy G. Leveson, Engineering a Safer World: Systems Thinking Applied to Safety (MIT Press, 2011)"
+    },
+    {
+      "id": "S11",
+      "title": "John W. Creswell and Vicki L. Plano Clark, Designing and Conducting Mixed Methods Research (SAGE; edition varies)"
+    },
+    {
+      "id": "S18",
+      "title": "Alexander Osterwalder and Yves Pigneur, Business Model Generation (Wiley, 2010)"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-PHD-30-Q1"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-PHD-30-Q4"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-PHD-30-Q1"
+      ]
+    },
+    {
+      "outcomeIndex": 4,
+      "questionIds": [
+        "ST-PHD-30-Q9"
+      ]
+    }
+  ]
+}

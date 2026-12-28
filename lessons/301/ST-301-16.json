@@ -1,0 +1,495 @@
+{
+  "id": "ST-301-16",
+  "number": 16,
+  "level": "301",
+  "title": "Value Propositions, Business Models, and Unit Economics",
+  "subtitle": "Connect stakeholder value to contribution per unit and evidence",
+  "estimatedMinutes": 45,
+  "difficulty": "advanced",
+  "prerequisites": [
+    "ST-301-15"
+  ],
+  "outcomes": [
+    "Define value for at least two stakeholders and connect it to a business model.",
+    "Calculate contribution per unit with fixed and variable costs separated.",
+    "Run one sensitivity check and identify evidence needed to validate the model."
+  ],
+  "concepts": [
+    "value proposition",
+    "business model and value capture",
+    "fixed versus variable costs",
+    "contribution per unit",
+    "sensitivity analysis",
+    "cost to serve and rework",
+    "unit economics limits"
+  ],
+  "openingExample": "Meridian's copilot saves five minutes per request but adds human verification, integration, support, and expected rework. Handle-time savings alone do not establish value or viable economics; contribution per unit must include the costs the new service creates.",
+  "businessLens": "Value propositions concern beneficiary outcomes and willingness to adopt or pay; business models describe value capture, cost to serve, partners, and incentives. A blended average can hide unequal segments, and total profitability is not the same as contribution per unit.",
+  "technicalLens": "Variable compute, integration, storage, support, and failure or rework costs scale differently. Quality and human-review requirements are economic design constraints, not afterthoughts; architecture and operating choices change the cost structure.",
+  "content": [
+    {
+      "heading": "Value for more than one stakeholder",
+      "body": "<p>A value proposition states the beneficial outcome for a specific beneficiary and why they would adopt or pay for it. In a socio-technical service there are often several stakeholders: a business customer may gain speed and consistency, a service agent may gain draft quality but take on verification work, and a risk or compliance team may bear control cost.</p><p>Why two stakeholders matter: value created for one party can be value or cost shifted to another. If the model counts only handle-time savings and ignores verification, support, or rework, it is not measuring the service's economics. Connect each stakeholder outcome to a business-model element such as revenue logic, cost to serve, partner role, or risk allocation, and mark assumptions.</p><ul><li><strong>Value proposition:</strong> beneficiary outcome and reason to adopt or pay.</li><li><strong>Business model:</strong> value creation, capture, cost to serve, partners, and incentives.</li><li><strong>Evidence status:</strong> what is observed, assumed, or still unknown.</li></ul>"
+    },
+    {
+      "heading": "Fixed, variable, and contribution per unit",
+      "body": "<p>Separate costs that do not change with each unit of service from costs that scale with usage or volume. Fixed costs can include platform capacity, core team, or fixed integration investment; variable costs can include service labour per request, compute, support, and expected failure or rework.</p><p>Contribution per unit is value or price per unit minus variable costs per unit, before fixed costs. It tells you how much each additional unit contributes toward fixed costs and surplus. Why it matters: a positive contribution on one request can still be erased by fixed costs at low volume, and a blended average can hide segments where verification or rework makes contribution negative. Keep the formula visible and label illustrative units rather than pretending they are current vendor prices.</p>"
+    },
+    {
+      "heading": "Sensitivity checks and evidence to validate",
+      "body": "<p>Unit economics are a model, not a fact. Run at least one sensitivity check on a driver that could plausibly change, such as verification time, failure and rework rate, adoption, integration cost, or support demand. Show how contribution moves and which assumption carries the conclusion.</p><p>Then state the evidence needed: segment-level adoption and usage, measured verification time, observed failure and rework rates, support and integration cost, retention or renewal behaviour, and the quality guardrails that prevent unsafe volume incentives. Beware cherry-picked pilot economics, omitted labour or failure costs, averages hiding unequal segments, and vendor prices treated as stable.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Meridian is modelling one resolved service request with a human-approved copilot. Assigned value or price is 100 value units per resolved request; variable service cost is 55, variable technical cost is 20, and expected failure or rework cost is 10. Fixed platform and team costs are not included in contribution.",
+    "steps": [
+      "Separate the costs: the 100 assigned value and 55 service, 20 technical, and 10 expected failure/rework are per-request variable items; the platform licence and core team are fixed and held outside this contribution calculation.",
+      "Calculate contribution: 100 − 55 − 20 − 10 = 15 value units per resolved request before fixed costs.",
+      "Run a sensitivity check: if expected failure/rework cost doubles from 10 to 20 because verification misses more errors, contribution becomes 100 − 55 − 20 − 20 = 5, a two-thirds fall.",
+      "Check adoption and segment differences: if one request type has longer verification time or lower automation coverage, calculate its contribution separately rather than reporting one blended average.",
+      "List evidence needed: measured verification minutes, observed rework rate, cost to serve, support demand, adoption by segment, and quality guardrails."
+    ],
+    "result": "Why this matters: contribution is only 15 before fixed costs under illustrative assumptions, and a plausible change in the failure/rework rate cuts it to 5. Handle-time savings alone would overstate the economics; sensitivity, segment views, and evidence are needed before claiming the model scales."
+  },
+  "exercise": {
+    "guided": [
+      "Classify supplied Meridian value, revenue, fixed-cost, and variable-cost drivers in a table with evidence status.",
+      "Calculate contribution per unit from a supplied request and show the formula."
+    ],
+    "variation": [
+      "Change adoption, verification time, and failure rate; recalculate contribution and identify which change most affects the result.",
+      "Mark which costs are fixed versus variable and explain why moving a cost between categories changes the conclusion."
+    ],
+    "transfer": [
+      "Build a one-page value and business-model canvas with two stakeholder outcomes, cost drivers, and evidence status.",
+      "Add a unit-economics model with contribution per unit, one sensitivity check, and a list of evidence needed to validate it."
+    ]
+  },
+  "misconception": {
+    "claim": "Unit economics equals total company profitability, and automation savings always scale.",
+    "selfCheck": "Separate fixed from variable costs, include adoption, human review, support, and rework, and test the model by segment and sensitivity before calling it profitable or scalable."
+  },
+  "failureModes": [
+    {
+      "mode": "Cherry-picked pilot economics",
+      "signal": "The business case uses a best-case request, excludes integration or verification effort, and ignores segments with higher cost to serve.",
+      "response": "Rebuild contribution from observed segment-level costs, include all variable and fixed drivers, and run sensitivity checks."
+    },
+    {
+      "mode": "Omitted labour or failure costs",
+      "signal": "Contribution counts only compute or licence cost and omits human verification, support, expected rework, or failure handling.",
+      "response": "Add the missing human and rework costs as variable drivers and recalculate before comparing options."
+    },
+    {
+      "mode": "Averages hiding unequal segments",
+      "signal": "One blended average looks positive while one request type or beneficiary group loses value or bears extra verification work.",
+      "response": "Report contribution by segment and adoption pattern, and record who captures value versus who bears cost."
+    },
+    {
+      "mode": "Incentives rewarding unsafe volume",
+      "signal": "The pricing or measure rewards requests processed quickly while quality or rework guardrails are absent.",
+      "response": "Pair economic measures with quality guardrails, verified outcome rates, and review capacity so volume cannot override safety or accuracy."
+    },
+    {
+      "mode": "Vendor prices treated as stable facts",
+      "signal": "A single external price is baked into the model without date, range, or evidence status.",
+      "response": "Label illustrative units, state assumptions, and refresh pricing or cost evidence at implementation time."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "Value proposition, business-model canvas, and contribution model with sensitivity, segment views, and assumed evidence.",
+    "technical": "Cost-driver model linked to usage, quality, human review, support, rework, and architecture telemetry."
+  },
+  "lab": {
+    "type": "unit-economics",
+    "title": "Meridian unit-economics and value model",
+    "description": "Model contribution per resolved request, run a sensitivity check, and complete the value and business-model artifact. Blank or placeholder entries do not pass.",
+    "data": {
+      "scenario": "Meridian is evaluating a human-approved copilot for one resolved service request. All values are fictional illustrative units, not vendor prices or measured market costs. Fixed platform and team costs are excluded from contribution per unit.",
+      "artifact": "A unit-economics model with contribution per unit, a sensitivity check, two-stakeholder value proposition, fixed and variable cost classification, and evidence to validate.",
+      "evidence": [
+        "Assigned value or price per resolved request: 100 value units.",
+        "Variable service cost per request: 55 value units including human verification and support effort.",
+        "Variable technical cost per request: 20 value units for compute and integration usage.",
+        "Expected failure or rework cost per request: 10 value units.",
+        "Fixed platform licence and core team costs exist but are not included in contribution per unit.",
+        "Sensitivity case: expected failure/rework cost doubles from 10 to 20 value units per request.",
+        "Segment risk: one request type requires longer verification and may have a different contribution than the blended average."
+      ],
+      "decisions": [
+        {
+          "id": "fixed-vs-variable",
+          "prompt": "Which cost should be treated as a fixed cost rather than included in contribution per request?",
+          "options": [
+            "The 10 expected failure/rework cost per request",
+            "The 20 variable technical cost per request",
+            "The platform licence and core team capacity cost that does not vary with each resolved request",
+            "The 55 variable service cost per request"
+          ],
+          "expected": "The platform licence and core team capacity cost that does not vary with each resolved request",
+          "feedback": "The three per-request costs scale with request volume and belong in contribution; platform capacity and core team cost do not vary per request.",
+          "explanation": "Contribution per unit subtracts variable costs only; fixed costs are covered separately after contribution is known."
+        },
+        {
+          "id": "missing-review-cost",
+          "prompt": "A pilot reports contribution as 100 − 55 − 20 = 25 but omits verification time and expected rework. What is the best correction?",
+          "options": [
+            "Accept 25 because pilots are always optimistic",
+            "Add the omitted verification and expected failure/rework costs, recalculating contribution and testing sensitivity to verification time and failure rate",
+            "Move all costs to fixed costs so contribution looks higher",
+            "Compare only against vendor list prices"
+          ],
+          "expected": "Add the omitted verification and expected failure/rework costs, recalculating contribution and testing sensitivity to verification time and failure rate",
+          "feedback": "Omitting real human-review and rework cost overstates contribution; reclassifying costs hides rather than repairs the error.",
+          "explanation": "Human review and expected failure/rework are economic costs per request and must be included in the variable cost and sensitivity analysis."
+        },
+        {
+          "id": "two-stakeholders",
+          "prompt": "How should the value proposition define value for at least two stakeholders?",
+          "options": [
+            "Count only Meridian's handle-time savings",
+            "Connect business-customer outcomes such as faster consistent resolution with agent verification workload and risk-control outcomes, then link them to willingness to adopt and cost to serve",
+            "Assume every minute saved converts automatically to cash",
+            "Use only the technical model accuracy score"
+          ],
+          "expected": "Connect business-customer outcomes such as faster consistent resolution with agent verification workload and risk-control outcomes, then link them to willingness to adopt and cost to serve",
+          "feedback": "Handle-time savings and accuracy scores are partial and can shift verification burden or risk to others; value must be stated for each stakeholder.",
+          "explanation": "The value proposition connects outcomes for customers, agents, and risk control to adoption, cost to serve, and the business model."
+        },
+        {
+          "id": "scaling-evidence",
+          "prompt": "Which evidence set best supports scaling the copilot economics?",
+          "options": [
+            "One pilot average blended across all request types with vendor prices treated as fixed",
+            "Segment-level adoption, verification time, failure/rework rate, integration and support cost, retention evidence, and sensitivity ranges with assumptions marked",
+            "Only the number of demonstrations booked",
+            "A single satisfied executive sponsor"
+          ],
+          "expected": "Segment-level adoption, verification time, failure/rework rate, integration and support cost, retention evidence, and sensitivity ranges with assumptions marked",
+          "feedback": "A blended pilot average, demo count, or sponsor enthusiasm does not establish that unit economics hold at scale across segments.",
+          "explanation": "Scaling claims need segment-level observed drivers, quality evidence, and explicit uncertainty rather than a single favourable average."
+        }
+      ],
+      "calculations": [
+        {
+          "id": "contribution-per-unit",
+          "label": "Contribution per resolved request: 100 − 55 − 20 − 10",
+          "answer": 15,
+          "tolerance": 0,
+          "unit": "value units per request",
+          "formula": "100 − 55 − 20 − 10 = 15"
+        },
+        {
+          "id": "sensitivity-contribution",
+          "label": "Sensitivity check: contribution when expected failure/rework doubles from 10 to 20 (100 − 55 − 20 − 20)",
+          "answer": 5,
+          "tolerance": 0,
+          "unit": "value units per request",
+          "formula": "100 − 55 − 20 − 20 = 5"
+        }
+      ],
+      "fields": [
+        {
+          "id": "value-proposition",
+          "label": "Define value for at least two stakeholders and link it to the business model, adoption, and cost to serve.",
+          "minLength": 50,
+          "minWords": 8
+        },
+        {
+          "id": "cost-model",
+          "label": "List fixed and variable cost drivers, including human review, support, compute, integration, and expected failure/rework.",
+          "minLength": 50,
+          "minWords": 8
+        },
+        {
+          "id": "sensitivity-and-evidence",
+          "label": "Record the sensitivity result and the evidence needed to validate adoption, cost-to-serve, and segment differences.",
+          "minLength": 50,
+          "minWords": 8
+        },
+        {
+          "id": "assumptions-limits",
+          "label": "State assumptions, illustrative-unit limits, segment risks, and what remains uncertain in the model.",
+          "minLength": 40,
+          "minWords": 6
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 75,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-301-16-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which pair correctly separates fixed and variable costs?",
+        "explanation": "Fixed costs do not vary with the number of resolved requests; variable costs change with usage, labour per request, support, compute, and expected rework.",
+        "difficulty": "easy",
+        "concept": "fixed versus variable costs",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fixed costs do not vary with the number of resolved requests; variable costs change with usage, labour per request, support, compute, and rework"
+          },
+          {
+            "id": "b",
+            "text": "Fixed costs change with every request while variable costs never change regardless of volume, and contribution treats both categories as identical when comparing options"
+          },
+          {
+            "id": "c",
+            "text": "Fixed costs are only salaries; variable costs are only vendor prices"
+          },
+          {
+            "id": "d",
+            "text": "Fixed and variable costs are the same thing when calculating contribution"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "ST-301-16-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "What does contribution per unit represent?",
+        "explanation": "Contribution per unit is value or price per unit minus variable costs per unit, before fixed costs; it is not total company profit or fixed-cost coverage.",
+        "difficulty": "easy",
+        "concept": "contribution per unit",
+        "options": [
+          {
+            "id": "a",
+            "text": "Total company profit after all fixed costs, taxes, financing, and executive overhead have been deducted from the sum of every request processed"
+          },
+          {
+            "id": "b",
+            "text": "Revenue per unit minus only fixed costs"
+          },
+          {
+            "id": "c",
+            "text": "The margin before fixed costs: value or price per unit minus variable service, technical, and expected failure/rework costs"
+          },
+          {
+            "id": "d",
+            "text": "The total budget available for automation vendors"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      },
+      {
+        "id": "ST-301-16-Q3",
+        "type": "numeric",
+        "cognitiveLevel": "numeric",
+        "question": "One resolved request has assigned value or price 100, variable service cost 55, variable technical cost 20, and expected failure/rework cost 10. What is the contribution per unit before fixed costs?",
+        "explanation": "Contribution subtracts variable costs from value or price: 100 − 55 − 20 − 10 = 15 value units per request.",
+        "difficulty": "medium",
+        "concept": "contribution calculation",
+        "answer": 15,
+        "tolerance": 0,
+        "unit": "value units per request"
+      },
+      {
+        "id": "ST-301-16-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A pilot calculates contribution as 100 − 55 − 20 = 25 but does not include coordinator verification time or expected rework. What is the best correction?",
+        "explanation": "Omitted verification and rework are real variable costs. Include them in the cost base and recalculate contribution before comparing options.",
+        "difficulty": "medium",
+        "concept": "missing human-review and rework costs",
+        "options": [
+          {
+            "id": "a",
+            "text": "Accept 25 because pilot estimates are usually optimistic and human review is already included in the 55 value-unit service cost shown in the summary"
+          },
+          {
+            "id": "b",
+            "text": "Move verification and rework into fixed costs so contribution stays 25"
+          },
+          {
+            "id": "c",
+            "text": "Ignore them because human review is not an economic cost"
+          },
+          {
+            "id": "d",
+            "text": "Include human-review and expected failure/rework costs in variable cost and recalculate contribution before comparing options"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ]
+      },
+      {
+        "id": "ST-301-16-Q5",
+        "type": "numeric",
+        "cognitiveLevel": "application",
+        "question": "Sensitivity check: expected failure/rework cost doubles from 10 to 20 while assigned value or price stays 100, service cost stays 55, and technical cost stays 20. What is the new contribution per unit?",
+        "explanation": "With rework at 20, contribution is 100 − 55 − 20 − 20 = 5 value units per request, down from 15.",
+        "difficulty": "medium",
+        "concept": "sensitivity check",
+        "answer": 5,
+        "tolerance": 0,
+        "unit": "value units per request"
+      },
+      {
+        "id": "ST-301-16-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Which analysis best compares value for two stakeholders in Meridian's copilot?",
+        "explanation": "Value must be compared across beneficiaries and cost bearers. Customer outcomes, agent review workload, and risk-control outcomes can differ, so record who captures value and who bears verification or rework.",
+        "difficulty": "hard",
+        "concept": "value for multiple stakeholders",
+        "options": [
+          {
+            "id": "a",
+            "text": "Only agent handle-time savings matter because the technical accuracy score proves value"
+          },
+          {
+            "id": "b",
+            "text": "Compare business-customer outcomes such as faster, more consistent resolution with agent review workload and risk/compliance outcomes; record who captures value and who bears verification or rework"
+          },
+          {
+            "id": "c",
+            "text": "Assume every minute saved produces the same cash value for everyone"
+          },
+          {
+            "id": "d",
+            "text": "Count only the vendor's summary slide because it is easiest to measure"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      },
+      {
+        "id": "ST-301-16-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "A business case claims 'automation removes five minutes per request, so savings scale linearly with volume'. What failure is this?",
+        "explanation": "The claim ignores adoption, human verification, integration, support, and expected rework, so handle-time savings are overclaimed and may not scale linearly.",
+        "difficulty": "medium",
+        "concept": "automation-savings overclaim",
+        "options": [
+          {
+            "id": "a",
+            "text": "Automation-savings overclaim that ignores adoption, verification, support, integration, and rework costs"
+          },
+          {
+            "id": "b",
+            "text": "Sound contribution accounting with sensitivity checks across segments, including observed verification time and expected failure or rework cost before scaling"
+          },
+          {
+            "id": "c",
+            "text": "Evidence-based segment analysis"
+          },
+          {
+            "id": "d",
+            "text": "Fixed-cost separation with explicit assumptions"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "ST-301-16-Q8",
+        "type": "multiple-choice",
+        "cognitiveLevel": "artifact",
+        "question": "A unit-economics table reports one blended average across all request types, excludes verification, and lists fixed platform costs as variable per-request costs. Which critique is strongest?",
+        "explanation": "The blended average hides segment differences, omitted verification understates variable cost, and fixed costs are misclassified. The model should separate segment economics and fixed from variable costs.",
+        "difficulty": "medium",
+        "concept": "segment averages and fixed-cost confusion",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is fine because one blended average represents every segment well enough for a launch decision, and moving fixed platform costs into variable per-request cost makes the table easier to compare with vendor quotes without segment detail"
+          },
+          {
+            "id": "b",
+            "text": "It needs more decimal places to become precise"
+          },
+          {
+            "id": "c",
+            "text": "The blended average can hide unequal segments, omitted verification understates variable cost, and fixed costs are misclassified; show segment economics and separate fixed from variable costs"
+          },
+          {
+            "id": "d",
+            "text": "It should remove fixed costs entirely because contribution never includes them"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      },
+      {
+        "id": "ST-301-16-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which evidence set best supports scaling the copilot's unit economics?",
+        "explanation": "Scaling evidence must cover segment-level adoption and cost drivers, observed verification and rework, support and integration, retention, and sensitivity ranges with assumptions marked.",
+        "difficulty": "medium",
+        "concept": "scaling evidence",
+        "options": [
+          {
+            "id": "a",
+            "text": "One pilot's best result and a vendor claim that savings grow at scale"
+          },
+          {
+            "id": "b",
+            "text": "Only the number of product demonstrations and positive anecdotes"
+          },
+          {
+            "id": "c",
+            "text": "A single executive estimate with no assumptions"
+          },
+          {
+            "id": "d",
+            "text": "Segment-level adoption, verification time, failure and rework rate, support and integration cost, and retention evidence with sensitivity ranges and assumptions marked"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S6",
+      "title": "Richard P. Rumelt, Good Strategy Bad Strategy: The Difference and Why It Matters (Crown Business, 2011)"
+    },
+    {
+      "id": "S18",
+      "title": "Alexander Osterwalder and Yves Pigneur, Business Model Generation (Wiley, 2010)"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-301-16-Q6"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-301-16-Q2"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-301-16-Q5"
+      ]
+    }
+  ]
+}

@@ -41,9 +41,10 @@ A passing learner supports the current stage with evidence, identifies component
 
 ## Review status
 
-- [x] Overall structure and lesson count validated.
-- [x] Requested-topic coverage reviewed.
-- [x] Capstone and shared assessment rules checked.
+- [x] Overall structure and lesson count validated by automated tests (technical evidence only).
+- [x] Requested-topic coverage mapped in lessons and automated contract tests (human coverage review remains open).
+- [x] Capstone and shared assessment rules encoded and tested (human calibration remains open).
 - [ ] Exact foundational bibliographic review.
 - [ ] Fast-moving market, vendor, standards, legal, and regulatory source review.
-- [ ] Full quiz authoring, accessibility pilot, and mixed-audience learner pilot.
+- [x] Full quiz and lab authoring integrated with automated structural/arithmetic/scoring checks (technical evidence only).
+- [ ] Human answer review, accessibility pilot, and mixed-audience learner pilot remain OPEN.

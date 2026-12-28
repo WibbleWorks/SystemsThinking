@@ -1,0 +1,549 @@
+{
+  "id": "ST-401-22",
+  "number": 22,
+  "level": "401",
+  "title": "Adoption, Change, Policy, and Operating Models",
+  "subtitle": "Align workflow, policy, support, capability, and trust so adoption changes work rather than producing workarounds",
+  "estimatedMinutes": 45,
+  "difficulty": "expert",
+  "prerequisites": [
+    "ST-401-21"
+  ],
+  "outcomes": [
+    "Analyse adoption across workflow, capability, trust, incentives, and accessibility.",
+    "Align policy, process, training, support, and technical operation around one change.",
+    "Define adoption measures and a trigger for correcting unintended consequences."
+  ],
+  "concepts": [
+    "adoption journey",
+    "operating model",
+    "policy lag",
+    "shadow IT and workarounds",
+    "adoption measures",
+    "correction trigger",
+    "accessibility and unequal burden"
+  ],
+  "openingExample": "Aster’s summary tool saves time in a pilot clinic but creates verification work in another. In the second clinic, clinicians must check every summary and re-enter content because the tool does not fit the existing workflow. Mandating deployment would treat a reasonable workflow concern as a training problem. Adoption depends on redesigning the work, policy, support, and technical fit together, not on telling people to use the tool more.",
+  "businessLens": "Adoption is a change in work, relationships, policy, and risk, not a download event. Operating models assign ongoing ownership, funding, support, and decision rights after the pilot ends. If support is unfunded or policy still requires the old process, people rationally work around the new tool.",
+  "technicalLens": "Identity, permissions, integrations, data quality, support, and monitoring must match actual work. Workarounds and shadow tools are feedback about design gaps such as missing write-back, duplicate entry, inaccessible layouts, or unclear accountability. Measure whether real work changes and who absorbs the burden.",
+  "content": [
+    {
+      "heading": "Adoption is multidimensional",
+      "body": "<p>Assess adoption across five dimensions: <strong>workflow</strong> (does the tool fit the sequence and timing of real work?), <strong>capability</strong> (can people use it accurately?), <strong>trust</strong> (do people believe outputs and the system behave safely?), <strong>incentives</strong> (does using it help or hurt local measures and workload?), and <strong>accessibility</strong> (can people with different devices, language, and access needs use it effectively?).</p><p>A training session addresses capability only. It cannot remove duplicate entry, an inaccessible layout, a policy conflict, or a support gap. When adoption stalls, diagnose which dimension is actually blocking use before choosing an intervention.</p>"
+    },
+    {
+      "heading": "Operating models make change durable",
+      "body": "<p>An operating model defines who owns the service, who funds it, who supports users, which decisions the product owner can make, and how policy changes are governed. A pilot often depends on volunteer effort and temporary sponsorship; scaling without funded support, clear ownership, and decision rights creates an unfunded mandate.</p><p>Align five elements around one change:</p><ul><li><strong>Policy:</strong> rules, accountability, and required verification match the new way of working.</li><li><strong>Process:</strong> workflow removes duplicate steps and defines handoffs and exceptions.</li><li><strong>Training:</strong> teaches the actual redesigned workflow and limits, not just tool clicks.</li><li><strong>Support:</strong> has named staffing, funding, escalation, and authority to resolve issues.</li><li><strong>Technical operation:</strong> identity, permissions, integrations, data quality, accessibility, and monitoring fit the work.</li></ul>"
+    },
+    {
+      "heading": "Feedback loops in adoption",
+      "body": "<p>Adoption contains reinforcing loops. Early usefulness can build trust, which increases use, which generates feedback and better fit. Conversely, extra verification can reduce trust, increase workarounds, and produce stale or fragmented data that makes the tool less useful and reinforces avoidance.</p><p>Use a bounded cohort and observe both loops. A clinic that reports extra verification work may be revealing a structural burden, not resistance to change. Participative redesign with affected users can change the workflow and policy so the useful loop has a chance to operate.</p>"
+    },
+    {
+      "heading": "Policy lag, shadow IT, and workarounds",
+      "body": "<p><strong>Policy lag</strong> happens when the technology and workflow change but the rules still require the old process, such as dual documentation or a second reviewer for every summary. People then keep private spreadsheets, copy content between tools, or use unapproved assistants to get work done. This shadow IT is often a rational response to an unworkable design.</p><p>Treat workarounds as evidence. Ask what burden, missing capability, or conflicting rule the workaround avoids, and whether the risk it creates should be fixed by changing the design, policy, support, or access rather than by punishing users.</p>"
+    },
+    {
+      "heading": "Adoption measures and correction triggers",
+      "body": "<p>Logins and download counts measure exposure, not adoption. Better measures include use in the intended workflow, proportion of work completed through the new path, verification and rework burden, workaround or shadow-tool signals, support demand, accessibility barriers, and differential burden across roles or sites.</p><p>Define a correction trigger with an owner and action. For example, if verification time per summary, workaround use, or accessibility failures cross a stated threshold for a defined period, the support or product owner pauses expansion and co-designs a fix with affected clinics. Measures must not hide coercion or unequal burden behind an average.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Aster’s summary tool saves time in one pilot clinic but creates verification and duplicate-entry work in another. Leadership wants to scale to all clinics next quarter.",
+    "steps": [
+      "Map the adoption journey and operating responsibilities: who owns the tool, who funds support, who can change workflow guidance, and what policy still governs documentation.",
+      "Diagnose the differential burden: clinic A saves time, while clinic B adds verification and re-entry because the integration does not write back and the policy requires dual documentation.",
+      "Consult the resistant clinic and treat its concern as valid evidence. Redesign the workflow to remove duplicate entry, update policy so verification is proportional to risk, and clarify who remains accountable for final actions.",
+      "Fix technical fit: check identity, permissions, write-back, data quality, accessibility, and monitoring against actual work, and provide a route for clinicians to report workarounds.",
+      "Set adoption measures and a correction trigger with a named support owner: track verification burden, workaround use, accessibility issues, and support demand, not logins alone.",
+      "Scale through a bounded cohort first, with a funded support owner and a review point that can pause expansion or revise policy."
+    ],
+    "result": "The plan addresses both reinforcing loops: early usefulness can build trust and use, while verification burden, policy lag, and missing support are corrected before they harden into workarounds. Training supports the redesigned workflow; it is not used to paper over a structural burden."
+  },
+  "exercise": {
+    "guided": [
+      "Map the adoption journey and operating responsibilities for a supplied change: who uses it, who supports it, who funds it, who owns policy, and who decides workflow changes.",
+      "Classify each adoption barrier by workflow, capability, trust, incentive, or accessibility, and name the evidence you would need to confirm it."
+    ],
+    "variation": [
+      "Represent a resistant stakeholder whose concern is valid, such as extra verification work or an accessibility barrier. Revise the change, policy, support, and measures rather than blaming the stakeholder.",
+      "Change one constraint, such as removal of funded support or a new dual-documentation rule, and trace the likely workaround and correction trigger."
+    ],
+    "transfer": [
+      "Deliver an adoption and operating plan for your selected case pack with policy, process, training, support, technical operation, measures, and correction triggers.",
+      "Have a reviewer challenge whether your adoption metrics would reveal coercion or unequal burden, and whether support is funded beyond the pilot."
+    ]
+  },
+  "misconception": {
+    "claim": "Resistance means ignorance, and training solves policy mismatch.",
+    "selfCheck": "Identify the reasonable incentive or workflow reason behind the resistance and test whether the design addresses it. If verification work, duplicate entry, accessibility barriers, or policy conflict remain after training, the problem is structural, not a knowledge gap."
+  },
+  "failureModes": [
+    {
+      "mode": "Coercion and mandatory rollout",
+      "signal": "Leaders mandate use and treat objections as training gaps while workload and verification burden rise.",
+      "response": "Pause expansion, diagnose workflow/policy barriers with affected users, and redesign the work and support before scaling."
+    },
+    {
+      "mode": "Shadow IT and workarounds",
+      "signal": "Staff copy data into spreadsheets or unapproved tools to avoid duplicate entry, slow permissions, or inaccessible interfaces.",
+      "response": "Treat workarounds as design feedback, fix the underlying workflow or technical gap, and provide a safe reporting path."
+    },
+    {
+      "mode": "Unfunded support and policy lag",
+      "signal": "Pilot volunteers absorb support demand after rollout, or policy still requires the old process alongside the new tool.",
+      "response": "Name and fund the ongoing support owner, set escalation and decision rights, and update policy and process with the accountable policy owner."
+    },
+    {
+      "mode": "Adoption metrics hide coercion or unequal burden",
+      "signal": "Logins and summary counts rise while a site or role reports extra verification, accessibility barriers, or unequal workload.",
+      "response": "Measure work in the intended workflow, verification and rework burden, workarounds, accessibility, and subgroup impacts, and add a trigger with authority to act."
+    }
+  ],
+  "lab": {
+    "type": "adoption-plan",
+    "title": "Build Aster’s adoption and operating plan",
+    "description": "Diagnose differential workflow burden across two clinics, align policy, process, training, support, and technical operation, and define adoption measures with a correction trigger and owner.",
+    "data": {
+      "scenario": "Aster’s summary tool is being considered for wider rollout. In Clinic A, 30 summaries per day are produced and each saves an illustrative 8 minutes. In Clinic B, 40 summaries per day are produced; each adds an illustrative 5 minutes of verification work, and clinicians must re-enter summary content because there is no write-back. Policy still requires dual documentation for referrals, and pilot support is an unfunded volunteer inbox. The current adoption dashboard reports logins only. Accessibility review found that screen-magnification users lose section headings in the summary view.",
+      "artifact": "Adoption impact assessment, operating-model charter, change and training plan, and measures with correction triggers.",
+      "evidence": [
+        "Clinic A: 30 summaries per day, illustrative 8 minutes saved per summary.",
+        "Clinic B: 40 summaries per day, illustrative 5 minutes added verification per summary, plus duplicate re-entry and dual documentation.",
+        "Pilot support is an unfunded volunteer inbox with no named owner or escalation path.",
+        "Policy still requires dual documentation for referrals; the summary tool does not write back to the main record.",
+        "Adoption dashboard tracks logins only.",
+        "Screen-magnification users report lost section headings and navigation cues in the summary view.",
+        "Clinic workloads differ; calculate any illustrative net only from the stated inputs rather than using an average as the decision measure."
+      ],
+      "decisions": [
+        {
+          "id": "adoptionBarrier",
+          "prompt": "Clinic B pushes back on the summary tool. Which diagnosis best fits the evidence?",
+          "options": [
+            "A capability problem only: Clinic B needs a longer training session and reminder emails.",
+            "A workflow and policy mismatch: Clinic B absorbs verification and duplicate-entry work under the dual-documentation rule, so its concern is valid design evidence rather than simple resistance.",
+            "A trust problem only: Clinic B does not believe in automation and should be mandated to use the tool.",
+            "A technical bug with no operating-model implications; fixing the tool alone removes all burden."
+          ],
+          "expected": "A workflow and policy mismatch: Clinic B absorbs verification and duplicate-entry work under the dual-documentation rule, so its concern is valid design evidence rather than simple resistance.",
+          "feedback": "Training, belief, or tooling alone do not explain the added verification and re-entry work caused by the current workflow and policy.",
+          "explanation": "Adoption barriers cross workflow, incentives, and policy. Clinic B’s burden is measurable and should reshape the rollout design."
+        },
+        {
+          "id": "operatingModel",
+          "prompt": "Which operating-model decision best supports durable adoption beyond the pilot?",
+          "options": [
+            "Keep the volunteer pilot inbox indefinitely and ask clinicians to answer each other’s questions.",
+            "Assume the technology vendor will own all workflow, policy, and support decisions.",
+            "Leave support to each clinic’s informal champions and review only when logins drop.",
+            "Name a funded product and support owner with first-line support staffing, escalation routes, and clear decision rights for workflow and policy changes."
+          ],
+          "expected": "Name a funded product and support owner with first-line support staffing, escalation routes, and clear decision rights for workflow and policy changes.",
+          "feedback": "Volunteer support and informal champions are unfunded and fragile; vendor ownership does not settle local policy, workflow, or accountability.",
+          "explanation": "An operating model names ongoing ownership, funding, support, and decision rights so adoption does not depend on pilot goodwill."
+        },
+        {
+          "id": "policyAndWorkflow",
+          "prompt": "Which change best aligns policy, process, training, and technical operation?",
+          "options": [
+            "Revise policy so verification is proportional to risk, remove duplicate re-entry through write-back where feasible, and train clinicians on the redesigned workflow and final-action accountability.",
+            "Keep the dual-documentation policy and add a mandatory two-hour training module for every clinician.",
+            "Mandate use next quarter and track logins weekly without changing the policy or integration.",
+            "Grant informal exceptions to Clinic B and tell clinicians to coordinate privately."
+          ],
+          "expected": "Revise policy so verification is proportional to risk, remove duplicate re-entry through write-back where feasible, and train clinicians on the redesigned workflow and final-action accountability.",
+          "feedback": "More training or mandates leave structural burden in place; informal exceptions create hidden policy and risk inconsistency.",
+          "explanation": "Policy, workflow, training, and technical integration must all fit the actual work while keeping final-action accountability explicit."
+        },
+        {
+          "id": "correctionTrigger",
+          "prompt": "Which adoption measure and correction trigger is most useful for catching unintended burden?",
+          "options": [
+            "Trigger: weekly logins fall below 80% of licensed staff; action: send reminder emails and require manager follow-up.",
+            "Trigger: quarterly satisfaction score falls below 4 out of 5; action: deliver another training session.",
+            "Trigger: annual budget review shows continued spending; action: continue rollout as planned.",
+            "Trigger: verification burden exceeds 6 minutes per summary, shadow-tool or workaround use exceeds 10% of summaries, or accessibility barriers persist for two weeks; action: support owner pauses expansion and co-designs a workflow, policy, or technical fix with affected clinics."
+          ],
+          "expected": "Trigger: verification burden exceeds 6 minutes per summary, shadow-tool or workaround use exceeds 10% of summaries, or accessibility barriers persist for two weeks; action: support owner pauses expansion and co-designs a workflow, policy, or technical fix with affected clinics.",
+          "feedback": "Login reminders, satisfaction-only reviews, and budget reviews can hide coercion, inequity, accessibility barriers, and structural burden.",
+          "explanation": "The trigger measures work burden, workarounds, and accessibility, and it links breach to a named owner with authority to pause and redesign."
+        }
+      ],
+      "calculations": [
+        {
+          "id": "clinicASavedMinutes",
+          "label": "Illustrative time saved in Clinic A per day (30 summaries × 8 minutes saved)",
+          "answer": 240,
+          "tolerance": 0,
+          "unit": "minutes per day"
+        },
+        {
+          "id": "clinicBVerificationMinutes",
+          "label": "Illustrative verification minutes added in Clinic B per day (40 summaries × 5 minutes added)",
+          "answer": 200,
+          "tolerance": 0,
+          "unit": "minutes per day"
+        },
+        {
+          "id": "networkNetMinutes",
+          "label": "Illustrative net time saved across both clinics per day (240 − 200)",
+          "answer": 40,
+          "tolerance": 0,
+          "unit": "minutes per day"
+        }
+      ],
+      "fields": [
+        {
+          "id": "adoptionImpactAssessment",
+          "label": "Adoption impact assessment: cover workflow, capability, trust, incentives, accessibility, and differential burden across clinics",
+          "minLength": 60,
+          "minWords": 9
+        },
+        {
+          "id": "operatingModelCharter",
+          "label": "Operating-model charter: name the ongoing owner, funding, support staffing and escalation, policy owner, and decision rights",
+          "minLength": 50,
+          "minWords": 8
+        },
+        {
+          "id": "changeAndTrainingPlan",
+          "label": "Change plan: align policy, process, training, support, and technical operation, including write-back, accessibility fixes, and who remains accountable for final actions",
+          "minLength": 60,
+          "minWords": 9
+        },
+        {
+          "id": "measuresAndCorrectionTriggers",
+          "label": "Adoption measures and correction triggers: list measures beyond logins, thresholds, named owner, and action when breached",
+          "minLength": 50,
+          "minWords": 8
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 80,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-401-22-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which list best combines adoption dimensions and operating-model responsibilities?",
+        "explanation": "Adoption spans workflow, capability, trust, incentives, and accessibility; an operating model adds ongoing ownership, funding, support, and decision rights.",
+        "difficulty": "easy",
+        "concept": "adoption and operating-model dimensions",
+        "options": [
+          {
+            "id": "a",
+            "text": "Download counts, licence totals, training hours, and help-desk tickets"
+          },
+          {
+            "id": "b",
+            "text": "Project budget, launch date, vendor contract, and communication plan"
+          },
+          {
+            "id": "c",
+            "text": "Workflow, capability, trust, incentives, and accessibility; plus ongoing ownership, funding, support, and decision rights"
+          },
+          {
+            "id": "d",
+            "text": "Server capacity, login records, feature list, and release cadence"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      },
+      {
+        "id": "ST-401-22-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "How should deployment be distinguished from adoption?",
+        "explanation": "Deployment makes a tool available; adoption is the change in real work and use supported by capability, trust, workflow fit, incentives, and accessibility.",
+        "difficulty": "easy",
+        "concept": "deployment versus adoption",
+        "options": [
+          {
+            "id": "a",
+            "text": "Deployment means people use the tool in daily work; adoption means the software is installed"
+          },
+          {
+            "id": "b",
+            "text": "They are the same event measured by login counts"
+          },
+          {
+            "id": "c",
+            "text": "Adoption is a one-time training session; deployment is the budget approval"
+          },
+          {
+            "id": "d",
+            "text": "Deployment makes a tool available; adoption is changed work and use in context, supported by workflow fit, capability, trust, incentives, and accessibility"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ]
+      },
+      {
+        "id": "ST-401-22-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Clinic B’s clinicians must verify every summary and re-enter its content under a dual-documentation rule. Which diagnosis best explains the workflow barrier?",
+        "explanation": "The barrier is structural: verification and duplicate entry under policy add workload, so adoption requires workflow, policy, and integration changes rather than training alone.",
+        "difficulty": "medium",
+        "concept": "workflow barrier diagnosis",
+        "options": [
+          {
+            "id": "a",
+            "text": "Clinicians lack belief in automation and just need a stronger mandate"
+          },
+          {
+            "id": "b",
+            "text": "Verification and duplicate entry create real extra work under current policy and integration; the design and policy need to change, not just training"
+          },
+          {
+            "id": "c",
+            "text": "The tool is fully aligned with the work and the concern is only a communication issue"
+          },
+          {
+            "id": "d",
+            "text": "The clinic has too many staff and should reduce headcount"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      },
+      {
+        "id": "ST-401-22-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which action best aligns policy, training, and workflow for the Aster summary change?",
+        "explanation": "The policy should make verification proportional to risk, workflow should remove duplicate entry, and training should teach the redesigned workflow and accountability.",
+        "difficulty": "medium",
+        "concept": "policy and training alignment",
+        "options": [
+          {
+            "id": "a",
+            "text": "Revise policy so verification is proportional to risk, remove duplicate re-entry where feasible, and train clinicians on the revised workflow and final-action accountability"
+          },
+          {
+            "id": "b",
+            "text": "Keep the old policy and add a training module telling staff to work harder"
+          },
+          {
+            "id": "c",
+            "text": "Change the tool but leave policy and workflow untouched so staff decide locally"
+          },
+          {
+            "id": "d",
+            "text": "Remove the verification requirement entirely without assessing risk or accountability"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "ST-401-22-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which choice best assigns ongoing support ownership after the Aster pilot?",
+        "explanation": "Ongoing support requires a funded named owner, first-line staffing, escalation, and authority to update workflow guidance; volunteer champions are not a durable operating model.",
+        "difficulty": "medium",
+        "concept": "support ownership",
+        "options": [
+          {
+            "id": "a",
+            "text": "Each clinic’s informal champions answer questions in their spare time with no funded hours"
+          },
+          {
+            "id": "b",
+            "text": "The pilot inbox remains open with volunteer coverage and no named owner"
+          },
+          {
+            "id": "c",
+            "text": "The technology vendor answers all workflow and policy questions without local involvement"
+          },
+          {
+            "id": "d",
+            "text": "Name a funded support owner with first-line staffing, escalation routes, and authority to update workflow guidance and resolve recurring issues"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ]
+      },
+      {
+        "id": "ST-401-22-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Aster leaders propose mandating the summary tool everywhere next month. Which comparison of mandate versus participative redesign is best supported?",
+        "explanation": "A mandate applied to a known workflow and policy mismatch tends to produce workarounds and hidden burden; participative redesign with a bounded cohort can fix the structural issue and build trust.",
+        "difficulty": "hard",
+        "concept": "mandate versus participative redesign",
+        "options": [
+          {
+            "id": "a",
+            "text": "Mandating a tool while known verification and policy burdens remain risks workarounds and hidden inequity; a bounded cohort with participative workflow and policy redesign addresses the valid concern and tests the change"
+          },
+          {
+            "id": "b",
+            "text": "Mandates always produce adoption faster and eliminate the need for support or policy changes"
+          },
+          {
+            "id": "c",
+            "text": "Participative redesign means letting each clinic use any tool it prefers with no shared accountability"
+          },
+          {
+            "id": "d",
+            "text": "The choice is irrelevant because adoption depends only on individual motivation"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "ST-401-22-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "Which pattern most clearly shows the unreasonable “resistance equals ignorance” framing?",
+        "explanation": "This framing treats a valid workload or policy concern as a knowledge deficit, mandates use, and measures logins only, hiding coercion and burden.",
+        "difficulty": "medium",
+        "concept": "resistance framing failure",
+        "options": [
+          {
+            "id": "a",
+            "text": "A clinic reports extra verification work; the team maps the workflow and revises policy with clinicians"
+          },
+          {
+            "id": "b",
+            "text": "A leader says objecting clinicians lack training, mandates deployment, and tracks logins while ignoring added verification work and workarounds"
+          },
+          {
+            "id": "c",
+            "text": "Support staff escalate recurring usability issues to a funded owner"
+          },
+          {
+            "id": "d",
+            "text": "A bounded cohort measures burden and accessibility before expansion"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      },
+      {
+        "id": "ST-401-22-Q8",
+        "type": "multi-select",
+        "cognitiveLevel": "artifact",
+        "question": "Review this adoption-plan fragment: “Support: pilot inbox monitored by volunteers with no funded staff or named owner. Rollout: first cohort has a review date. Policy: dual documentation still required for all referrals after introducing summaries. Training: recorded demo plus quick reference.” Which two findings are the most serious operating-model gaps?",
+        "explanation": "Unfunded, unowned support and policy lag leave structural burden and workarounds unaddressed; a bounded cohort and training materials do not fix those gaps.",
+        "difficulty": "medium",
+        "concept": "adoption artifact critique",
+        "options": [
+          {
+            "id": "a",
+            "text": "Support relies on volunteers with no funded staffing or named owner"
+          },
+          {
+            "id": "b",
+            "text": "The first cohort has a scheduled review date"
+          },
+          {
+            "id": "c",
+            "text": "Policy still requires dual documentation for all referrals despite the new summary tool"
+          },
+          {
+            "id": "d",
+            "text": "Training includes a recorded demonstration and quick reference"
+          }
+        ],
+        "correctOptionIds": [
+          "a",
+          "c"
+        ]
+      },
+      {
+        "id": "ST-401-22-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Which adoption measure and correction trigger best detects unintended burden from the Aster rollout?",
+        "explanation": "A useful trigger measures verification/rework burden, workarounds, accessibility barriers, and differential impact, and ties breach to a named owner with authority to pause and redesign.",
+        "difficulty": "hard",
+        "concept": "correction trigger evaluation",
+        "options": [
+          {
+            "id": "a",
+            "text": "Trigger when weekly logins fall below 80%; action is reminder emails and manager follow-up"
+          },
+          {
+            "id": "b",
+            "text": "Trigger when quarterly satisfaction falls below 4 out of 5; action is another training session"
+          },
+          {
+            "id": "c",
+            "text": "Trigger at annual budget review; action is continue rollout if spending is within plan"
+          },
+          {
+            "id": "d",
+            "text": "Trigger when verification burden exceeds 6 minutes per summary, shadow-tool use exceeds 10%, or accessibility barriers persist for two weeks; action is the support owner pausing expansion and co-designing a fix with affected clinics"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S3",
+      "title": "Peter Checkland, Systems Thinking, Systems Practice (Wiley, 1981; 1999 edition with soft systems methodology)"
+    },
+    {
+      "id": "S2",
+      "title": "Peter M. Senge, The Fifth Discipline: The Art and Practice of the Learning Organization (rev. ed., Doubleday, 2006)"
+    },
+    {
+      "id": "S19",
+      "title": "John P. Kotter, Leading Change (Harvard Business Review Press; edition varies)"
+    },
+    {
+      "id": "S17",
+      "title": "Eric L. Trist and Kenneth W. Bamforth, “Some Social and Psychological Consequences of the Longwall Method of Coal-Getting,” Human Relations 4(1) (1951)"
+    }
+  ],
+  "evidenceOptions": {
+    "business": "Adoption impact assessment, policy and change plan, operating-model charter, and correction-trigger register.",
+    "technical": "Rollout and dependency plan with identity, permissions, integration, accessibility, support, telemetry, and workaround monitoring."
+  },
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-401-22-Q1"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-401-22-Q4"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-401-22-Q9"
+      ]
+    }
+  ]
+}

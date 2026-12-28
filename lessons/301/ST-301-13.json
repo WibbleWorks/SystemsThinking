@@ -1,0 +1,517 @@
+{
+  "id": "ST-301-13",
+  "number": 13,
+  "level": "301",
+  "title": "Evaluating Options Under Uncertainty and Real Options",
+  "subtitle": "Compare commitments by scenarios, reversibility, and learning value",
+  "estimatedMinutes": 45,
+  "difficulty": "advanced",
+  "prerequisites": [
+    "ST-201-12"
+  ],
+  "outcomes": [
+    "Compare options across scenarios using explicit assumptions and sensitivity checks.",
+    "Identify options to pilot, stage, defer, expand, or abandon, with triggers and costs.",
+    "Explain why flexibility can have value without guaranteeing a successful outcome."
+  ],
+  "concepts": [
+    "scenario evaluation",
+    "expected value and downside",
+    "real options",
+    "reversibility and lock-in",
+    "staging triggers",
+    "value of information"
+  ],
+  "openingExample": "Aster can commit to a large coordination platform before demand is understood, or fund a small pilot that preserves the choice to scale, change, or stop. The pilot is not automatically better: it buys information only if it can change a later decision, and it carries its own cost, delay, and data or contractual exposure.",
+  "businessLens": "Evaluation includes strategic fit, downside, learning, timing, and reversibility. Expected value alone can hide unacceptable losses, correlated risks, or a commitment that removes future choice; the business question is which decision can still be changed if evidence turns out badly.",
+  "technicalLens": "Architecture choices differ in lock-in, migration cost, observability, and the expense of reversal. A pilot is useful only if it can inform a real later decision, and a technically reversible pilot can still create irreversible data, identity, or contractual exposure.",
+  "content": [
+    {
+      "heading": "Scenarios, expected value, and downside",
+      "body": "<p>A scenario table makes assumptions visible: states of the world, their illustrative probabilities, the benefit or cost in each state, and the net consequence. Expected value is a weighted average, not a guarantee and not a complete decision rule.</p><p>Why it matters: an average can look tolerable while one state contains a loss the organisation cannot absorb. Compare the spread and downside explicitly, check whether probabilities are evidence or guesses, and test whether a small change in a key assumption reverses the ranking. Sensitivity checks are not decoration; they show which assumption carries the decision.</p><ul><li><strong>Expected net</strong> combines benefits and costs across states.</li><li><strong>Downside exposure</strong> shows what happens in the worst credible state.</li><li><strong>Correlation</strong> asks whether several options or risks fail together rather than independently.</li></ul>"
+    },
+    {
+      "heading": "Real options are decisions, not free wishes",
+      "body": "<p>A real option keeps a choice alive: defer until demand is clearer, stage a commitment behind evidence, scale after a successful pilot, or abandon a failing path. Unlike a financial derivative, a real option is embedded in a project, contract, architecture, or operating choice.</p><p>Why flexibility has value: a staged choice can avoid a bad irreversible commitment after learning arrives. That value is conditional on the pilot actually producing decision-relevant evidence and on someone having the authority and trigger to act. Flexibility also has a direct cost: pilot spending, duplicated work, delay, parallel systems, management attention, and possible lock-in through data, integrations, or exclusivity.</p><p>Name four things for every real option: the decision preserved, the trigger or evidence that will move the decision, the expiry or review point, and the cost of keeping it open. A pilot without decision rights or a review date is an expense, not an option.</p>"
+    },
+    {
+      "heading": "Reversibility, lock-in, and staging triggers",
+      "body": "<p>Reversal cost is wider than switching software. It includes migration effort, retraining, data extraction, contract termination, integration rebuild, regulatory or privacy obligations, and the service disruption of changing course. Delaying a decision also has a cost because benefits arrive later and competitors or demand may move.</p><p>Choose a trigger that is observable and pre-agreed. A favourable review trigger can scale a staged option; an unfavourable trigger can change or abandon it. If the team cannot state who decides, what evidence counts, and when the choice expires, the option is not governed. Avoid false precision: keep units illustrative, show ranges, and record where evidence is missing.</p>"
+    },
+    {
+      "heading": "Common traps in evaluation",
+      "body": "<p>Watch for pilots with no decision value, escalation of commitment to a favoured option, ignored correlation between risks, and optimistic assumptions about how easily a commitment can be reversed. Also watch for false precision: a single decimal-heavy expected value can hide that the inputs are guesses.</p><p>Write the decision record so another person can challenge it: assumptions, evidence status, sensitivity, downside, reversal cost, chosen real-option form, trigger, and decision owner. The record is stronger when it says what evidence would change the choice and what the organisation will do if the pilot fails.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Aster is comparing an irreversible coordination platform with a small learning pilot. The platform costs 40 value units; benefits are 50 in a favourable state and 10 in an unfavourable state, each assumed 50% likely.",
+    "steps": [
+      "Calculate expected benefit: 0.5 × 50 + 0.5 × 10 = 25 + 5 = 30 value units.",
+      "Subtract the irreversible cost: 30 − 40 = −10 value units expected net.",
+      "Check sensitivity: if the favourable probability is only 0.4, expected benefit is 0.4 × 50 + 0.6 × 10 = 26 and expected net is −14, so the conclusion is sensitive to an uncertain probability.",
+      "Ask what the pilot changes: if a bounded pilot costs less than the avoided bad commitment and reveals which state is real before the full spend, it preserves a decision rather than merely delaying work.",
+      "Name the trigger, review date, direct cost of waiting, and reversal exposure such as exclusive contracts or copied data before calling the pilot flexible."
+    ],
+    "result": "Why this matters: the expected net of the irreversible build is already negative under the stated assumptions and worse under a modest sensitivity change. The pilot may be preferable because it buys information and preserves the option to scale, change, or stop—not because flexibility is free or because its probabilities are certainly right."
+  },
+  "exercise": {
+    "guided": [
+      "Complete a scenario table for two supplied Aster options, showing states, illustrative probabilities, benefits, costs, expected net, and downside.",
+      "Label which option is a commitment now, which is staged, and which is deferred, and name the decision each preserved choice would change."
+    ],
+    "variation": [
+      "Add reversal cost, delay, and one correlated downside to the scenario table; recalculate the comparison and note which assumption changes the ranking.",
+      "Identify a staging trigger and review point, then state the direct cost of maintaining the pilot and what would cause abandonment."
+    ],
+    "transfer": [
+      "Evaluate three selected-case options with scenarios, sensitivity checks, a real-option choice, trigger, reversal cost, and decision owner.",
+      "Write a short decision record that defends flexibility while acknowledging its cost and stating evidence that would change the choice."
+    ]
+  },
+  "misconception": {
+    "claim": "A real option is only a financial derivative, and flexibility is free.",
+    "selfCheck": "Name the decision preserved, the trigger, the expiry or review point, and the direct cost of maintaining flexibility. If any is missing, the option is incomplete or unpaid for."
+  },
+  "failureModes": [
+    {
+      "mode": "False precision in scenario arithmetic",
+      "signal": "Expected values carry several decimals while probabilities and benefits are unsupported guesses and no sensitivity range is shown.",
+      "response": "Label assumptions, round illustrative units, run a sensitivity check, and state what evidence would replace the guess."
+    },
+    {
+      "mode": "Pilot without decision value",
+      "signal": "The pilot has no pre-agreed trigger, no decision owner, and no path to scale, change, or stop.",
+      "response": "Define the decision the pilot informs, the evidence threshold, the review date, and the accountable owner before spending."
+    },
+    {
+      "mode": "Escalation of commitment or ignored correlation",
+      "signal": "The team keeps funding a failing option because of sunk cost, or treats correlated risks as independent upside cases.",
+      "response": "Re-state the decision from fresh evidence, test correlated downside explicitly, and use a pre-agreed abandonment trigger."
+    },
+    {
+      "mode": "Reversible pilot with irreversible exposure",
+      "signal": "The software can be switched, but the pilot created exclusive contracts, copied sensitive data, or required non-portable integration.",
+      "response": "Price contractual, data, and migration reversal costs alongside technical switching cost and design the pilot to limit exposure."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "Scenario and investment brief with downside, sensitivity, staged-commitment triggers, cost of flexibility, and decision owner.",
+    "technical": "Decision record with migration, lock-in, observability, test evidence, reversal costs, and data or contract exposure."
+  },
+  "lab": {
+    "type": "scenario-options",
+    "title": "Scenario and real-option decision record",
+    "description": "Evaluate Aster's irreversible platform commitment against a bounded learning pilot. Complete the decisions, numeric checks, and artifact fields; blank or placeholder entries do not pass.",
+    "data": {
+      "scenario": "Aster can commit now to a coordination platform costing 40 value units or run a bounded pilot before committing. Benefits are 50 in a favourable state and 10 in an unfavourable state, each assumed 50% likely. All values are fictional illustrative units, not vendor prices.",
+      "artifact": "A scenario evaluation and real-option decision record with expected net, sensitivity check, staging trigger, reversal exposure, and evidence limits.",
+      "evidence": [
+        "Irreversible platform cost: 40 value units.",
+        "Favourable-state benefit: 50 value units; unfavourable-state benefit: 10 value units; illustrative probabilities 0.5 each.",
+        "A bounded pilot costs 6 value units and can reveal which state is more likely before the full commitment.",
+        "A two-year exclusive data contract and copied patient-context extracts would make reversal expensive even if the software could later be switched.",
+        "Favourable probability sensitivity case: 0.4 favourable and 0.6 unfavourable."
+      ],
+      "decisions": [
+        {
+          "id": "platform-commitment",
+          "prompt": "Which commitment fits the evidence when demand is not yet understood?",
+          "options": [
+            "Commit immediately to the full 40-unit coordination platform",
+            "Fund a bounded pilot with a pre-agreed decision point that preserves scale, change, or stop choices",
+            "Defer all learning until demand is certain",
+            "Buy two full platforms at once to create competition"
+          ],
+          "expected": "Fund a bounded pilot with a pre-agreed decision point that preserves scale, change, or stop choices",
+          "feedback": "Full commitment ignores the negative expected net and irreversible downside; waiting with no learning is also a choice with delay cost, and buying two platforms multiplies exposure without resolving uncertainty.",
+          "explanation": "A bounded pilot can buy decision-relevant information and avoid the bad commitment if it has a trigger, review point, and decision owner."
+        },
+        {
+          "id": "staging-trigger",
+          "prompt": "Which trigger best authorises scaling from the pilot?",
+          "options": [
+            "Scale when pilot sponsors are enthusiastic regardless of evidence",
+            "Scale after the pilot spends its full budget",
+            "Scale only when pre-agreed evidence thresholds are met by the review date, reversal cost stays acceptable, and the decision owner authorises it",
+            "Abandon permanently if any participant raises a concern"
+          ],
+          "expected": "Scale only when pre-agreed evidence thresholds are met by the review date, reversal cost stays acceptable, and the decision owner authorises it",
+          "feedback": "Enthusiasm and budget exhaustion are not evidence thresholds; abandoning on any concern removes learning and review judgment.",
+          "explanation": "A staging trigger is observable, time-bound, and tied to evidence and an accountable decision owner."
+        },
+        {
+          "id": "reversal-reading",
+          "prompt": "How should the team read reversal cost given the exclusive data contract and copied patient-context extracts?",
+          "options": [
+            "Reversal is free because the pilot is labelled reversible",
+            "Reversal is cheap because software can be switched later",
+            "Reversal is material because contractual, data, and migration exposure can outlast technical switching",
+            "Reversal cost is irrelevant once a pilot has started"
+          ],
+          "expected": "Reversal is material because contractual, data, and migration exposure can outlast technical switching",
+          "feedback": "Technical reversibility does not erase contract, data, or migration exposure; ignoring it turns a pilot into a hidden commitment.",
+          "explanation": "The pilot is only genuinely reversible if its contracts, data handling, and integration can be exited at acceptable cost."
+        },
+        {
+          "id": "flexibility-cost",
+          "prompt": "Which statement correctly prices the pilot's flexibility?",
+          "options": [
+            "Flexibility has no cost and no expiry if the pilot runs indefinitely",
+            "Flexibility requires acknowledging pilot spend, delay, duplicated work, and an expiry or review date",
+            "Flexibility is valuable even if the pilot cannot change any later decision",
+            "Flexibility means never stating a trigger because triggers reduce options"
+          ],
+          "expected": "Flexibility requires acknowledging pilot spend, delay, duplicated work, and an expiry or review date",
+          "feedback": "A pilot that cannot change a later decision buys no decision value; indefinite pilots accumulate cost and diffuse accountability.",
+          "explanation": "A real option has value only when it preserves a decision, has a review or expiry point, and its direct cost is made explicit."
+        }
+      ],
+      "calculations": [
+        {
+          "id": "expected-net-build",
+          "label": "Expected net value of the irreversible build: 0.5×50 + 0.5×10 − 40",
+          "answer": -10,
+          "tolerance": 0,
+          "unit": "value units",
+          "formula": "0.5 × 50 + 0.5 × 10 − 40 = 25 + 5 − 40 = -10"
+        },
+        {
+          "id": "expected-benefit-build",
+          "label": "Expected benefit of the irreversible build before cost: 0.5×50 + 0.5×10",
+          "answer": 30,
+          "tolerance": 0,
+          "unit": "value units",
+          "formula": "0.5 × 50 + 0.5 × 10 = 25 + 5 = 30"
+        },
+        {
+          "id": "sensitivity-net-build",
+          "label": "Sensitivity check: expected net if favourable probability falls to 0.4 (0.4×50 + 0.6×10 − 40)",
+          "answer": -14,
+          "tolerance": 0,
+          "unit": "value units",
+          "formula": "0.4 × 50 + 0.6 × 10 − 40 = 20 + 6 − 40 = -14"
+        }
+      ],
+      "fields": [
+        {
+          "id": "real-option-design",
+          "label": "Name the decision the pilot preserves, its review or expiry point, and its direct cost.",
+          "minLength": 40,
+          "minWords": 6
+        },
+        {
+          "id": "reversal-and-exposure",
+          "label": "Record reversal cost, delay, and one correlated downside for the pilot or build.",
+          "minLength": 40,
+          "minWords": 6
+        },
+        {
+          "id": "evidence-trigger",
+          "label": "State the staging or abandonment trigger and the evidence that would change the choice.",
+          "minLength": 40,
+          "minWords": 6
+        },
+        {
+          "id": "assumptions-limits",
+          "label": "State key assumptions, false-precision limits, and what remains uncertain in the scenario arithmetic.",
+          "minLength": 40,
+          "minWords": 6
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 75,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-301-13-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which action most accurately describes a real option to defer, stage, or abandon?",
+        "explanation": "A real option keeps a specific choice alive with a review or expiry point, an evidence trigger, and a direct cost; it is not a guarantee of success or a free benefit.",
+        "difficulty": "easy",
+        "concept": "real options (defer/stage/abandon)",
+        "options": [
+          {
+            "id": "a",
+            "text": "Commit the full budget now so learning cannot change the decision, then review only after the contract is signed and the team is committed"
+          },
+          {
+            "id": "b",
+            "text": "Keep a choice alive until a defined review point, pay the cost of waiting, and stop if evidence fails"
+          },
+          {
+            "id": "c",
+            "text": "Treat flexibility as a free benefit with no expiry or review date"
+          },
+          {
+            "id": "d",
+            "text": "Buy a financial derivative as the only valid form of real option"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      },
+      {
+        "id": "ST-301-13-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Why can an expected value hide an unacceptable choice?",
+        "explanation": "Expected value is an average across states. It can look acceptable while an unacceptable loss, ruin risk, or correlated downside remains hidden, so downside and sensitivity must be examined separately.",
+        "difficulty": "easy",
+        "concept": "expected value versus downside",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because expected value ignores probabilities and simply adds every benefit together while treating the most optimistic state as certain"
+          },
+          {
+            "id": "b",
+            "text": "Because expected value is always negative whenever an option has any downside"
+          },
+          {
+            "id": "c",
+            "text": "Because an average can look acceptable while an unacceptable loss, ruin risk, or correlated downside remains hidden"
+          },
+          {
+            "id": "d",
+            "text": "Because expected value can only be calculated after the project has finished"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      },
+      {
+        "id": "ST-301-13-Q3",
+        "type": "numeric",
+        "cognitiveLevel": "numeric",
+        "question": "An irreversible build costs 40 value units. Benefits are 50 in a favourable state and 10 in an unfavourable state, each with probability 0.5. What is the expected net value before other effects?",
+        "explanation": "Expected benefit is 0.5 × 50 + 0.5 × 10 = 30; subtracting the cost gives 30 − 40 = −10 value units.",
+        "difficulty": "medium",
+        "concept": "expected net calculation",
+        "answer": -10,
+        "tolerance": 0,
+        "unit": "value units"
+      },
+      {
+        "id": "ST-301-13-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which condition is the strongest staging trigger for scaling a pilot?",
+        "explanation": "A useful staging trigger is observable, pre-agreed, time-bound, and tied to evidence thresholds, acceptable reversal cost, and an accountable decision owner.",
+        "difficulty": "medium",
+        "concept": "staging triggers",
+        "options": [
+          {
+            "id": "a",
+            "text": "Sponsors feel confident after the pilot demonstration and verbally promise that further funding will be found if the metrics look encouraging"
+          },
+          {
+            "id": "b",
+            "text": "The pilot has spent its full budget and must continue"
+          },
+          {
+            "id": "c",
+            "text": "Pre-agreed evidence thresholds are met by the review date, reversal cost remains acceptable, and the decision owner authorises scale"
+          },
+          {
+            "id": "d",
+            "text": "A competitor announces a similar product"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      },
+      {
+        "id": "ST-301-13-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A team chooses a reversible pilot, but the pilot requires a two-year exclusive data contract and stores copies in a new vendor environment. What is the best qualitative reading of reversal cost?",
+        "explanation": "Reversal cost includes contractual, data, and migration exposure, not only whether software can be switched. Those obligations can make a technically reversible pilot materially hard to reverse.",
+        "difficulty": "medium",
+        "concept": "reversal cost and lock-in",
+        "options": [
+          {
+            "id": "a",
+            "text": "Reversal is still free because the pilot is labelled reversible and the team can simply stop using the new software whenever it chooses"
+          },
+          {
+            "id": "b",
+            "text": "Reversal cost is low because the technology can be switched later"
+          },
+          {
+            "id": "c",
+            "text": "Reversal is cheap if the team delays writing a migration plan"
+          },
+          {
+            "id": "d",
+            "text": "Reversal cost is material because contractual, data, and migration exposure can outlast technical switching"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ]
+      },
+      {
+        "id": "ST-301-13-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "The build has expected net −10; a pilot costs 6 and will reveal which state is true before full commitment. Which comparison is best?",
+        "explanation": "The pilot should be judged by the decision it preserves, its direct cost and delay, and the value of information. If staging avoids the bad commitment, it can be preferable even though the probabilities remain uncertain.",
+        "difficulty": "hard",
+        "concept": "learning pilot versus commitment",
+        "options": [
+          {
+            "id": "a",
+            "text": "Reject the pilot because its expected net is not shown positive without counting the information value"
+          },
+          {
+            "id": "b",
+            "text": "Choose the build because an expected value is always decisive"
+          },
+          {
+            "id": "c",
+            "text": "Evaluate the pilot by the decision it preserves, the cost of waiting, and the value of information; if staging avoids the bad commitment, the pilot can be preferable despite uncertain probabilities"
+          },
+          {
+            "id": "d",
+            "text": "Run both options at full scale to remove uncertainty"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      },
+      {
+        "id": "ST-301-13-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "A pilot produces a dashboard and weekly status meetings, but no one has authority to scale, change, or stop the programme. Which failure does this exemplify?",
+        "explanation": "A pilot without a decision, evidence threshold, trigger, or accountable owner has no real-option decision value; it spends money without preserving a usable choice.",
+        "difficulty": "medium",
+        "concept": "pilot without decision value",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pilot with no decision value or decision rights"
+          },
+          {
+            "id": "b",
+            "text": "Healthy staged commitment with clear triggers"
+          },
+          {
+            "id": "c",
+            "text": "False precision in a sensitivity model"
+          },
+          {
+            "id": "d",
+            "text": "Real option that expires at a defined review date"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "ST-301-13-Q8",
+        "type": "multiple-choice",
+        "cognitiveLevel": "artifact",
+        "question": "Critique this options table: 'Build net = −10.0; favourable benefit = 50.0 value units; probability = 50.0%; no correlation considered.' Which finding is strongest?",
+        "explanation": "The table treats an illustrative probability as precise, omits a sensitivity check, and ignores correlated downside. More decimals would worsen false precision rather than repair the evidence.",
+        "difficulty": "medium",
+        "concept": "false precision and ignored correlation",
+        "options": [
+          {
+            "id": "a",
+            "text": "The percentages are acceptable because sensitivity checks are unnecessary once one expected value exists"
+          },
+          {
+            "id": "b",
+            "text": "It treats an illustrative probability as precise, omits sensitivity, and ignores correlated downside across options"
+          },
+          {
+            "id": "c",
+            "text": "It is complete because expected value already includes every risk"
+          },
+          {
+            "id": "d",
+            "text": "It should add more decimal places to make the estimate more accurate"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      },
+      {
+        "id": "ST-301-13-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A leader says flexibility has value, so the team should keep three options open indefinitely without funding review points. What is the best response?",
+        "explanation": "Flexibility has value only when tied to real decisions, triggers, review points, and accountable owners; keeping options open indefinitely incurs delay, duplicated work, and acting without a trigger.",
+        "difficulty": "medium",
+        "concept": "flexibility cost and review",
+        "options": [
+          {
+            "id": "a",
+            "text": "Agree, because flexibility has no direct cost, no expiry date, and no duplicated work; keeping every option open indefinitely is always the safest choice"
+          },
+          {
+            "id": "b",
+            "text": "Reject all flexibility and commit immediately to the irreversible build"
+          },
+          {
+            "id": "c",
+            "text": "Accept the options language but remove any triggers so the team cannot stop"
+          },
+          {
+            "id": "d",
+            "text": "Keep only choices tied to named review points and decision owners, and acknowledge the direct cost of waiting, duplicated work, and delayed learning"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S6",
+      "title": "Richard P. Rumelt, Good Strategy Bad Strategy: The Difference and Why It Matters (Crown Business, 2011)"
+    },
+    {
+      "id": "S10",
+      "title": "Avinash K. Dixit and Robert S. Pindyck, Investment under Uncertainty (Princeton University Press, 1994)"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-301-13-Q2"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-301-13-Q1"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-301-13-Q9"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "id": "ST-101-04",
+  "number": 4,
+  "level": "101",
+  "title": "Stocks, Flows, Feedback, and Delays",
+  "subtitle": "Track what accumulates, what changes it, and why delayed feedback can turn sensible corrections into oscillation",
+  "estimatedMinutes": 40,
+  "difficulty": "Developing",
+  "prerequisites": [
+    "ST-101-03"
+  ],
+  "outcomes": [
+    "Distinguish stocks from flows in four case examples.",
+    "Calculate a simple stock change from inflow and outflow.",
+    "Identify one reinforcing loop, one balancing loop, and one material delay."
+  ],
+  "concepts": [
+    "stocks",
+    "flows",
+    "reinforcing feedback",
+    "balancing feedback",
+    "delays"
+  ],
+  "openingExample": "Northstar depots hold excess stock while other products expire. Orders, shipments, and adjustments are flows; inventory and available capacity are stocks. Delayed signals can make each depot overcorrect, ordering more while existing orders are still in transit and later facing excess stock after demand has moved on.",
+  "businessLens": "Inventory, cash, backlog, trust, and staff capability accumulate. Hiring or discounting changes flows, but results appear only after hiring, procurement, or customer-response delays. Managers who read only current rates can miss the accumulated stock and the delayed consequences of past decisions.",
+  "technicalLens": "Queues, buffers, retry counts, and stored state are stocks. Arrival and completion rates are flows; retries and autoscaling create feedback, while stale data adds delay. A queue calculation or annotated feedback sketch can reveal whether automation damps a loop or amplifies it.",
+  "content": [
+    {
+      "heading": "Stocks accumulate; flows change them",
+      "body": "<p>A <strong>stock</strong> is an amount that accumulates over time: inventory on hand, cash balance, backlog, available driver capacity, customer trust, or staff capability. A <strong>flow</strong> is a rate that increases or decreases a stock: orders arriving per day, shipments leaving per day, cash received per week, or staff hired per month. Rates describe how fast a stock changes; they are not the stock itself.</p><p>The core relationship is simple. Over an interval, the change in a stock equals inflow minus outflow multiplied by the interval, so <em>new stock = old stock + (inflow rate - outflow rate) × time</em> when rates stay constant. If a Northstar depot starts with 100 units, receives 12 units per day, and ships 10 units per day, the stock rises by 2 units per day and reaches 120 units after ten days: 100 + (12 - 10) × 10 = 120.</p><p>Knowing the rates alone is insufficient. The accumulated stock and the delayed response explain why a problem can persist even after a manager notices the rate. Queues, buffers, retries, and stored state follow the same logic in technical systems.</p>"
+    },
+    {
+      "heading": "Reinforcing and balancing feedback",
+      "body": "<p><strong>Feedback</strong> exists when a change in a stock influences a flow that later changes the same stock. A <strong>reinforcing loop</strong> amplifies change in the same direction: more late deliveries create more expediting, which consumes capacity and can create more late deliveries. A <strong>balancing loop</strong> acts to reduce a gap toward a target: when inventory falls below target, the planner orders more, which raises inventory and narrows the gap.</p><p>Feedback is not the same as 'negative feedback' in everyday speech, and reinforcing is not automatically bad. A reinforcing loop can drive growth or collapse; a balancing loop can stabilize or produce oscillation when delayed. The important step is to check loop polarity: does each link push the next variable in the same direction or the opposite direction, and does the loop as a whole amplify or counteract change?</p><ul><li>Sign each link as same-direction or opposite-direction before naming the loop.</li><li>Check whether the loop is reinforcing or balancing as a whole.</li><li>State the goal or reference point a balancing loop is trying to reach.</li></ul>"
+    },
+    {
+      "heading": "Delays turn corrections into overshoot",
+      "body": "<p>A <strong>material delay</strong> is a lag between a change and the feedback that responds to it. Delays can involve information collection, decisions, physical work, or organisational response. Weekly reports can delay a backlog signal; hiring takes time to approve and longer for staff to arrive; procurement takes lead time; another team may take days to change its behaviour.</p><p>When a balancing correction is delayed, the system keeps responding to an old gap. A depot orders more when inventory is low, but the stock arrives after demand has fallen, so inventory overshoots the target. The planner then cuts orders, and the correction arrives after demand recovers, producing oscillation. The same pattern can appear in queues, capacity planning, and customer response.</p><p>Delays are not only network latency. A dashboard that refreshes instantly can still sit inside a weekly management cycle and a two-week hiring process. Locate the delay in the actual information, decision, and response path before proposing a fix.</p>"
+    },
+    {
+      "heading": "Reading stocks, flows, and loops in the case packs",
+      "body": "<p>Each case pack has stocks, flows, and delays that can be mapped before choosing an intervention:</p><ul><li><strong>Northstar Logistics:</strong> inventory and available carrier capacity are stocks; replenishment, shipments, and expediting are flows; planning reports and capacity arrival are delayed. Excess stock at one depot and expiry at another can reflect local overcorrection.</li><li><strong>Aster Health:</strong> referral queues and available clinician time are stocks; referrals arriving and consultations completed are flows; delayed feedback about missed follow-ups lets patients fall between teams.</li><li><strong>Meridian Financial:</strong> the review backlog and exception queue are stocks; request arrivals and case completions are flows; rework and inconsistent policy interpretation add delay and can amplify the backlog.</li></ul><p>When reviewing automation, ask whether the rule reacts to the stock sooner, faster, or with more intensity than the delay allows. Automation that adds capacity whenever a queue rises can amplify a reinforcing loop or cause oscillation if capacity arrives after the queue has already changed. The assessment should name the stock, the flows, the loop polarity, and the delay sources, then test whether the proposed control damps or amplifies the behaviour.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "A Northstar depot starts with 100 units in inventory. Inflow is 12 units per day and outflow is 10 units per day. After ten days the manager notices the rise and raises outflow to 14 units per day for five days while inflow stays at 12 units per day.",
+    "steps": [
+      "Identify the stock as inventory on hand and the flows as daily inflow and daily outflow. Rates alone are not the stock.",
+      "Calculate the stock after ten days: 100 + (12 - 10) × 10 = 100 + 20 = 120 units.",
+      "After the correction, net flow becomes 12 - 14 = -2 units per day, so after five more days the stock is 120 + (-2) × 5 = 110 units.",
+      "Note the delay: if the decision to raise outflow happened when the stock was lower but took effect later, the correction arrives after the gap has changed and can overshoot the target."
+    ],
+    "result": "The stock rises from 100 to 120 units over ten days, then falls to 110 units after the delayed correction. The arithmetic shows why accumulated stock and timing matter, not just the current rate."
+  },
+  "exercise": {
+    "guided": [
+      "Label stocks, flows, and one delay in a supplied inventory extract."
+    ],
+    "variation": [
+      "Add a balancing correction with a three-day delay and predict the possible oscillation."
+    ],
+    "transfer": [
+      "Build a stock/flow/feedback sketch and calculate one stock change for your selected case pack, naming one reinforcing loop, one balancing loop, and one material delay."
+    ]
+  },
+  "misconception": {
+    "claim": "Feedback always means negative feedback, and delay means only network latency.",
+    "selfCheck": "Check loop polarity and whether the delay concerns information, decisions, physical work, or organisational response. A reinforcing loop amplifies change, a balancing loop counteracts it, and material delays can sit far from the network."
+  },
+  "failureModes": [
+    {
+      "mode": "Confusing a stock with a rate",
+      "signal": "A report treats daily shipments or weekly arrivals as if they described the amount accumulated in inventory or backlog.",
+      "response": "Separate the level from its inflows and outflows, calculate the accumulated stock explicitly, and check whether the decision needs the level or the rate."
+    },
+    {
+      "mode": "Automation amplifying a reinforcing loop",
+      "signal": "An automated rule increases a flow in response to a stock in a way that reinforces the same behaviour or overshoots before feedback arrives.",
+      "response": "Map the loop polarity and delay sources, add damping or rate limits, and test the rule against a scenario where demand or queue length reverses."
+    },
+    {
+      "mode": "Delayed control causing oscillation",
+      "signal": "Corrective actions repeatedly overshoot the target because they are based on a gap that has already changed.",
+      "response": "Measure the delay from signal to effect, shorten or buffer the feedback path, and forecast the gap at the time the correction will actually land."
+    },
+    {
+      "mode": "Ignoring accumulated backlog",
+      "signal": "Plans use optimistic current throughput estimates while a large backlog or queue stock remains unaccounted for.",
+      "response": "Calculate the existing stock and net flow, state the time needed to reduce it, and include the backlog in capacity and service commitments."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "A stock/flow table with capacity or cash assumptions, showing accumulated stock, net flow arithmetic, and the delay between decision and effect.",
+    "technical": "A queue or buffer calculation with an annotated feedback sketch that marks reinforcing and balancing loops and names delay sources."
+  },
+  "lab": {
+    "type": "stocks-flows",
+    "title": "Northstar Depot Stock, Flow, and Delay Lab",
+    "description": "Calculate Northstar depot inventory from inflow and outflow, classify stocks and flows, and assess how a delayed correction and an automated capacity rule affect the feedback loop.",
+    "data": {
+      "scenario": "A Northstar depot starts with 100 units of a product in inventory. Inflow is 12 units per day from replenishment and outflow is 10 units per day from customer shipments. After ten days the manager notices the stock has risen and raises outflow to 14 units per day for five more days while inflow stays at 12 units per day. Customer orders arrive daily, management reports are compiled weekly, and temporary staff require two weeks to arrive after approval. A planner says, 'We can see the daily shipment rate, so we know the stock.'",
+      "artifact": "A stock/flow table with accumulation arithmetic, one reinforcing loop, one balancing loop, and one material delay.",
+      "evidence": [
+        "Starting inventory: 100 units.",
+        "Days 1 to 10: inflow 12 units per day and outflow 10 units per day.",
+        "Days 11 to 15: inflow 12 units per day and outflow 14 units per day.",
+        "Customer orders arrive daily; management reports are compiled weekly.",
+        "Temporary staff require two weeks to arrive after approval.",
+        "Backlog accumulates from arrivals minus completions over time."
+      ],
+      "decisions": [
+        {
+          "id": "classify-stock",
+          "prompt": "Which quantity is a stock rather than a flow?",
+          "options": [
+            "Shipments leaving the depot per day.",
+            "Inventory on hand at the depot.",
+            "Orders arriving each hour.",
+            "Units received per week from suppliers."
+          ],
+          "expected": "Inventory on hand at the depot.",
+          "feedback": "Shipments per day, orders per hour, and units per week are rates that change a stock. Inventory on hand is the amount that accumulates.",
+          "explanation": "Inventory on hand is a level measured at a point in time, while the other options are flows measured per unit of time."
+        },
+        {
+          "id": "loop-polarity",
+          "prompt": "When depot inventory falls below target, the planner increases orders; more orders raise inventory and reduce the gap. What loop does this describe?",
+          "options": [
+            "A reinforcing loop, because more orders always produce more orders.",
+            "A balancing loop, because the response moves inventory back toward the target and reduces the gap.",
+            "A material delay, because orders take time to arrive.",
+            "An open loop, because inventory has no target."
+          ],
+          "expected": "A balancing loop, because the response moves inventory back toward the target and reduces the gap.",
+          "feedback": "The response counteracts the shortfall, which is balancing rather than reinforcing. Delay may affect timing, but it does not change the loop's goal-seeking polarity.",
+          "explanation": "Ordering more when inventory is below target pushes the stock back toward the target, so the loop counteracts the gap and is balancing."
+        },
+        {
+          "id": "delay-source",
+          "prompt": "Managers see the backlog only after weekly reports are compiled and then hire temporary staff, who arrive two weeks later. Which description best locates the material delay?",
+          "options": [
+            "A network latency in the dashboard only, with no effect on decisions.",
+            "An information, decision, and response delay between the backlog signal, the hiring decision, and staff arrival.",
+            "A missing reinforcing loop because hiring adds capacity.",
+            "A stock/flow confusion because backlog is not a stock."
+          ],
+          "expected": "An information, decision, and response delay between the backlog signal, the hiring decision, and staff arrival.",
+          "feedback": "The delay spans reporting, decision approval, and physical staff arrival. It is not limited to dashboard latency, and backlog is a stock that accumulates.",
+          "explanation": "Material delays include information collection, decision time, and response time. Here the backlog signal is weekly, the decision takes time, and staff arrive two weeks later."
+        },
+        {
+          "id": "automation-effect",
+          "prompt": "An autoscaling rule adds capacity whenever queue length rises, but new capacity takes three days to become available and demand often falls during that time. What behaviour is most likely?",
+          "options": [
+            "Immediate stable balance on the same day as the queue rises.",
+            "Overshoot and oscillation because the correction arrives after demand changes, then added capacity outlasts the need.",
+            "No feedback loop because autoscaling is automated.",
+            "A permanent reduction in the queue with no risk of excess capacity."
+          ],
+          "expected": "Overshoot and oscillation because the correction arrives after demand changes, then added capacity outlasts the need.",
+          "feedback": "Automation does not remove the delay or the loop. Capacity arriving after demand has changed can overshoot, leaving excess capacity and prompting a later correction.",
+          "explanation": "The queue is a stock and the autoscaling rule links it to a capacity flow. With a three-day delay, the correction can land after the gap has reversed, producing overshoot and oscillation."
+        }
+      ],
+      "calculations": [
+        {
+          "id": "inventory-day-10",
+          "label": "Inventory after 10 days: start 100 units, inflow 12 units per day, outflow 10 units per day",
+          "answer": 120,
+          "tolerance": 0,
+          "unit": "units"
+        },
+        {
+          "id": "inventory-day-15",
+          "label": "Inventory after 5 more days if outflow rises to 14 units per day and inflow stays at 12 units per day",
+          "answer": 110,
+          "tolerance": 0,
+          "unit": "units"
+        }
+      ],
+      "fields": [
+        {
+          "id": "stock-flow-table",
+          "label": "Record at least one stock, its inflow and outflow, and the accumulation arithmetic for the Northstar depot.",
+          "minLength": 80,
+          "minWords": 12
+        },
+        {
+          "id": "loops-and-polarity",
+          "label": "Identify one reinforcing loop and one balancing loop in the case, and state each loop's polarity with a brief justification.",
+          "minLength": 80,
+          "minWords": 12
+        },
+        {
+          "id": "delay-and-behaviour",
+          "label": "Name the material delay and explain how it could produce overshoot or oscillation after the stock moves past its target.",
+          "minLength": 70,
+          "minWords": 10
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 60,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-101-04-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which quantity is a stock rather than a flow?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Orders arriving per day at a depot."
+          },
+          {
+            "id": "b",
+            "text": "Shipments leaving the depot per hour during each dispatch window."
+          },
+          {
+            "id": "c",
+            "text": "The inventory of units on hand at a depot."
+          },
+          {
+            "id": "d",
+            "text": "Units received each week from suppliers."
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "A stock is an amount accumulated at a point in time, such as inventory on hand. Orders per day, shipments per hour, and units per week are flows measured as rates over time.",
+        "difficulty": "foundational",
+        "concept": "stock versus flow"
+      },
+      {
+        "id": "ST-101-04-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which statement correctly distinguishes reinforcing from balancing feedback?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A reinforcing loop amplifies change in the same direction; a balancing loop acts to reduce a gap toward a target."
+          },
+          {
+            "id": "b",
+            "text": "A reinforcing loop always makes a system unstable; a balancing loop always makes it stable."
+          },
+          {
+            "id": "c",
+            "text": "A reinforcing loop reduces a gap; a balancing loop amplifies change in the same direction."
+          },
+          {
+            "id": "d",
+            "text": "A reinforcing loop is positive feedback only when outcomes are good; a balancing loop is negative feedback only when outcomes are bad."
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Reinforcing loops amplify change and balancing loops counteract a gap toward a goal or reference point. Option C reverses them, while B and D confuse loop polarity with value judgements or guaranteed stability.",
+        "difficulty": "foundational",
+        "concept": "reinforcing versus balancing feedback"
+      },
+      {
+        "id": "ST-101-04-Q3",
+        "type": "multi-select",
+        "cognitiveLevel": "application",
+        "question": "Which quantities in the Northstar depot case are stocks? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Inventory of units on hand."
+          },
+          {
+            "id": "b",
+            "text": "Available driver capacity."
+          },
+          {
+            "id": "c",
+            "text": "Orders arriving per day."
+          },
+          {
+            "id": "d",
+            "text": "Shipments leaving per day."
+          },
+          {
+            "id": "e",
+            "text": "Backlog of unprocessed orders."
+          }
+        ],
+        "correctOptionIds": [
+          "a",
+          "b",
+          "e"
+        ],
+        "explanation": "Inventory, available driver capacity, and backlog are amounts that accumulate at a point in time. Orders arriving per day and shipments leaving per day are flows that change those stocks.",
+        "difficulty": "developing",
+        "concept": "classifying case quantities"
+      },
+      {
+        "id": "ST-101-04-Q4",
+        "type": "numeric",
+        "cognitiveLevel": "numeric",
+        "question": "Inventory starts at 100 units. Inflow is 12 units per day and outflow is 10 units per day. If both rates stay constant for 10 days, what is the inventory at the end of day 10?",
+        "answer": 120,
+        "tolerance": 0,
+        "unit": "units",
+        "explanation": "Stock accumulates net flow: 100 + (12 - 10) × 10 = 100 + 20 = 120 units.",
+        "difficulty": "developing",
+        "concept": "stock calculation"
+      },
+      {
+        "id": "ST-101-04-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Managers see a backlog only after weekly reports are compiled and then approve temporary staff, who arrive two weeks later. Where is the material delay?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Only in the dashboard refresh rate, because the backlog is current once displayed and no other part of the reporting or hiring process adds lag."
+          },
+          {
+            "id": "b",
+            "text": "Across information collection, decision approval, and staff arrival, so correction reaches the backlog after the signal arose."
+          },
+          {
+            "id": "c",
+            "text": "Only in customer demand, because customers change orders without warning."
+          },
+          {
+            "id": "d",
+            "text": "In the absence of a stock, because backlog is a flow that cannot accumulate."
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "The delay spans weekly reporting, decision approval, and the two weeks before staff arrive. It is not only a dashboard refresh issue, customer demand is not the control delay, and backlog is a stock.",
+        "difficulty": "developing",
+        "concept": "locating a delay"
+      },
+      {
+        "id": "ST-101-04-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "A depot raises orders when inventory falls below target, but new stock takes two weeks to arrive. Demand drops during those two weeks and inventory later rises above target. What behaviour best explains this overshoot?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The balancing loop has no feedback because inventory is a stock, so decisions cannot respond to the level of inventory on hand."
+          },
+          {
+            "id": "b",
+            "text": "The reinforcing loop is too weak to respond to inventory."
+          },
+          {
+            "id": "c",
+            "text": "The system has no delay because stock arrives eventually."
+          },
+          {
+            "id": "d",
+            "text": "The balancing correction is delayed, so the order for the old shortfall arrives after the gap has reversed, causing overshoot."
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "The order is a balancing correction based on an earlier gap. Because it arrives two weeks later, it lands after demand has changed and pushes inventory above target, which is delayed feedback producing overshoot.",
+        "difficulty": "advanced",
+        "concept": "delayed correction and oscillation"
+      },
+      {
+        "id": "ST-101-04-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "A manager says, 'Daily shipments average 10 units, so inventory must be fine.' What is the main error?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Confusing a flow with a stock: a rate of 10 units per day says how fast inventory changes, not how much has accumulated."
+          },
+          {
+            "id": "b",
+            "text": "Treating inventory as a flow instead of a rate, while shipments are a stock."
+          },
+          {
+            "id": "c",
+            "text": "Ignoring a reinforcing loop that would automatically keep inventory at target."
+          },
+          {
+            "id": "d",
+            "text": "Assuming that delays only affect information rather than physical goods, hiring, or organisational response times, and ignoring accumulated stock."
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Shipments per day is a flow. It does not reveal the stock of inventory on hand, which depends on accumulated inflows and outflows over time.",
+        "difficulty": "developing",
+        "concept": "stock and flow confusion"
+      },
+      {
+        "id": "ST-101-04-Q8",
+        "type": "multiple-choice",
+        "cognitiveLevel": "artifact",
+        "question": "A learner's feedback sketch draws an arrow from 'inventory gap' to 'orders placed' and another from 'orders placed' to 'inventory gap' but gives no polarity signs or explanation of loop direction. What is the best critique?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The sketch is complete because arrows show that variables are connected."
+          },
+          {
+            "id": "b",
+            "text": "The sketch only needs a title and a legend to become testable."
+          },
+          {
+            "id": "c",
+            "text": "The sketch is ambiguous: without polarity or loop labels, a reader cannot tell if the loop is reinforcing or balancing or where delay sits."
+          },
+          {
+            "id": "d",
+            "text": "The sketch should remove the inventory gap because stocks cannot appear in feedback loops without a separate flow variable for every decision."
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "Arrows alone do not show whether the loop amplifies or counteracts change. Polarity signs, loop labels, and delay markers are needed to make the sketch interpretable and testable.",
+        "difficulty": "advanced",
+        "concept": "artifact critique of loop diagrams"
+      },
+      {
+        "id": "ST-101-04-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A team proposes automation that adds delivery capacity whenever the late-order queue rises, with a three-day delay before capacity arrives. How should the automation be assessed?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It guarantees damping because automation removes human delay from the loop."
+          },
+          {
+            "id": "b",
+            "text": "It can amplify oscillation because capacity arrives after the queue changes, so the correction overshoots and needs another correction."
+          },
+          {
+            "id": "c",
+            "text": "It removes the need to define the stock because the queue is measured automatically and the automation can react faster than any human planner."
+          },
+          {
+            "id": "d",
+            "text": "It has no feedback effect because capacity is a flow and queues are stocks."
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "The rule links the queue stock to a capacity flow, so it is a feedback loop. With a three-day delay, capacity can arrive after the queue has changed and cause overshoot rather than damping.",
+        "difficulty": "advanced",
+        "concept": "automation and feedback amplification"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Donella H. Meadows, Thinking in Systems: A Primer (Chelsea Green, 2008)"
+    },
+    {
+      "id": "S4",
+      "title": "John D. Sterman, Business Dynamics: Systems Thinking and Modeling for a Complex World (Irwin/McGraw-Hill, 2000)"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-101-04-Q3"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-101-04-Q4"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-101-04-Q2"
+      ]
+    }
+  ]
+}

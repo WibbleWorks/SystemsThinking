@@ -1,0 +1,543 @@
+{
+  "id": "ST-301-15",
+  "number": 15,
+  "level": "301",
+  "title": "Market and Category Positioning",
+  "subtitle": "Choose the buyer, category frame, alternatives, and evidence for a claim",
+  "estimatedMinutes": 40,
+  "difficulty": "advanced",
+  "prerequisites": [
+    "ST-301-14"
+  ],
+  "outcomes": [
+    "Define a target user, real alternative, category frame, outcome, and differentiator.",
+    "Compare two category frames and their competitive implications.",
+    "Support a positioning claim with evidence and one limitation."
+  ],
+  "concepts": [
+    "positioning canvas",
+    "target user and need",
+    "real alternative and status quo",
+    "category frame",
+    "differentiator and evidence",
+    "category-washing",
+    "counter-position"
+  ],
+  "openingExample": "Northstar can position around 'AI-powered logistics' or around reliable, flexible delivery. The first emphasizes a tool category; the second makes customer outcome and real alternatives central, changing which competitors, price anchors, proof requirements, and adoption barriers the buyer considers.",
+  "businessLens": "Positioning chooses the buyer, need, category, alternatives, and reason to believe. Category selection changes competitors, expectations, price comparisons, and adoption barriers, so it is a strategic choice rather than a slogan exercise.",
+  "technicalLens": "Capabilities, integrations, reliability, and switching costs support or constrain the promise. Technical novelty is not itself a durable market position; claims must connect to evidence a buyer can evaluate and to limits the organisation can honestly state.",
+  "content": [
+    {
+      "heading": "Positioning is a set of choices, not a tagline",
+      "body": "<p>A positioning canvas makes explicit: the target user, the need or outcome, the category frame, the real alternative, the differentiator, the reason to believe, and the limitation. The category frame tells a buyer what kind of choice this is and which expectations and comparisons apply.</p><p>Why the real alternative matters: buyers compare against the status quo, manual workarounds, or an existing process even when no direct product competitor exists. Naming that alternative prevents unsupported superiority claims and reveals the actual switching cost. A differentiator is the distinctive reason this offering delivers the outcome better for that buyer, backed by evidence rather than adjectives.</p><ul><li><strong>Target user:</strong> a specific buyer or beneficiary with a defined need.</li><li><strong>Real alternative:</strong> what they actually use today, including non-consumption and manual work.</li><li><strong>Category frame:</strong> the comparison set and expectations the buyer brings.</li><li><strong>Outcome and differentiator:</strong> the result and the evidenced reason this offering delivers it.</li></ul>"
+    },
+    {
+      "heading": "Category frames change competition and proof",
+      "body": "<p>Choosing a category is not cosmetic. Positioning as 'AI-powered logistics' invites comparison with other AI tools, software price anchors, feature expectations, and vendor claims. Positioning around reliable, flexible delivery invites comparison with current carrier processes and manual coordination, reliability evidence, service-level proof, and operational credibility.</p><p>Why two frames should be compared: each frame changes who the buyer sees as an alternative, what proof is persuasive, what adoption barriers arise, and what the offering must stop claiming. Reframing does not make competitors disappear and does not remove the need to deliver the outcome. Record the trade-offs and choose a frame that fits the target buyer's real decision.</p>"
+    },
+    {
+      "heading": "Evidence, limitations, and counter-position",
+      "body": "<p>A positioning claim is only as strong as its proof. Link each claim to observable evidence such as outcome data, reliability measures, integration evidence, switching experience, or buyer research. State one limitation or counter-position so the claim can be challenged and improved.</p><p>Technical novelty, an internal feature list, or one friendly testimonial does not establish a durable position. Technical claims can also be mistaken for customer value: buyers may care about fewer missed promises or consistent resolution, not the architecture behind it. Avoid category-washing, unsupported superiority, ignoring non-consumption, and excluding affected user segments.</p>"
+    },
+    {
+      "heading": "Using Wardley evidence in positioning",
+      "body": "<p>A positioning claim should trace back to the user-anchored Wardley Map from Lesson 14: visibility and evolution evidence show which capabilities are common, which remain differentiated, and where real alternatives or substitution pressure sit. The map does not choose the category for you; it tests whether claimed differentiation is supported by component evidence rather than marketing language.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Northstar's product team proposes the position 'AI-powered logistics tool with an analytics dashboard'. The commercial team wants to know whether this helps a retail operations leader choose Northstar.",
+    "steps": [
+      "Name the target user specifically: operations leaders at retail and manufacturing customers who need dependable delivery under variable demand.",
+      "Name the real alternative: manual coordination across email, spreadsheets, carrier status calls, and separate depot processes, plus existing carrier arrangements.",
+      "Test the category frame: 'AI-powered logistics tool' makes software features and vendor comparisons central, while 'reliable, flexible delivery coordination' makes the buyer's outcome, carrier processes, and reliability proof central.",
+      "Write the claim: For operations leaders who need dependable delivery under variable demand, Northstar provides reliable, flexible delivery coordination, unlike manual status chasing and spreadsheet handoffs, because pilot evidence shows earlier exception visibility and a named response.",
+      "Attach evidence and a limitation: the pilot covers two depots, and coverage depends on carrier data freshness, so the claim must not promise universal real-time accuracy.",
+      "State a counter-position and what evidence would change the choice."
+    ],
+    "result": "Why this makes a stronger position: the outcome-led frame makes the target buyer, real alternative, category expectation, evidence, and limitation explicit. The technology-led frame is not wrong as a description, but it leaves the buyer's actual comparison and proof burden unstated and invites category-washing."
+  },
+  "exercise": {
+    "guided": [
+      "Complete a positioning canvas for a supplied Northstar offering, including target user, need, category frame, outcome, real alternative, differentiator, and reason to believe.",
+      "Mark every field that currently lacks evidence and name one limitation."
+    ],
+    "variation": [
+      "Reframe the category from a technology category to an outcome category, and record changes in alternatives, buyers, price anchors, and proof requirements.",
+      "Write a counter-position and identify the buyer or evidence that would favour it."
+    ],
+    "transfer": [
+      "Submit two positioning frames for the selected case, a recommended choice, supporting evidence, one limitation, and a counter-position.",
+      "Link each key claim to a capability or proof item and explain how the choice affects adoption and competitive comparison."
+    ]
+  },
+  "misconception": {
+    "claim": "Positioning is a slogan or feature list.",
+    "selfCheck": "Check whether a specific target beneficiary, real alternative, outcome, category frame, and evidence are explicit. If the statement could describe any competitor or has no limitation, it is not a complete position."
+  },
+  "failureModes": [
+    {
+      "mode": "Category-washing",
+      "signal": "The offering adopts a fashionable category label but the target buyer, outcome, alternatives, and proof do not change.",
+      "response": "Rewrite the canvas from the buyer's decision, name the real alternative, and test whether the category label changes expectations and evidence requirements."
+    },
+    {
+      "mode": "Unsupported superiority",
+      "signal": "Claims say 'best', 'most reliable', or 'magic' with only an internal feature list or one anecdote.",
+      "response": "Attach comparative or outcome evidence, narrow the claim to what the evidence supports, and state a limitation."
+    },
+    {
+      "mode": "Ignoring non-consumption and the status quo",
+      "signal": "The positioning names only direct product competitors and ignores manual workarounds, spreadsheets, or doing nothing.",
+      "response": "Add the real status-quo alternative, its switching costs, and the outcome evidence that would persuade a buyer to change."
+    },
+    {
+      "mode": "Technical novelty mistaken for customer value",
+      "signal": "The promise emphasises architecture or a novel tool category while buyers cannot see the outcome or proof.",
+      "response": "Translate capability into the buyer's outcome, connect it to evidence, and keep technical detail as supporting proof rather than the position itself."
+    },
+    {
+      "mode": "Excluding affected user segments",
+      "signal": "The claimed position appeals to a narrow buyer while ignoring users or groups who bear cost or access barriers.",
+      "response": "Identify affected segments, test accessibility and adoption effects, and record exclusions or limitations explicitly."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "Positioning canvas and alternative/category comparison with buyer, outcome, evidence, limitation, and counter-position.",
+    "technical": "Capability-and-proof matrix linking claims to reliability, integration, switching, accessibility, and operational evidence."
+  },
+  "lab": {
+    "type": "positioning-canvas",
+    "title": "Northstar positioning canvas and category-frame comparison",
+    "description": "Position Northstar's reliable-delivery offering against a real alternative and compare two category frames. Complete the decisions and artifact fields; unsupported, blank, or placeholder claims do not pass.",
+    "data": {
+      "scenario": "Northstar is choosing between positioning as an 'AI-powered logistics tool' or around reliable, flexible delivery for retail and manufacturing operations leaders. All figures and examples are fictional illustrative case details, not live market claims.",
+      "artifact": "A completed positioning canvas with target user, need, real alternative, category frame, outcome, differentiator, evidence, limitation, and a category-frame comparison.",
+      "evidence": [
+        "Buyer: operations leaders at retail and manufacturing customers who need dependable delivery under variable demand.",
+        "Current buyer workaround: manual coordination across email, spreadsheets, carrier status calls, depot spreadsheets, and separate processes; some buyers use existing carrier arrangements.",
+        "Northstar opening: customers repeatedly ask where shipments are, and operations staff copy information across email, spreadsheets, and a transport system.",
+        "Pilot evidence: earlier exception visibility and a named response reduced repeated status chasing in two depots; evidence does not cover every region or specialist freight.",
+        "Technical capability: carrier integration and tracking visibility depend on carrier data freshness and coverage.",
+        "Limitation: the pilot evidence is limited in coverage and claims of universal real-time accuracy are unsupported."
+      ],
+      "decisions": [
+        {
+          "id": "target-user",
+          "prompt": "Which target user is specific enough for Northstar's positioning canvas?",
+          "options": [
+            "Everyone in every logistics market",
+            "Operations leaders at retail and manufacturing customers who need dependable delivery under variable demand",
+            "Only the software engineering team building the tracking feature",
+            "Every consumer who ships a parcel once a year"
+          ],
+          "expected": "Operations leaders at retail and manufacturing customers who need dependable delivery under variable demand",
+          "feedback": "Everyone is not a target user. The internal engineering team is not the buyer, and occasional consumers do not match Northstar's business-customer need.",
+          "explanation": "A specific buyer and need make the position testable and connect it to a real purchase decision."
+        },
+        {
+          "id": "real-alternative",
+          "prompt": "What is the most credible real alternative for the target buyer?",
+          "options": [
+            "A named competitor's marketing slogan",
+            "The status quo of manual coordination across email, spreadsheets, carrier calls, and separate depot processes",
+            "No alternative, because the category is new",
+            "A feature list from Northstar's product roadmap"
+          ],
+          "expected": "The status quo of manual coordination across email, spreadsheets, carrier calls, and separate depot processes",
+          "feedback": "A slogan is not a buyer alternative, 'no alternative' ignores non-consumption, and an internal roadmap is not something the buyer uses today.",
+          "explanation": "Naming the status quo and manual workaround reveals the real comparison, switching costs, and proof burden."
+        },
+        {
+          "id": "category-frame",
+          "prompt": "Which category frame keeps the buyer's outcome and real alternatives central?",
+          "options": [
+            "AI-powered logistics tool",
+            "Reliable, flexible delivery coordination measured against the buyer's current manual workaround and carrier status quo",
+            "The cheapest transport vendor in the region",
+            "A generic enterprise software suite"
+          ],
+          "expected": "Reliable, flexible delivery coordination measured against the buyer's current manual workaround and carrier status quo",
+          "feedback": "A tool category shifts attention to features and vendor labels; 'cheapest' and 'generic suite' make unsupported price or scope claims and do not match the buyer's outcome.",
+          "explanation": "An outcome-led frame connects the category to what the buyer is trying to achieve and to the alternative they actually use."
+        },
+        {
+          "id": "differentiator-evidence",
+          "prompt": "Which differentiator claim is best supported by the case evidence?",
+          "options": [
+            "Northstar is better than everyone at everything",
+            "Northstar gives operations leaders early exception visibility and a named response, supported by two-depot pilot evidence, while coverage depends on carrier data freshness",
+            "Northstar uses the newest technology, which is itself proof of customer value",
+            "Northstar has the lowest price because an internal slide says so"
+          ],
+          "expected": "Northstar gives operations leaders early exception visibility and a named response, supported by two-depot pilot evidence, while coverage depends on carrier data freshness",
+          "feedback": "Universal superiority, novelty as proof, and an unsupported price claim all overreach the evidence and ignore the limitation.",
+          "explanation": "The strongest claim links a specific outcome to bounded evidence and states the coverage limitation."
+        },
+        {
+          "id": "category-implication",
+          "prompt": "If Northstar switches from 'AI-powered logistics tool' to 'reliable, flexible delivery coordination', what changes?",
+          "options": [
+            "Nothing changes except the tagline and visual design",
+            "Competitors, price anchors, expected proof, and adoption barriers shift toward manual workarounds, carrier processes, and reliability commitments",
+            "All competitors disappear because the category becomes unique",
+            "The buyer becomes every person in every industry"
+          ],
+          "expected": "Competitors, price anchors, expected proof, and adoption barriers shift toward manual workarounds, carrier processes, and reliability commitments",
+          "feedback": "A category frame changes the comparison set and proof burden; it does not erase competition or erase the need for a specific buyer.",
+          "explanation": "Category selection changes what the buyer compares, expects, and requires as evidence."
+        },
+        {
+          "id": "counter-position-choice",
+          "prompt": "What should accompany the recommended positioning frame?",
+          "options": [
+            "A counter-position and one explicit limitation supported by evidence",
+            "A claim that no counter-position exists because the frame is objectively best",
+            "A longer feature list with no evidence",
+            "A promise of universal accuracy that removes the need for limitations"
+          ],
+          "expected": "A counter-position and one explicit limitation supported by evidence",
+          "feedback": "Denying counter-positions and hiding limitations makes the claim less credible; feature lists do not substitute for evidence.",
+          "explanation": "A strong position names its limitation and the alternative frame that would be preferable under different evidence or buyer needs."
+        }
+      ],
+      "fields": [
+        {
+          "id": "positioning-canvas",
+          "label": "Complete the positioning canvas: target user, need, category frame, outcome, real alternative, differentiator, reason to believe, and limitation.",
+          "minLength": 60,
+          "minWords": 10
+        },
+        {
+          "id": "category-comparison",
+          "label": "Compare two category frames and record changes in competitors, expectations, price anchors, and adoption barriers.",
+          "minLength": 50,
+          "minWords": 8
+        },
+        {
+          "id": "proof-and-limitation",
+          "label": "Link key claims to evidence and state one limitation that the evidence requires.",
+          "minLength": 40,
+          "minWords": 6
+        },
+        {
+          "id": "counter-position",
+          "label": "Write the alternative positioning frame, the evidence that would favour it, and how it changes the choice.",
+          "minLength": 40,
+          "minWords": 6
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 75,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-301-15-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which set lists the core fields of a positioning canvas?",
+        "explanation": "A positioning canvas makes target user, need, category frame, outcome, real alternative, differentiator, reason to believe, and limitation explicit.",
+        "difficulty": "easy",
+        "concept": "positioning canvas fields",
+        "options": [
+          {
+            "id": "a",
+            "text": "Target user, need, category frame, outcome, real alternative, differentiator, and evidence"
+          },
+          {
+            "id": "b",
+            "text": "Budget, Gantt chart, team roster, vendor list, and an internal feature roadmap used to plan the delivery programme and assign work packages"
+          },
+          {
+            "id": "c",
+            "text": "Only tagline, logo, and feature roadmap"
+          },
+          {
+            "id": "d",
+            "text": "Feedback loop, delay, stock, and flow"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "ST-301-15-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which description correctly separates category frame from differentiator?",
+        "explanation": "The category frame tells the buyer what kind of choice this is and which alternatives and expectations apply; the differentiator is the distinctive, evidenced reason this offering delivers the outcome better than the real alternative.",
+        "difficulty": "easy",
+        "concept": "category versus differentiator",
+        "options": [
+          {
+            "id": "a",
+            "text": "The category frame names the reason to believe the specific claim, including the pilot evidence and the stated limitation, while the differentiator names the market category and the full set of competitors and manual alternatives the buyer should compare before adopting"
+          },
+          {
+            "id": "b",
+            "text": "The category frame is the slogan; the differentiator is the colour palette"
+          },
+          {
+            "id": "c",
+            "text": "The category frame tells the buyer what kind of choice this is and which alternatives and expectations apply; the differentiator is the distinctive reason this offering delivers the outcome better than the real alternative"
+          },
+          {
+            "id": "d",
+            "text": "The category frame and differentiator are interchangeable names for the target user"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      },
+      {
+        "id": "ST-301-15-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which is the most credible real alternative for a buyer considering Northstar's reliable-delivery offering?",
+        "explanation": "Real alternatives include the status quo and manual workarounds. A buyer may keep coordinating by email, spreadsheets, carrier calls, and depot processes rather than adopt anything new.",
+        "difficulty": "medium",
+        "concept": "real alternatives and status quo",
+        "options": [
+          {
+            "id": "a",
+            "text": "No alternative, because the offering is innovative and buyers have never seen a delivery coordination service with this combination of features"
+          },
+          {
+            "id": "b",
+            "text": "A competitor's imaginary product that does not exist yet"
+          },
+          {
+            "id": "c",
+            "text": "Only the buyer's internal procurement policy"
+          },
+          {
+            "id": "d",
+            "text": "The status quo: manual coordination across email, spreadsheets, carrier calls, and separate depot processes"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ]
+      },
+      {
+        "id": "ST-301-15-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Rewrite the feature-led claim 'AI-powered analytics dashboard with alerts' as positioning. Which version is strongest?",
+        "explanation": "The strongest version names a specific buyer, need, category frame, outcome, real alternative, and differentiator instead of listing features or making unsupported universal claims.",
+        "difficulty": "medium",
+        "concept": "outcome-led positioning",
+        "options": [
+          {
+            "id": "a",
+            "text": "AI-powered analytics dashboard with alerts, now with more charts"
+          },
+          {
+            "id": "b",
+            "text": "For operations leaders at retail and manufacturing customers, Northstar provides reliable, flexible delivery through early exception visibility and coordinated carrier response, unlike manual status chasing and spreadsheet handoffs"
+          },
+          {
+            "id": "c",
+            "text": "The most advanced technology platform for everyone in logistics"
+          },
+          {
+            "id": "d",
+            "text": "Better than all competitors at everything, as our feature list proves"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      },
+      {
+        "id": "ST-301-15-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "If Northstar frames itself as 'reliable, flexible delivery coordination' rather than 'AI-powered logistics', which change follows?",
+        "explanation": "Category selection changes competitors, price anchors, expected proof, and adoption barriers. The outcome-led frame invites comparison with manual workarounds and carrier processes and requires reliability evidence.",
+        "difficulty": "medium",
+        "concept": "category-frame consequences",
+        "options": [
+          {
+            "id": "a",
+            "text": "Competitors, price anchors, expected proof, and adoption barriers shift toward manual workarounds, carrier processes, and reliability commitments"
+          },
+          {
+            "id": "b",
+            "text": "Only the logo and tagline change; buyer expectations, price anchors, proof requirements, and adoption barriers stay identical because the underlying technology is the same"
+          },
+          {
+            "id": "c",
+            "text": "All competitors disappear because the category becomes unique"
+          },
+          {
+            "id": "d",
+            "text": "The target buyer becomes every employee in every industry"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "ST-301-15-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "A positioning claim says 'Northstar is the most reliable provider in the region' and cites one internal testimonial with no limitation. Which critique is strongest?",
+        "explanation": "The claim is unsupported superiority. It needs a defined target buyer, comparative outcome evidence, and a limitation or counter-position rather than one internal testimonial and superlatives.",
+        "difficulty": "hard",
+        "concept": "differentiation claim evidence",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is strong because one internal testimonial is independent evidence of reliability and the regional claim is narrow enough that no comparative outcome data or limitation is needed"
+          },
+          {
+            "id": "b",
+            "text": "It is complete because reliability is a technical property and needs no buyer evidence"
+          },
+          {
+            "id": "c",
+            "text": "It should add more superlatives to make the claim more memorable"
+          },
+          {
+            "id": "d",
+            "text": "The claim is unsupported superiority: it needs comparative outcome evidence, a defined target buyer, and a limitation or counter-position"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ]
+      },
+      {
+        "id": "ST-301-15-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "A team labels its existing product 'an AI-native platform' to attract attention but keeps the same feature list, same buyer, and same alternatives. What failure mode is this?",
+        "explanation": "Category-washing changes the label without changing the buyer, outcome, real alternative, proof requirements, or competitive framing.",
+        "difficulty": "medium",
+        "concept": "category-washing",
+        "options": [
+          {
+            "id": "a",
+            "text": "Category-washing without a changed buyer, outcome, alternative, or proof"
+          },
+          {
+            "id": "b",
+            "text": "Evidence-based reframing with a counter-position"
+          },
+          {
+            "id": "c",
+            "text": "Ignoring non-consumption by naming the status quo"
+          },
+          {
+            "id": "d",
+            "text": "Clear limitation disclosure that names the one pilot depot and the evidence gap before claiming regional reliability"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "ST-301-15-Q8",
+        "type": "multiple-choice",
+        "cognitiveLevel": "artifact",
+        "question": "An artifact lists 'Target: enterprise buyers; Outcome: better service; Proof: our product is modern'. Which finding is strongest?",
+        "explanation": "The canvas is too generic in target and outcome, omits the real alternative, and uses novelty rather than outcome evidence as proof.",
+        "difficulty": "medium",
+        "concept": "positioning artifact critique",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is complete because enterprise buyers are a specific target and the phrase better service already states the outcome, while product modernity supplies the reason to believe"
+          },
+          {
+            "id": "b",
+            "text": "It lacks a specific target user, a real alternative, a defined outcome, and evidence that supports the reason to believe"
+          },
+          {
+            "id": "c",
+            "text": "It needs only a larger font and more adjectives"
+          },
+          {
+            "id": "d",
+            "text": "It should remove the buyer to avoid excluding anyone"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      },
+      {
+        "id": "ST-301-15-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which statement best defends a positioning choice while acknowledging its limitation?",
+        "explanation": "A defensible position names the buyer, frame, evidence, and limitation. It does not claim universal success or rely on slogans while admitting no limit.",
+        "difficulty": "medium",
+        "concept": "positioning with limitation",
+        "options": [
+          {
+            "id": "a",
+            "text": "We will win every buyer because our category has no limitations"
+          },
+          {
+            "id": "b",
+            "text": "We chose the reliability frame because pilot evidence shows fewer missed promises for operations leaders facing variable demand; the limitation is that the evidence covers only two depots and may not transfer to specialist freight"
+          },
+          {
+            "id": "c",
+            "text": "We chose the frame because the CEO liked the slogan, and no limitation exists"
+          },
+          {
+            "id": "d",
+            "text": "The category is new, so competitors and manual workarounds do not apply"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S6",
+      "title": "Richard P. Rumelt, Good Strategy Bad Strategy: The Difference and Why It Matters (Crown Business, 2011)"
+    },
+    {
+      "id": "S20",
+      "title": "Michael E. Porter, Competitive Strategy (Free Press, 1980)"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-301-15-Q1"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-301-15-Q5"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-301-15-Q6"
+      ]
+    }
+  ]
+}

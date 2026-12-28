@@ -1,0 +1,74 @@
+{
+  "course": {
+    "title": "Systems Thinking & Design",
+    "version": "0.1.0",
+    "storageKey": "systemsThinkingCourseProgress"
+  },
+  "levels": [
+    {
+      "id": "101",
+      "name": "Foundations",
+      "passingScore": 60,
+      "lessons": [
+        "101/ST-101-01.json",
+        "101/ST-101-02.json",
+        "101/ST-101-03.json",
+        "101/ST-101-04.json",
+        "101/ST-101-05.json",
+        "101/ST-101-06.json"
+      ]
+    },
+    {
+      "id": "201",
+      "name": "Intermediate Practice",
+      "passingScore": 70,
+      "lessons": [
+        "201/ST-201-07.json",
+        "201/ST-201-08.json",
+        "201/ST-201-09.json",
+        "201/ST-201-10.json",
+        "201/ST-201-11.json",
+        "201/ST-201-12.json"
+      ]
+    },
+    {
+      "id": "301",
+      "name": "Advanced Decisions",
+      "passingScore": 75,
+      "lessons": [
+        "301/ST-301-13.json",
+        "301/ST-301-14.json",
+        "301/ST-301-15.json",
+        "301/ST-301-16.json",
+        "301/ST-301-17.json",
+        "301/ST-301-18.json"
+      ]
+    },
+    {
+      "id": "401",
+      "name": "Expert Delivery",
+      "passingScore": 80,
+      "lessons": [
+        "401/ST-401-19.json",
+        "401/ST-401-20.json",
+        "401/ST-401-21.json",
+        "401/ST-401-22.json",
+        "401/ST-401-23.json",
+        "401/ST-401-24.json"
+      ]
+    },
+    {
+      "id": "PhD",
+      "name": "Research & Capstone",
+      "passingScore": 80,
+      "lessons": [
+        "phd/ST-PHD-25.json",
+        "phd/ST-PHD-26.json",
+        "phd/ST-PHD-27.json",
+        "phd/ST-PHD-28.json",
+        "phd/ST-PHD-29.json",
+        "phd/ST-PHD-30.json"
+      ]
+    }
+  ]
+}

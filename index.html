@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A 30-lesson, 101-to-PhD Systems Thinking & Design course for mixed business and technical learners.">
+  <meta name="theme-color" content="#17242b">
+  <title>Systems Thinking & Design — Strategy & Design Field Manual</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to lesson content</a>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="brand-block">
+        <p class="eyebrow">Technical field manual · 101 → PhD</p>
+        <a class="brand" href="#lesson=ST-101-01" id="brand-link">Systems Thinking & Design</a>
+        <p class="brand-subtitle">Design the system behind the answer.</p>
+      </div>
+      <div class="header-actions" aria-label="Course tools">
+        <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="course-sidebar">Lessons</button>
+        <button id="theme-toggle" type="button" aria-pressed="false">Dark theme</button>
+        <button id="glossary-button" type="button">Glossary</button>
+        <button id="export-button" type="button">Export</button>
+        <button id="import-button" type="button">Import</button>
+        <button id="download-original-button" type="button" hidden>Download original data</button>
+        <button id="reset-progress-button" type="button" hidden>Reset local progress</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden>
+      </div>
+    </header>
+
+    <button id="nav-scrim" class="nav-scrim" type="button" aria-label="Close lesson navigation"></button>
+    <aside id="course-sidebar" class="sidebar" aria-label="Course navigation">
+      <div class="sidebar-top">
+        <label for="lesson-search">Search lessons</label>
+        <input id="lesson-search" type="search" placeholder="Title, concept, or ID" autocomplete="off">
+      </div>
+      <div class="progress-block" aria-label="Course progress">
+        <div class="progress-copy">
+          <span id="progress-text">0 / 30 lessons</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div id="progress-track" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Lessons completed">
+          <span id="progress-fill"></span>
+        </div>
+      </div>
+      <nav id="lesson-nav" aria-label="Course lessons"></nav>
+      <div class="sidebar-footer">
+        <button id="notes-button" type="button" aria-expanded="false" aria-controls="notes-panel">Lesson notes</button>
+        <button id="certificate-button" type="button" disabled>Certificate locked</button>
+      </div>
+    </aside>
+
+    <main id="main-content" tabindex="-1">
+      <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+      <article id="lesson-article" aria-labelledby="lesson-title">
+        <header class="lesson-header">
+          <p id="lesson-kicker" class="eyebrow"></p>
+          <h1 id="lesson-title">Loading course…</h1>
+          <p id="lesson-subtitle" class="lesson-subtitle"></p>
+          <div id="lesson-meta" class="lesson-meta"></div>
+        </header>
+        <div class="lesson-layout">
+          <div class="lesson-primary">
+            <section id="outcomes-section" class="manual-section" aria-labelledby="outcomes-heading">
+              <h2 id="outcomes-heading">Learning outcomes</h2>
+              <ul id="lesson-outcomes" class="outcome-list"></ul>
+            </section>
+            <div id="lesson-content"></div>
+            <section class="manual-section lens-grid" aria-label="Business and technical lenses">
+              <div class="lens-card business-lens">
+                <h2>Business lens</h2>
+                <div id="business-lens"></div>
+              </div>
+              <div class="lens-card technical-lens">
+                <h2>Technical lens</h2>
+                <div id="technical-lens"></div>
+              </div>
+            </section>
+            <section class="manual-section" aria-labelledby="worked-heading">
+              <h2 id="worked-heading">Worked example — why it matters</h2>
+              <div id="worked-example"></div>
+            </section>
+            <section class="manual-section" aria-labelledby="exercise-heading">
+              <h2 id="exercise-heading">Try it in three steps</h2>
+              <div id="lesson-exercise" class="exercise-grid"></div>
+            </section>
+            <section class="manual-section misconception-section" aria-labelledby="misconception-heading">
+              <h2 id="misconception-heading">Misconception check</h2>
+              <div id="lesson-misconception"></div>
+            </section>
+            <section class="manual-section" aria-labelledby="failures-heading">
+              <h2 id="failures-heading">Failure modes and controls</h2>
+              <div id="lesson-failures" class="table-wrapper" tabindex="0" role="region" aria-labelledby="failures-heading"></div>
+            </section>
+            <section class="manual-section" aria-labelledby="sources-heading">
+              <h2 id="sources-heading">Sources and currency notes</h2>
+              <ul id="lesson-sources" class="source-list"></ul>
+            </section>
+          </div>
+          <aside class="lesson-secondary" aria-label="Interactive lesson tools">
+            <section id="lab-section" class="tool-section" aria-labelledby="lab-heading">
+              <p class="eyebrow">Interactive lab</p>
+              <h2 id="lab-heading">Systems lab</h2>
+              <div id="lab-root" class="lab-frame"><p>Preparing the lab…</p></div>
+            </section>
+            <section id="quiz-section" class="tool-section" aria-labelledby="quiz-heading">
+              <p class="eyebrow">Knowledge check</p>
+              <h2 id="quiz-heading">Lesson assessment</h2>
+              <div id="quiz-root"><p>Preparing the assessment…</p></div>
+            </section>
+            <section id="notes-panel" class="tool-section notes-panel" aria-labelledby="notes-heading" hidden>
+              <h2 id="notes-heading">Private lesson notes</h2>
+              <p class="helper-text">Stored only in this browser. Export them with your progress backup.</p>
+              <label for="notes-text">Notes for this lesson</label>
+              <textarea id="notes-text" rows="7" maxlength="5000"></textarea>
+              <button id="save-note-button" type="button">Save note</button>
+            </section>
+            <section id="capstone-root" class="tool-section" aria-labelledby="capstone-heading" hidden></section>
+          </aside>
+        </div>
+        <nav class="lesson-pagination" aria-label="Lesson pagination">
+          <button id="previous-lesson" type="button">Previous</button>
+          <button id="next-lesson" type="button">Next</button>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <dialog id="glossary-dialog" aria-labelledby="glossary-title">
+    <div class="dialog-header">
+      <h2 id="glossary-title">Course glossary</h2>
+      <button id="glossary-close" type="button" aria-label="Close glossary">Close</button>
+    </div>
+    <label for="glossary-search">Filter terms</label>
+    <input id="glossary-search" type="search" placeholder="Search concepts">
+    <div id="glossary-list" class="glossary-list"></div>
+  </dialog>
+
+  <dialog id="certificate-dialog" aria-labelledby="certificate-title">
+    <div id="certificate-root"></div>
+    <label for="certificate-name">Name for the certificate (optional)</label>
+    <input id="certificate-name" type="text" maxlength="80" placeholder="Independent learner" autocomplete="name">
+    <div class="dialog-header">
+      <button id="certificate-print" type="button">Print certificate</button>
+      <button id="certificate-close" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">This course needs JavaScript for lessons, labs, and assessments. Course documents remain available in the repository.</p></noscript>
+  <footer class="site-footer">Local-first learning · No account · No tracking · Export your progress for backup</footer>
+  <script src="./course-data.js"></script>
+  <script src="./course-bundle.js"></script>
+</body>
+</html>

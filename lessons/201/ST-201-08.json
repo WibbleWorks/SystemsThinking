@@ -1,0 +1,554 @@
+{
+  "id": "ST-201-08",
+  "number": 8,
+  "level": "201",
+  "title": "System Archetypes and Leverage Points",
+  "subtitle": "Use archetypes as loop-based hypotheses and choose leverage that changes structure rather than amplifying symptoms",
+  "estimatedMinutes": 45,
+  "difficulty": "Intermediate",
+  "prerequisites": [
+    "ST-201-07"
+  ],
+  "outcomes": [
+    "Match a case structure to an archetype and justify the match from loops.",
+    "Compare at least two leverage points, including a structural rather than parameter-only option.",
+    "Predict one side effect and specify a safeguard for the proposed intervention."
+  ],
+  "concepts": [
+    "system archetype",
+    "shifting the burden",
+    "limits to growth",
+    "leverage point",
+    "parameter change",
+    "structural leverage",
+    "side effect",
+    "safeguard"
+  ],
+  "openingExample": "Northstar repeatedly expedites late orders after demand surges. Expediting relieves the immediate symptom, so pressure to invest in planning, carrier collaboration, and realistic promises weakens. The pattern is better understood as a shifting-the-burden structure than as a simple shortage of expediters, because the quick fix itself erodes the capability needed to solve the underlying problem.",
+  "businessLens": "Archetypes reveal recurring relationships among a symptom, a quick fix, a fundamental response, and unintended consequences. Business learners use them to ask where leverage lies: in budgets and headcount (parameters), in what information people see, in rules and incentives, or in the goals and promises that guide decisions. Leverage is not the same as the loudest complaint, and a change in goals or rules can be powerful precisely because it alters how people choose.",
+  "technicalLens": "Technical learners see archetype structures in retries, alerts, manual overrides, and capacity controls. A retry loop may relieve a failed request while eroding service reliability if failures are hidden from the team. Leverage may come from better observability, changed control ownership, reduced coupling, or a deliberate delay in automatic action. As with business options, the technical question is which loop structure changes and what side effects that change creates.",
+  "content": [
+    {
+      "heading": "Archetypes are loop-structure hypotheses, not labels",
+      "body": "<p>A system archetype names a recurring feedback structure. <strong>Shifting the burden</strong> contains a symptom, a quick symptomatic fix that forms a balancing loop, a more fundamental response that also forms a balancing loop but often has a delay, and a reinforcing side-effect loop that reduces the capability or willingness to apply the fundamental response. <strong>Limits to growth</strong> pairs a reinforcing growth loop with a balancing constraint. <strong>Eroding goals</strong> occurs when a gap between goal and actual is closed by lowering the goal rather than changing performance.</p><p>Naming an archetype does not complete the diagnosis. A match is justified only by identifying the actual loops, variables, and delays in the case. Write the loops out and explain which loop is symptomatic, which is fundamental, and which side effect weakens capability. Then state what evidence could disconfirm the match. Without that discipline, archetype names become decorative labels that make a preferred remedy sound inevitable.</p>"
+    },
+    {
+      "heading": "Distinguish parameter leverage from structural leverage",
+      "body": "<p>A parameter change adjusts a number inside an existing structure: more staff, a larger budget, a higher threshold, or a shorter review interval. These can be necessary and useful, especially when a system is under-resourced. But they leave the feedback structure intact. If expediting strengthens a belief that planning is unnecessary, adding expediters may deepen the shifting-the-burden pattern.</p><p>Structural leverage changes information flows, rules, ownership, delays, incentives, or goals. Examples include giving depots and carriers a shared exception view, assigning one owner for an end-to-end promise, changing how on-time performance is measured, or replacing a local-volume target with a network-reliability goal. Structural options often take longer and face resistance, so they should be compared with parameter options rather than assumed superior. The comparison should state which loop each option changes, what behaviour is expected, and what evidence would show whether the change worked.</p>"
+    },
+    {
+      "heading": "Predict side effects and design safeguards",
+      "body": "<p>Every intervention acts on a system with feedback. A quick fix can displace work onto another team, suppress information that would trigger learning, or weaken a capability that will be needed later. Before recommending an option, predict at least one side effect and name the people or groups affected. In shifting-the-burden cases, the important question is whether the intervention strengthens the fundamental loop or merely relieves pressure while eroding capability faster.</p><p>A safeguard is a temporary control that limits harm while the fundamental option is tested. It should have a specific trigger, a named owner, and a measure that reveals displacement early. For example, keep a capped expediting safety net while piloting joint carrier planning, and review carrier on-time performance, planning adherence, and exception volume at defined checkpoints. Removing relief abruptly can create harm; leaving relief uncapped can reinforce dependence. Safeguards manage that tension explicitly.</p>"
+    },
+    {
+      "heading": "Compare leverage options honestly",
+      "body": "<p>A useful leverage comparison records at least two options on the same fields: the loop or structure each changes, the expected benefit, the side effect and who bears it, the persistence of the change, the evidence status, and the safeguard. Include a parameter-only option so the team can see what it does and does not change. Include a structural option that alters information, rules, ownership, or goals. If a goal change would merely hide the problem by lowering the target, mark that as goal manipulation rather than leverage.</p><p>Finally, treat archetypes as provisional. If the expected side effect does not appear, or if the fundamental loop behaves differently from the hypothesis, revise the structure. The purpose of archetype thinking is better questions and safer choices, not a catalogue of predetermined remedies.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Northstar’s regional director proposes adding ten permanent expediting coordinators because late deliveries remain above target. A workshop team suspects a shifting-the-burden structure and wants to compare a parameter option with a structural option and a safeguard.",
+    "steps": [
+      "Map the loops: late orders trigger expediting (B1, relief), while sustained expediting raises cost pressure and reduces investment in planning and carrier collaboration (R1, capability erosion). A slower planning response forms B2 with a material delay.",
+      "Justify the archetype: B1 relieves the symptom, B2 addresses the fundamental cause with delay, and R1 reduces capability, which matches a shifting-the-burden structure. Note that the match is a hypothesis pending evidence that planning investment actually falls when expediting rises.",
+      "Compare options: the parameter option adds ten expediting coordinators and strengthens B1. The structural option creates a shared exception view and joint planning rule with carriers, changing information flow and ownership so exceptions are resolved before they become late orders.",
+      "Predict side effects: permanent expansion of expediting may keep planning investment low and shift late-order pressure onto carriers. The shared-information option may require carriers to share operational data and could be slower to show results.",
+      "Design a safeguard: keep a capped expediting safety net during a three-month pilot, with an owner and review triggers for carrier on-time performance, planning adherence, and exception volume."
+    ],
+    "result": "The team recommends piloting the structural option while retaining a capped temporary safety net. The archetype is recorded as a loop-based hypothesis, not a proven label, and the comparison shows what the parameter-only option would reinforce."
+  },
+  "exercise": {
+    "guided": [
+      "Match three supplied loop structures to archetype descriptions and write one sentence for each explaining which loop is symptomatic, fundamental, or constraining.",
+      "Name one piece of evidence in each supplied case that could disconfirm the archetype match."
+    ],
+    "variation": [
+      "Choose one case and compare a parameter change with a change in rules, information flow, ownership, or goals.",
+      "Predict one side effect for each option and record who bears it and how it would be detected early."
+    ],
+    "transfer": [
+      "Submit an archetype hypothesis for the selected case with the loops that justify it and one disconfirming observation.",
+      "Compare at least two leverage options, including one structural option, and recommend a safeguard with trigger, owner, and measure.",
+      "State what evidence would cause you to revise the archetype hypothesis or withdraw the safeguard."
+    ]
+  },
+  "misconception": {
+    "claim": "Naming an archetype completes the diagnosis, and leverage means fixing the loudest problem.",
+    "selfCheck": "Require a loop-based justification for the archetype name, identify which loop is symptomatic and which is fundamental, and compare expected side effects for at least two options. Ask whether a parameter change would leave the structure untouched and who might bear displaced harm."
+  },
+  "failureModes": [
+    {
+      "mode": "False archetype matching",
+      "signal": "The archetype label is asserted without naming the loops, and multiple structures in the case do not fit the claimed pattern.",
+      "response": "Write out the candidate loops and variables, compare them with the archetype structure, and record disconfirming evidence before choosing a remedy."
+    },
+    {
+      "mode": "Leverage that shifts harm",
+      "signal": "The intervention relieves one team’s metric by pushing delay, cost, or risk onto carriers, depots, or another function.",
+      "response": "Map the affected parties, predict the displacement, and add a safeguard or redesign the option so the side effect is controlled and visible."
+    },
+    {
+      "mode": "Weakening safeguards too quickly",
+      "signal": "The temporary quick fix is removed at the start of a structural pilot, causing service failure while the fundamental loop is still weak.",
+      "response": "Stage the transition, retain a capped safety net with explicit review triggers, and remove it only when agreed evidence shows the fundamental loop can carry the load."
+    },
+    {
+      "mode": "Goal manipulation hiding the problem",
+      "signal": "The gap between target and performance narrows because the target is lowered or redefined, not because delivery reliability improves.",
+      "response": "Preserve the original beneficiary outcome, separate target revisions from performance, and make the decision rule and affected stakeholders explicit."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "Archetype canvas with loop justification, incentive and policy leverage comparison, side-effect register, and safeguard with trigger and owner.",
+    "technical": "Annotated CLD showing control ownership, information flow, automation side effects, and the evidence for each proposed leverage change."
+  },
+  "lab": {
+    "type": "archetype-leverage",
+    "title": "Shifting-the-Burden Hypothesis and Leverage Choice for Northstar",
+    "description": "Analyse Northstar’s expediting pattern as an archetype hypothesis, compare parameter and structural leverage options, choose a safeguard, and explain how you would detect harm displacement.",
+    "data": {
+      "scenario": "Northstar’s late deliveries rise during peak weeks. Operations adds expediting coordinators whenever the backlog grows. Expediting recovers about 25 late parcels per week at an added handling cost of 18 currency units per parcel. During peak weeks roughly 40 orders per week slip past their promise before expediting. Sustained expediting raises cost pressure and has repeatedly postponed the shared planning pilot with carriers. The regional director wants to make the expediting expansion permanent; a workshop team proposes shared exception information and a joint planning rule with carriers.",
+      "artifact": "An archetype hypothesis with loop evidence, a two-option leverage comparison, a predicted side effect, and a safeguard design with owners and triggers.",
+      "evidence": [
+        "Expediting recovers about 25 late parcels per week at an added handling cost of 18 currency units per parcel.",
+        "During peak weeks about 40 orders per week slip past their promise before expediting is applied.",
+        "Each time expediting is expanded, the shared planning pilot with carriers is postponed to protect the current-quarter cost line.",
+        "Controller interviews suggest expediting is treated as the reliable way to handle late orders, so planning improvements are seen as optional.",
+        "Carrier on-time performance and depot planning adherence are recorded weekly but are not reviewed in the same forum as the expediting cost.",
+        "No controlled test has yet shown whether shared exception visibility reduces late orders."
+      ],
+      "decisions": [
+        {
+          "id": "archetypeMatch",
+          "prompt": "Which archetype hypothesis best fits the supplied evidence?",
+          "options": [
+            "Shifting the burden: a symptomatic expediting loop relieves late orders while eroding planning and carrier collaboration capability",
+            "Limits to growth: a reinforcing loop grows until a single capacity constraint stops it",
+            "Eroding goals: managers systematically lower the on-time target to close the performance gap",
+            "Fixes that fail: expediting has no short-term relief and creates only delay"
+          ],
+          "expected": "Shifting the burden: a symptomatic expediting loop relieves late orders while eroding planning and carrier collaboration capability",
+          "feedback": "Expediting clearly provides short-term relief, so it is not a fixes-that-fail pattern with no relief. Nothing here shows a lowered goal or a simple growth constraint.",
+          "explanation": "Expediting relieves the symptom, while repeated expansion postpones the fundamental planning work and reinforces reliance on the quick fix. That is the shifting-the-burden structure."
+        },
+        {
+          "id": "symptomRemedy",
+          "prompt": "Which option is the symptomatic fix rather than the fundamental response?",
+          "options": [
+            "Creating a shared exception view so depots and carriers can replan late orders together",
+            "Permanently expanding expediting coordinators to keep clearing the existing backlog",
+            "Changing the delivery promise so customers know which orders are at risk earlier",
+            "Assigning one owner for end-to-end on-time performance across depots and carriers"
+          ],
+          "expected": "Permanently expanding expediting coordinators to keep clearing the existing backlog",
+          "feedback": "The other options change information, promises, or ownership. Permanently expanding expediting relieves the symptom while leaving the underlying planning structure and reliance unchanged.",
+          "explanation": "Permanent expediting expansion strengthens the quick-fix loop and does not build the capability that would prevent late orders."
+        },
+        {
+          "id": "leverageChoice",
+          "prompt": "Which option provides structural leverage on the underlying loop rather than a parameter-only increase?",
+          "options": [
+            "Increase the expediting budget so more shifts can be scheduled each peak week",
+            "Hire additional controllers without changing how exceptions are shared with carriers",
+            "Create a shared exception view and joint planning rule with carriers, with one named owner for end-to-end on-time performance",
+            "Add vehicles while keeping the same planning information and carrier handoffs"
+          ],
+          "expected": "Create a shared exception view and joint planning rule with carriers, with one named owner for end-to-end on-time performance",
+          "feedback": "More budget, controllers, or vehicles change capacity parameters but leave the information flow, rules, and ownership intact. The shared view and joint rule change the structure that creates late orders.",
+          "explanation": "The shared exception view, joint rule, and named end-to-end owner change information flow, incentives, and ownership, which addresses the fundamental loop."
+        },
+        {
+          "id": "predictedSideEffect",
+          "prompt": "If Northstar makes the expediting expansion permanent, which side effect is most consistent with the shifting-the-burden structure?",
+          "options": [
+            "Planning and carrier collaboration remain optional, so reliance on expediting grows and exceptions keep recurring",
+            "Carrier on-time performance improves automatically because expediting removes all late orders",
+            "The backlog disappears permanently once the extra coordinators are trained",
+            "Customers stop caring about delivery promises because expediting hides every delay"
+          ],
+          "expected": "Planning and carrier collaboration remain optional, so reliance on expediting grows and exceptions keep recurring",
+          "feedback": "Permanent expediting reduces pressure to fix the fundamental loop, which sustains the conditions that create late orders. The other options assume the side effect solves the problem or invent an unsupported customer response.",
+          "explanation": "The quick fix weakens investment in the fundamental response, so the symptom recurs and the organisation becomes more dependent on expediting."
+        },
+        {
+          "id": "safeguardChoice",
+          "prompt": "Which safeguard best supports a pilot of the shared exception and joint planning option?",
+          "options": [
+            "Remove all expediting at the start of the pilot so the new planning process is forced to work",
+            "Keep a capped expediting safety net during the pilot, with a named owner and review triggers for carrier on-time performance, planning adherence, and exception volume",
+            "Expand expediting permanently at the same time as the pilot so service never changes",
+            "Track only the pilot team’s satisfaction with the new shared screen"
+          ],
+          "expected": "Keep a capped expediting safety net during the pilot, with a named owner and review triggers for carrier on-time performance, planning adherence, and exception volume",
+          "feedback": "Removing relief abruptly risks service failure, while expanding expediting permanently reinforces the quick fix. Satisfaction alone would not reveal whether the fundamental loop is working or harm is being displaced.",
+          "explanation": "A capped temporary safety net limits harm while the structural option is tested, and the named owner plus operational triggers make the safeguard reviewable."
+        },
+        {
+          "id": "evidenceRevision",
+          "prompt": "The pilot is two weeks old and the shared screen has reduced expediting requests, but carrier on-time performance has worsened. What is the best response?",
+          "options": [
+            "Declare the archetype confirmed and remove the safety net immediately because expediting requests fell",
+            "Ignore carrier performance because the pilot’s primary metric improved",
+            "Investigate whether joint exception handling is displacing wait onto carriers, check the safeguard trigger, and revise the option or safeguard before scaling",
+            "Conclude that archetypes cannot help and cancel all measurement"
+          ],
+          "expected": "Investigate whether joint exception handling is displacing wait onto carriers, check the safeguard trigger, and revise the option or safeguard before scaling",
+          "feedback": "One improving metric can hide harm displaced elsewhere. The safeguard exists to surface exactly this pattern, so the team should investigate and revise rather than declare success or abandon measurement.",
+          "explanation": "Lower expediting requests alongside worse carrier performance may mean the burden has shifted onto carriers. The safeguard trigger should prompt investigation and adaptation before scaling."
+        }
+      ],
+      "calculations": [
+        {
+          "id": "weeklyExpeditingCost",
+          "label": "Weekly added handling cost of expediting 25 late parcels per week at 18 currency units per parcel",
+          "answer": 450,
+          "tolerance": 0,
+          "unit": "currency units per week"
+        },
+        {
+          "id": "netPeakBacklogGrowth",
+          "label": "Net weekly growth in late orders during peak weeks before other interventions, in orders per week",
+          "answer": 15,
+          "tolerance": 0,
+          "unit": "orders per week"
+        }
+      ],
+      "fields": [
+        {
+          "id": "archetypeJustification",
+          "label": "Identify the loops that justify the shifting-the-burden hypothesis and name one observation that could disconfirm it",
+          "minLength": 90,
+          "minWords": 14
+        },
+        {
+          "id": "leverageComparison",
+          "label": "Compare the parameter-only expediting expansion with the shared exception and joint planning option: expected effect, side effect, and who bears it",
+          "minLength": 110,
+          "minWords": 16
+        },
+        {
+          "id": "safeguardDesign",
+          "label": "Specify one safeguard with trigger, owner, and metric that would detect harm displacement to carriers or depots",
+          "minLength": 90,
+          "minWords": 14
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 70,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-201-08-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which description best matches a shifting-the-burden archetype structure?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A reinforcing loop grows unconstrained until a single balancing capacity constraint stops further growth and reverses the trend"
+          },
+          {
+            "id": "b",
+            "text": "A goal is lowered repeatedly until the performance gap disappears"
+          },
+          {
+            "id": "c",
+            "text": "A symptomatic fix relieves the problem while a side-effect loop weakens capability for the fundamental response"
+          },
+          {
+            "id": "d",
+            "text": "Two balancing loops act with no reinforcing side effects and no delay"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "Shifting the burden combines a quick symptomatic balancing loop, a slower fundamental balancing loop, and a reinforcing side effect that erodes capability or commitment to the fundamental response.",
+        "difficulty": "Easy",
+        "concept": "Shifting the burden"
+      },
+      {
+        "id": "ST-201-08-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which statement best distinguishes a symptom-relieving fix from fundamental leverage?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A symptom-relieving fix reduces the visible problem without changing the structure; fundamental leverage changes the structure producing it"
+          },
+          {
+            "id": "b",
+            "text": "A symptom-relieving fix is always cheaper and quicker, while fundamental leverage is always more expensive and slower to deliver across the organisation"
+          },
+          {
+            "id": "c",
+            "text": "Fundamental leverage must increase a budget or headcount parameter"
+          },
+          {
+            "id": "d",
+            "text": "A symptom-relieving fix has no effect on feedback loops"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "The distinction is structural, not about cost. Symptomatic fixes relieve the visible symptom and may strengthen a quick-fix loop, whereas fundamental leverage changes the structure or capability producing the problem.",
+        "difficulty": "Easy",
+        "concept": "Symptom versus fundamental leverage"
+      },
+      {
+        "id": "ST-201-08-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Meridian’s self-service portal speeds structured requests, but exception queues grow and staff stop simplifying policy because they expect the portal to handle everything. Which archetype hypothesis best fits this structure?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Limits to growth, because portal usage grows rapidly until infrastructure capacity and licence limits stop further adoption"
+          },
+          {
+            "id": "b",
+            "text": "Eroding goals, because staff lower the quality target for portal requests"
+          },
+          {
+            "id": "c",
+            "text": "Fixes that fail, because the portal has no short-term benefit and only adds work"
+          },
+          {
+            "id": "d",
+            "text": "Shifting the burden: the portal relieves structured demand while reducing pressure to simplify policy exceptions"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "The portal provides short-term relief for structured requests while weakening the incentive or capability to simplify the underlying exception-generating policies. That is a shifting-the-burden pattern.",
+        "difficulty": "Medium",
+        "concept": "Archetype matching"
+      },
+      {
+        "id": "ST-201-08-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "An Aster summary tool saves documentation time in one clinic but creates extra verification work in another, and coordination gaps remain. Which option is structural leverage rather than a parameter fix?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Add more summary tool licences and training to clinics so the current documentation workflow runs faster without changing handoffs"
+          },
+          {
+            "id": "b",
+            "text": "Require every clinic to spend a larger share of its week on documentation"
+          },
+          {
+            "id": "c",
+            "text": "Create a shared care pathway with one named coordinator owning next steps across clinics and community partners"
+          },
+          {
+            "id": "d",
+            "text": "Increase the documentation budget while keeping separate clinic handoffs"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "A shared pathway with a named end-to-end coordinator changes ownership, information flow, and handoffs. Adding licences, time, or budget changes parameters while leaving the coordination structure intact.",
+        "difficulty": "Medium",
+        "concept": "Structural leverage"
+      },
+      {
+        "id": "ST-201-08-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Meridian adds a second review tier to reduce its backlog. Reviewers become faster at closing cases, but complex cases wait longer and compliance rework rises because the first tier stops reading exception details. Which side effect should be recorded?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Improved first-pass accuracy because two review tiers always check each other's work carefully before any case is closed"
+          },
+          {
+            "id": "b",
+            "text": "No side effect, because backlog reduction is the only measure that matters"
+          },
+          {
+            "id": "c",
+            "text": "Harm is displaced into later compliance rework and complex cases as quick-fix pressure weakens first-tier checking"
+          },
+          {
+            "id": "d",
+            "text": "Compliance officers will automatically get more budget to absorb rework"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "The quick backlog fix relieves visible pressure while shifting cost and delay to complex cases and rework. That displacement is the side effect to record and monitor.",
+        "difficulty": "Medium",
+        "concept": "Side-effect prediction"
+      },
+      {
+        "id": "ST-201-08-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "A team compares two options for Meridian: add twenty reviewers to the existing check process, or change the policy rule so standard low-risk requests need only one risk-based check with audit sampling. Which analysis best compares parameter and rule leverage?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Adding reviewers is always better because it preserves the current review process and can be implemented immediately without changing any policy, control, or stakeholder agreement"
+          },
+          {
+            "id": "b",
+            "text": "Changing the rule is always better because rules are structural and structure always beats capacity"
+          },
+          {
+            "id": "c",
+            "text": "The rule change is untested, so it should be rejected without recording assumptions"
+          },
+          {
+            "id": "d",
+            "text": "Adding reviewers adds capacity within current rules; the rule change cuts review demand but needs audit sampling, so compare side effects and reversibility"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "The parameter option buys capacity inside the existing structure; the rule option changes demand for review but carries control and evidence risks. A sound comparison records both effects rather than declaring one type of leverage universally superior.",
+        "difficulty": "Hard",
+        "concept": "Parameter versus rule leverage"
+      },
+      {
+        "id": "ST-201-08-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "A workshop labels an Aster queue problem ‘tragedy of the commons’ because several teams compete for appointments. No shared resource, depletion loop, or usage feedback is shown, and the remedy proposed is simply to add appointment slots. What is the main problem?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The remedy is structural, so it cannot be wrong even without showing the shared resource or depletion loop in the picture"
+          },
+          {
+            "id": "b",
+            "text": "The archetype label is decorative and unsupported by any shown loop, so the diagnosis and remedy are not justified"
+          },
+          {
+            "id": "c",
+            "text": "Tragedy of the commons can only occur in financial systems"
+          },
+          {
+            "id": "d",
+            "text": "The workshop should have used more technical jargon to make the label convincing"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "An archetype is a hypothesis that must be justified from actual loops and variables. Here no shared-resource depletion structure is shown, and the label is being used to make a capacity remedy sound inevitable.",
+        "difficulty": "Medium",
+        "concept": "Label-only diagnosis"
+      },
+      {
+        "id": "ST-201-08-Q8",
+        "type": "multi-select",
+        "cognitiveLevel": "artifact",
+        "question": "A team’s archetype artifact says: ‘Northstar has a shifting-the-burden problem. Evidence: everyone knows expediting is overused. Loop diagram: not yet drawn. Remedy: permanent expediting expansion. Review: not scheduled.’ Which TWO problems make this artifact unsupported?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The claim names no loops, variables, or delays to justify the archetype match"
+          },
+          {
+            "id": "b",
+            "text": "The proposed remedy strengthens the quick-fix loop while no safeguard or review trigger is specified"
+          },
+          {
+            "id": "c",
+            "text": "The artifact fails to include the stakeholders’ names and contact details"
+          },
+          {
+            "id": "d",
+            "text": "It uses an archetype name instead of a formal simulation model"
+          },
+          {
+            "id": "e",
+            "text": "It mentions expediting, which is a capacity parameter and therefore cannot be part of an archetype diagnosis"
+          }
+        ],
+        "correctOptionIds": [
+          "a",
+          "b"
+        ],
+        "explanation": "The artifact lacks loop-based justification and recommends strengthening the symptomatic fix without a safeguard or review. Stakeholder contact details and a formal simulation are not required, and recording a review is good practice rather than a defect.",
+        "difficulty": "Medium",
+        "concept": "Archetype artifact critique"
+      },
+      {
+        "id": "ST-201-08-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Northstar pilots joint carrier exception handling with a capped expediting safety net. After six weeks, customer late deliveries fall, but smaller carriers report longer waits and two have stopped accepting peak work. Which evaluation of the safeguard is strongest?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The safeguard is adequate because the original late-delivery symptom improved and that was the main customer outcome for the pilot across all depots"
+          },
+          {
+            "id": "b",
+            "text": "The safeguard is irrelevant because harm to carriers is outside Northstar’s boundary"
+          },
+          {
+            "id": "c",
+            "text": "The safeguard needs revision: add leading measures and triggers for carrier wait time and participation before smaller carriers withdraw"
+          },
+          {
+            "id": "d",
+            "text": "The pilot should be scaled immediately and the safety net removed because customer metrics improved"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "The safeguard failed to detect harm displaced onto smaller carriers. A stronger safeguard includes leading measures and triggers for carrier wait time and participation, plus a named owner to act before exclusion hardens.",
+        "difficulty": "Hard",
+        "concept": "Safeguard evaluation"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S2",
+      "title": "Peter M. Senge, The Fifth Discipline: The Art and Practice of the Learning Organization (rev. ed., Doubleday, 2006)"
+    },
+    {
+      "id": "S1",
+      "title": "Donella H. Meadows, Thinking in Systems: A Primer (Chelsea Green, 2008)"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-201-08-Q1"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-201-08-Q4"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-201-08-Q1"
+      ]
+    }
+  ]
+}

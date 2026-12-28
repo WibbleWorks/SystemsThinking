@@ -52,8 +52,21 @@ The following are intentionally **not** claimed as complete:
 
 - Exact bibliographic verification and full foundational-source review.
 - Fresh market, vendor, standards, legal, regulatory, and accessibility source review.
-- Authoring and answer-checking every full quiz question; the blueprint specifies the banks.
+- Independent human answer-checking of every full quiz question (automated structural/arithmetic checks are recorded below; human review remains open).
 - Mixed business/technical learner pilots and final interactive accessibility review.
-- Course software implementation, progress logic, and browser tests.
+- Human release approval of course software implementation, progress logic, and browser tests (automated implementation evidence is recorded below; human gates remain open).
 
 These gates are recorded in the blueprint, design record, and coverage matrix.
+
+## Interactive implementation verification (2026-12-28)
+
+The static interactive course is implemented in this repository with 30 lessons, 272 authored questions, 1,430 minutes, 30 named artifact labs, five artifact-earned nano-projects, an ungraded option-specific diagnostic, and the independent System Strategy and Design Dossier.
+
+Automated command evidence (`npm run check:final`):
+
+- Strict final validation: 30 lessons, 272 questions, 1,430 minutes, approved IDs/titles/prerequisites/lab types/question counts, six lessons per level.
+- Generated `course-data.js` and classic `course-bundle.js` drift checks pass; direct `file://` load works.
+- 210 Node tests, all 30 Chromium lesson/lab/quiz flows, security, recording/recovery/quota atomicity, offline update/route, targeted quiz, focus, and 10 axe states with 0 violations.
+- Evidence/chronology/capstone/nano/proposal boundaries, objective-only completion, protected lab answer redaction, and source/currency exclusions covered by tests.
+
+This remains technical evidence, not human certification: all human gates in `docs/RELEASE_GATE.md` (mixed learner pilot, Wardley/dynamics and negative-outcome/economic expert reviews, capstone calibration, qualified legal/regulatory/privacy/security review, manual accessibility review, exact bibliographic/current-source review, and human release approval) remain OPEN and are not claimed complete.

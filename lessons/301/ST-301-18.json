@@ -1,0 +1,538 @@
+{
+  "id": "ST-301-18",
+  "number": 18,
+  "level": "301",
+  "title": "Pre-Mortems and Early Negative-Outcome Planning",
+  "subtitle": "Turn plausible failure scenarios into controls, owners, triggers, and design changes",
+  "estimatedMinutes": 45,
+  "difficulty": "advanced",
+  "prerequisites": [
+    "ST-301-17"
+  ],
+  "outcomes": [
+    "Facilitate a pre-mortem that develops specific, plausible failure scenarios rather than generic risk labels.",
+    "Convert prioritised scenarios into preventive, detective, and corrective controls with owners and triggers.",
+    "Change at least one option or decision and record residual risk."
+  ],
+  "concepts": [
+    "pre-mortem premise",
+    "failure chain",
+    "preventive, detective, and corrective controls",
+    "control owners and triggers",
+    "decision change",
+    "residual risk acceptance",
+    "psychological safety"
+  ],
+  "openingExample": "Imagine it is six months after Northstar's copilot launch and the project has failed: cost pressure normalised stale inventory, leading to expensive expediting and an unsafe route recommendation. Starting from that failure makes the chain specific enough to control before launch.",
+  "businessLens": "Pre-mortems examine incentives, authority, affected parties, adoption, and organisational failure, not only technical faults. They must be psychologically safe enough to surface inconvenient concerns; a fear list that changes no decision has not done the work.",
+  "technicalLens": "Teams trace failure chains across data, models, interfaces, human review, and operations. Controls need detection thresholds, escalation, recovery, and evidence, and a fallback must not bypass safety or privacy controls.",
+  "content": [
+    {
+      "heading": "The pre-mortem premise and specific failure chains",
+      "body": "<p>A pre-mortem begins by assuming the project has already failed at a future date. The question is not 'what risks exist?' but 'how did this specific failure happen?' Working backward produces concrete actors, mechanisms, harms, and early warning signals.</p><p>Why specificity matters: a generic label such as 'data quality' cannot be tested or owned. Expand it into a chain such as stale inventory snapshots being accepted under cost pressure → expediting creating route-change demand → an unsafe route being recommended → a coordinator approving without a freshness check → a driver exposed to harm. Specific chains reveal where a control can interrupt the path and who is affected. Keep the discussion blame-free so people surface inconvenient concerns rather than defending their work.</p><ul><li><strong>Actor and mechanism:</strong> who or what acts, and how the failure develops.</li><li><strong>Harm and affected party:</strong> who bears the consequence.</li><li><strong>Early signal:</strong> what could be detected before the harm.</li></ul>"
+    },
+    {
+      "heading": "Controls, owners, and triggers",
+      "body": "<p>Controls fall into three useful layers. Preventive controls reduce the likelihood before harm occurs, such as freshness validation or blocking an action when required evidence is missing. Detective controls find drift or harm early, such as audit sampling, alerts, or exception review. Corrective controls stop harm and restore safe operation after detection, such as stopping recommendations, escalating to a safety officer, or rolling back a change.</p><p>Why each control needs an owner and trigger: a control without a named role, measurable threshold, and authority to act is control theatre. Define what condition fires the trigger, who receives it, what they can stop or change, how recovery happens, and what evidence proves the control operated. Layers should not all depend on the same signal or team, or a common-mode failure can disable them together.</p>"
+    },
+    {
+      "heading": "Decision changes and residual risk",
+      "body": "<p>A pre-mortem should change at least one option or decision: limit autonomy, add a human approval step, change a service promise, delay a launch, stage a rollout, or add a control to the architecture. Record the decision change and the rationale so the finding is traceable and not merely a list of fears.</p><p>After controls, some risk usually remains. Record residual risk explicitly with the accountable owner, acceptance rationale, review date, and what would trigger reassessment. 'Zero risk' claims and hidden residual risk are failure signals. Where a critical harm remains uncontrolled, do not proceed without accountable revision or escalation; a risk list without design change is not a plan.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Six months after Northstar's copilot launch, the imagined failure is: cost pressure normalised stale inventory data, leading to expediting and an unsafe route recommendation. The team works backward to controls and a design change.",
+    "steps": [
+      "Write the failure chain: stale inventory snapshot → cost pressure encourages acceptance → expedite request creates route change → copilot recommends a route that violates a safety constraint → coordinator approves under time pressure → driver is exposed to harm.",
+      "Identify preventive, detective, and corrective controls: a freshness validation check blocks stale data before recommendation (preventive); audit sampling and a staleness alert detect exceptions (detective); a stop-and-escalate procedure halts unsafe routes and restores the last approved constraint (corrective).",
+      "Assign owners and measurable triggers: the named operations safety owner receives a freshness breach above the agreed threshold before route execution; shared services alerts and on-call escalation respond within the defined window.",
+      "Change the decision: move from autonomous route recommendation to bounded, human-approved recommendations with validation and stop authority, and stage the rollout by route type.",
+      "Record residual risk: even with controls, carrier data gaps and time pressure remain; state the accountable owner, acceptance rationale, review date, and what would cause launch to stop."
+    ],
+    "result": "Why this matters: the pre-mortem changes a design decision and assigns preventive, detective, and corrective controls with an owner and trigger. A fear list without these changes would leave the same failure chain intact while creating an illusion of safety."
+  },
+  "exercise": {
+    "guided": [
+      "Expand one supplied failure headline into a specific chain with actor, mechanism, harm, affected party, and early warning signal.",
+      "Separate one preventive, one detective, and one corrective control for the chain and name the control type."
+    ],
+    "variation": [
+      "Prioritise scenarios by harm, plausibility, detectability, and controllability; attach controls to the highest-priority scenario.",
+      "Add a control owner, measurable trigger, escalation path, and residual risk statement, then test whether a control bypass leaves accountability intact."
+    ],
+    "transfer": [
+      "Deliver a selected-case pre-mortem register with at least three specific scenarios, controls with owners and triggers, and residual risks.",
+      "Show at least two explicit decision changes and explain how a prioritised scenario altered the option or design."
+    ]
+  },
+  "misconception": {
+    "claim": "A pre-mortem is a risk list or a blame exercise.",
+    "selfCheck": "Check that every priority scenario has an owner, trigger, control type, and a resulting design or decision change, or an explicitly accepted residual risk. If the session only lists fears or assigns blame, it is not a pre-mortem."
+  },
+  "failureModes": [
+    {
+      "mode": "Generic fears instead of failure chains",
+      "signal": "Risks are named as broad categories such as 'bad data' or 'adoption' with no mechanism, harm, or affected party.",
+      "response": "Expand each priority label into actor, mechanism, harm, affected party, and early signal before assigning controls."
+    },
+    {
+      "mode": "Control theatre",
+      "signal": "Controls exist as dashboard checkboxes without thresholds, authority, tests, or evidence that they operate.",
+      "response": "Attach an owner, measurable trigger, authority to stop or change, test evidence, and a recovery path to each control."
+    },
+    {
+      "mode": "No authority to act or unowned risk",
+      "signal": "A control says 'review' or 'escalate' but no one can stop the action and no role owns the backlog.",
+      "response": "Assign accountable decision rights and escalation authority, define response expectations, and test the path."
+    },
+    {
+      "mode": "Hidden residual risk or critical harm proceeding",
+      "signal": "The register declares zero residual risk, omits acceptance, or proceeds despite an uncontrolled critical harm.",
+      "response": "Record residual risk explicitly with owner, rationale, and review date; revise the design or escalate the decision before proceeding."
+    },
+    {
+      "mode": "Blame or retaliation",
+      "signal": "Participants name individuals as causes and seniority suppresses inconvenient concerns.",
+      "response": "Separate people from failure mechanisms, use independent idea generation, make raising concerns safe, and focus on system conditions."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "Facilitated pre-mortem record and decision/risk register with accountable owners, rationale, and accepted residual risks.",
+    "technical": "Failure-chain analysis, control matrix, trigger thresholds, bypass tests, and rollback or recovery evidence."
+  },
+  "lab": {
+    "type": "premortem-register",
+    "title": "Northstar copilot pre-mortem register",
+    "description": "Run a pre-mortem for Northstar's route-recommendation copilot. Convert failure scenarios into controls, owners, triggers, decision changes, and explicit residual risk. Blank or placeholder entries do not pass.",
+    "data": {
+      "scenario": "Imagine it is six months after Northstar's route-recommendation copilot launch and the project has failed. Use the fictional case facts below to write specific failure chains, controls, owners, triggers, design changes, and residual risk.",
+      "artifact": "A pre-mortem register with a priority failure scenario, preventive/detective/corrective controls, owners, triggers, decision changes, and explicitly accepted residual risk.",
+      "evidence": [
+        "Imagined failure: cost pressure normalised stale inventory snapshots; expediting created route-change demand; the copilot recommended a route that violated a safety constraint; a coordinator approved it under time pressure.",
+        "Affected parties: drivers, customers, depot staff, independent carriers, and the safety officer.",
+        "Available data: inventory snapshots, route constraints, telematics, carrier messages, and historical resolutions; freshness varies by depot and carrier.",
+        "Safety officer has authority to stop recommendations; operations controllers handle exceptions; IT on-call supports system availability.",
+        "Early signal: rising staleness exceptions and expedite requests accepted without freshness confirmation.",
+        "Residual risk after controls may remain from carrier data gaps, time pressure, and coordination load; it must be recorded, not declared zero."
+      ],
+      "decisions": [
+        {
+          "id": "failure-chain",
+          "prompt": "Which failure statement is specific and plausible enough for the pre-mortem register?",
+          "options": [
+            "Generic risk: 'technology might fail'",
+            "Stale inventory snapshots are accepted under cost pressure → expediting creates route-change demand → an unsafe or illegal route is recommended → a coordinator approves without checking freshness → a driver is exposed to harm",
+            "Everyone is lazy and does not care about safety",
+            "A competitor launches a similar feature and customers compare prices"
+          ],
+          "expected": "Stale inventory snapshots are accepted under cost pressure → expediting creates route-change demand → an unsafe or illegal route is recommended → a coordinator approves without checking freshness → a driver is exposed to harm",
+          "feedback": "The generic label has no mechanism, the blame statement is not a system analysis, and the competitor comparison is not a specific safety failure chain.",
+          "explanation": "A useful pre-mortem scenario names actors, mechanisms, harms, and affected parties so controls can interrupt the chain."
+        },
+        {
+          "id": "control-types",
+          "prompt": "Which control set correctly separates preventive, detective, and corrective controls?",
+          "options": [
+            "Preventive: block stale data or require valid freshness before recommendation; Detective: audit sampling and freshness alert; Corrective: stop recommendations, escalate to the safety officer, and restore the last approved constraint",
+            "Preventive: run a survey after launch; Detective: ask the vendor; Corrective: update the slogan",
+            "Preventive: blame the operator; Detective: weekly meeting; Corrective: ignore the incident",
+            "Preventive: add more dashboards; Detective: use the same dashboard; Corrective: add more dashboards"
+          ],
+          "expected": "Preventive: block stale data or require valid freshness before recommendation; Detective: audit sampling and freshness alert; Corrective: stop recommendations, escalate to the safety officer, and restore the last approved constraint",
+          "feedback": "Surveys, blame, and duplicated dashboards do not stop harm, detect drift, or restore safe operation with authority.",
+          "explanation": "Preventive controls reduce likelihood before harm, detective controls find drift or harm early, and corrective controls stop harm and restore safe operation."
+        },
+        {
+          "id": "owner-trigger",
+          "prompt": "Which owner and trigger make the control actionable?",
+          "options": [
+            "Safety owner has no threshold; review when someone complains",
+            "Named operations safety owner with a stale-data freshness threshold that blocks or escalates recommendations before any unsafe route action, plus on-call escalation",
+            "Vendor support owns all safety decisions with a 30-day email response",
+            "Frontline driver owns the control but has no authority to stop dispatch"
+          ],
+          "expected": "Named operations safety owner with a stale-data freshness threshold that blocks or escalates recommendations before any unsafe route action, plus on-call escalation",
+          "feedback": "Complaint-driven review, a vendor inbox without authority, and responsibility without stop authority are not actionable controls.",
+          "explanation": "An actionable control has an accountable role with authority, a measurable trigger, and a response path before harm occurs."
+        },
+        {
+          "id": "decision-change",
+          "prompt": "What decision change should the pre-mortem produce from this scenario?",
+          "options": [
+            "Keep autonomous route recommendation and add a disclaimer",
+            "Change from autonomous route recommendation to bounded, human-approved recommendation with freshness validation and stop/escalation authority",
+            "Cancel all delivery operations permanently",
+            "Remove safety review to reduce delay"
+          ],
+          "expected": "Change from autonomous route recommendation to bounded, human-approved recommendation with freshness validation and stop/escalation authority",
+          "feedback": "A disclaimer does not interrupt the failure chain; cancelling all operations is disproportionate, and removing safety review increases harm.",
+          "explanation": "The pre-mortem changes the design decision from autonomous action to bounded recommendation with validation and escalation."
+        },
+        {
+          "id": "residual-risk-decision",
+          "prompt": "How should residual risk be recorded after controls are defined?",
+          "options": [
+            "State the residual risk explicitly with the accountable owner, acceptance rationale, and review date rather than hiding it or claiming zero risk",
+            "Declare zero residual risk once a control is documented",
+            "Keep residual risk out of the register to avoid conflict",
+            "Transfer all residual risk to the vendor without agreement"
+          ],
+          "expected": "State the residual risk explicitly with the accountable owner, acceptance rationale, and review date rather than hiding it or claiming zero risk",
+          "feedback": "Documenting a control does not eliminate risk; zero-risk claims and hidden or unagreed transfer avoid accountability.",
+          "explanation": "Residual risk is what remains after controls, and it must be visibly accepted by an accountable owner with a review trigger."
+        },
+        {
+          "id": "safe-facilitation",
+          "prompt": "Which facilitation move keeps the pre-mortem psychologically safe and useful?",
+          "options": [
+            "Reward the first person to name a culprit and stop the discussion",
+            "Invite independent silent idea generation, separate people from failure mechanisms, and record concerns without blame",
+            "Only ask senior leaders so the meeting finishes quickly",
+            "Treat every concern as a complaint and delete it from the register"
+          ],
+          "expected": "Invite independent silent idea generation, separate people from failure mechanisms, and record concerns without blame",
+          "feedback": "Blame, seniority capture, and deleting concerns suppress the inconvenient information a pre-mortem is meant to surface.",
+          "explanation": "Independent idea generation and blame-free system analysis make it safer to raise concerns and produce more specific scenarios."
+        }
+      ],
+      "fields": [
+        {
+          "id": "failure-scenario",
+          "label": "Write a priority failure scenario with actor, mechanism, harm, affected party, and early warning signal.",
+          "minLength": 60,
+          "minWords": 10
+        },
+        {
+          "id": "controls-owners-triggers",
+          "label": "Specify preventive, detective, and corrective controls with owner, measurable trigger, and authority to act.",
+          "minLength": 60,
+          "minWords": 10
+        },
+        {
+          "id": "design-change",
+          "label": "Record the resulting design or option decision change and why it interrupts the failure chain.",
+          "minLength": 50,
+          "minWords": 8
+        },
+        {
+          "id": "residual-risk",
+          "label": "Record residual risk after controls with the accountable owner, acceptance rationale, and review trigger or date.",
+          "minLength": 50,
+          "minWords": 8
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 75,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-301-18-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "What is the premise of a pre-mortem?",
+        "explanation": "A pre-mortem assumes the project has already failed at a future point and works backward to explain why, producing specific plausible causes that can be addressed before launch.",
+        "difficulty": "easy",
+        "concept": "pre-mortem premise",
+        "options": [
+          {
+            "id": "a",
+            "text": "Assume the project has already failed at a future point and explain why, so specific plausible causes can be addressed before launch"
+          },
+          {
+            "id": "b",
+            "text": "Assume the project succeeded and list reasons to celebrate, then identify which features or team behaviours should be repeated in the next release cycle"
+          },
+          {
+            "id": "c",
+            "text": "Assign blame for past delays to individual team members"
+          },
+          {
+            "id": "d",
+            "text": "List generic risk categories without causes, owners, or triggers"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "ST-301-18-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which set correctly distinguishes preventive, detective, and corrective controls?",
+        "explanation": "Preventive controls reduce likelihood before harm, detective controls find harm or drift early, and corrective controls stop harm and restore safe operation after detection.",
+        "difficulty": "easy",
+        "concept": "control types",
+        "options": [
+          {
+            "id": "a",
+            "text": "Preventive finds failures after they occur and reports them; detective stops them once reported; corrective ignores them because controls are mainly documentation for audits"
+          },
+          {
+            "id": "b",
+            "text": "All three are names for the same dashboard alert"
+          },
+          {
+            "id": "c",
+            "text": "Preventive reduces likelihood before harm; detective finds harm or drift early; corrective stops harm and restores safe operation after detection"
+          },
+          {
+            "id": "d",
+            "text": "Preventive is only training; detective is only insurance; corrective is only blame"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      },
+      {
+        "id": "ST-301-18-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Expand 'the copilot fails because of bad data' into a specific failure chain. Which option is strongest?",
+        "explanation": "A specific failure chain names actors, mechanisms, harm, and affected parties instead of a generic label or a blame statement.",
+        "difficulty": "medium",
+        "concept": "specific failure chain",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bad data causes failure and everyone should be more careful"
+          },
+          {
+            "id": "b",
+            "text": "Stale inventory snapshots are accepted under cost pressure → expediting creates route-change demand → an unsafe or illegal route is recommended → a coordinator approves without a freshness check → a driver is exposed to an unsafe route"
+          },
+          {
+            "id": "c",
+            "text": "The vendor is unreliable and should be replaced"
+          },
+          {
+            "id": "d",
+            "text": "Users do not like the interface and therefore adoption drops"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      },
+      {
+        "id": "ST-301-18-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which control assignment makes the safety response actionable?",
+        "explanation": "An actionable control names an accountable owner with authority, a measurable trigger, and a response that blocks or escalates before harm occurs.",
+        "difficulty": "medium",
+        "concept": "control owners and triggers",
+        "options": [
+          {
+            "id": "a",
+            "text": "Owner: everyone on the operations team; trigger: when someone notices a stale record or an unusual route; action: review the issue at the next weekly safety meeting and add a note to the incident log"
+          },
+          {
+            "id": "b",
+            "text": "Owner: vendor support; trigger: monthly report; action: email a summary"
+          },
+          {
+            "id": "c",
+            "text": "Owner: no one; trigger: incident; action: add a disclaimer"
+          },
+          {
+            "id": "d",
+            "text": "Owner: named operations safety owner; trigger: stale-data freshness threshold or out-of-range route; action: block or escalate before execution and notify on-call"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ]
+      },
+      {
+        "id": "ST-301-18-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which decision change best responds to the pre-mortem scenario 'stale inventory → expedite → unsafe route recommendation'?",
+        "explanation": "The pre-mortem should change a real design decision. Moving from autonomous action to bounded human-approved recommendation with freshness validation and stop authority interrupts the chain.",
+        "difficulty": "medium",
+        "concept": "decision change from pre-mortem",
+        "options": [
+          {
+            "id": "a",
+            "text": "Keep autonomous route recommendations and add a disclaimer to the recommendation screen stating that coordinators remain responsible for safety and should check freshness when time allows"
+          },
+          {
+            "id": "b",
+            "text": "Remove all human review to speed dispatch"
+          },
+          {
+            "id": "c",
+            "text": "Change from autonomous route recommendation to a bounded, human-approved recommendation with freshness validation, escalation, and stop authority"
+          },
+          {
+            "id": "d",
+            "text": "Ignore the scenario because it is only hypothetical"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      },
+      {
+        "id": "ST-301-18-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "How should a team prioritise pre-mortem scenarios?",
+        "explanation": "Prioritisation should consider harm severity, plausibility and exposure, detectability, and controllability, focusing first on severe harm that lacks effective controls.",
+        "difficulty": "hard",
+        "concept": "prioritising failure scenarios",
+        "options": [
+          {
+            "id": "a",
+            "text": "By how dramatic the story sounds and who tells it best, regardless of likelihood or control, because a pre-mortem is primarily a creative storytelling exercise"
+          },
+          {
+            "id": "b",
+            "text": "By harm severity, plausibility and exposure, detectability, and controllability, with priority on severe harm that lacks effective controls"
+          },
+          {
+            "id": "c",
+            "text": "Only by the cost of the proposed fix, ignoring harm"
+          },
+          {
+            "id": "d",
+            "text": "By who suggested the scenario, favouring seniority"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      },
+      {
+        "id": "ST-301-18-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "A pre-mortem produces a long risk list and a compliance checkbox, but changes no design and blames the last outage on an individual. What failure is this?",
+        "explanation": "A risk list without owners, triggers, decision changes, or residual-risk acceptance is control theatre; blaming an individual makes the process unsafe and misses system causes.",
+        "difficulty": "medium",
+        "concept": "control theatre and blame",
+        "options": [
+          {
+            "id": "a",
+            "text": "Control theatre and blame without design change, owners, triggers, or residual-risk acceptance"
+          },
+          {
+            "id": "b",
+            "text": "A complete safety case with tested preventive, detective, and corrective controls, named owners, measurable triggers, and documented residual-risk acceptance"
+          },
+          {
+            "id": "c",
+            "text": "A facilitated pre-mortem that produced decision changes"
+          },
+          {
+            "id": "d",
+            "text": "A detective control with a measurable trigger"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "ST-301-18-Q8",
+        "type": "multiple-choice",
+        "cognitiveLevel": "artifact",
+        "question": "Critique this register row: 'Risk: stale data; Control: be careful; Owner: team; Trigger: soon; Residual risk: none; Decision change: none.' What is the strongest finding?",
+        "explanation": "The row has no testable control, accountable owner, measurable trigger, or design change, and it falsely declares zero residual risk. Each field needs specific evidence and authority.",
+        "difficulty": "medium",
+        "concept": "pre-mortem artifact critique",
+        "options": [
+          {
+            "id": "a",
+            "text": "The row is complete because it names a risk, a control, an owner, a trigger, a residual-risk statement, and a decision status, and the team can refine the wording during implementation without further evidence"
+          },
+          {
+            "id": "b",
+            "text": "It needs only a more detailed risk title"
+          },
+          {
+            "id": "c",
+            "text": "The control is not testable, the owner and trigger are vague, residual risk is falsely declared none, and no design decision changes; each field needs specific evidence and authority"
+          },
+          {
+            "id": "d",
+            "text": "It should remove residual risk entirely because controls guarantee safety"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      },
+      {
+        "id": "ST-301-18-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A critical harm remains possible after controls. What should the team do?",
+        "explanation": "Residual risk must be recorded explicitly with an accountable owner, acceptance rationale, and review point; if critical harm remains uncontrolled, revise the design or escalate before proceeding.",
+        "difficulty": "medium",
+        "concept": "residual risk acceptance",
+        "options": [
+          {
+            "id": "a",
+            "text": "Claim residual risk is zero so the project can launch"
+          },
+          {
+            "id": "b",
+            "text": "Proceed silently and hope the harm does not occur"
+          },
+          {
+            "id": "c",
+            "text": "Move the risk to another team without agreement or record"
+          },
+          {
+            "id": "d",
+            "text": "Record residual risk explicitly with the accountable owner, acceptance rationale, and review date, and either revise the design or escalate the decision to accountable authority before proceeding"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S7",
+      "title": "Gary Klein, “Performing a Project Premortem,” Harvard Business Review (September 2007)"
+    },
+    {
+      "id": "S8",
+      "title": "Nancy G. Leveson, Engineering a Safer World: Systems Thinking Applied to Safety (MIT Press, 2011)"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-301-18-Q1"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-301-18-Q2"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-301-18-Q7"
+      ]
+    }
+  ]
+}

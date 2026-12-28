@@ -1,0 +1,504 @@
+{
+  "id": "ST-PHD-25",
+  "number": 25,
+  "level": "PhD",
+  "title": "Research Methods and Evidence in Systems Inquiry",
+  "subtitle": "Turn systemic questions into proportionate, auditable evidence plans",
+  "estimatedMinutes": 40,
+  "difficulty": "PhD research",
+  "prerequisites": [
+    "ST-401-24"
+  ],
+  "outcomes": [
+    "Formulate an answerable systems-inquiry question with construct, boundary, and intended decision.",
+    "Design a proportionate mixed-method evidence plan with triangulation and disconfirming evidence.",
+    "Critique bias, validity, provenance, and limits in a supplied evidence set."
+  ],
+  "concepts": [
+    "systems inquiry",
+    "construct validity",
+    "triangulation",
+    "mixed-method evidence plans",
+    "sampling bias",
+    "provenance and research ethics",
+    "disconfirming evidence",
+    "claim limits"
+  ],
+  "openingExample": "Two fictional Aster Health clinics report conflicting results for the same follow-up assistant. Clinic A reports time savings from staff self-report; Clinic B uses timestamps and also measures verification work, finding that the apparent saving is much smaller. The apparent conflict may be a measurement and construct difference rather than a simple yes-or-no result.",
+  "businessLens": "Evidence includes operational data, interviews, observation, documents, and stakeholder values. Sampling and power affect whose experience becomes visible, so a credible inquiry brief explains who was included, who was excluded, and whose decision the evidence informs.",
+  "technicalLens": "Study design must address data provenance, metric validity, baselines and comparisons, missingness, confounding, and reproducibility. More data does not automatically mean better evidence; a traceable design makes the link between observations and claims inspectable.",
+  "content": [
+    {
+      "heading": "From a systemic concern to an answerable question",
+      "body": "<p>A systems-inquiry question names the <strong>construct</strong> being studied, the <strong>boundary</strong> of the inquiry, and the <strong>decision</strong> the evidence will inform. Instead of asking whether a follow-up assistant works, ask whether it reduces coordination time per completed follow-up without increasing verification work, for which staff and patient groups, and under what conditions.</p><ul><li>Define the construct in observable terms, such as elapsed coordination minutes or unplanned rework steps.</li><li>State the boundary: whose work, which sites, which period, and which affected parties are in or out.</li><li>Name the intended decision so the evidence plan can judge what would be sufficient.</li></ul>"
+    },
+    {
+      "heading": "Triangulation, sampling, and proportionate methods",
+      "body": "<p><strong>Triangulation</strong> combines multiple sources, methods, or perspectives to test whether a finding holds beyond one measurement route. It is not simply collecting more of the same data. A useful plan pairs operational records with observation and interviews so magnitude and meaning can be compared.</p><p>Sampling shapes who becomes visible. Volunteers in a vendor pilot may differ from reluctant adopters, and staff-only samples can omit patients, carers, and community partners who bear the consequences. Proportionate design uses the least intrusive methods that can answer the question while protecting participants and recording permissions.</p>"
+    },
+    {
+      "heading": "Provenance, validity, and disconfirming evidence",
+      "body": "<p>Every source needs provenance: who collected it, when, for what purpose, under what permissions, and with what transformations. Operational timestamps may omit verification work; self-report may capture perceived effort but not elapsed time; vendor summaries may select favourable sites.</p><p>Strong plans specify <em>disconfirming evidence</em> in advance. Ask which observations, negative cases, or rival explanations would weaken the claim. Record missingness and analysis rules before looking for a preferred result, and state claim limits so a local pilot does not become an unsupported network-wide conclusion.</p>"
+    },
+    {
+      "heading": "Reconciling conflicting studies",
+      "body": "<p>When two studies disagree, compare constructs, baselines, samples, collection methods, time horizons, and incentives before declaring one wrong. Clinic A and Clinic B may both be accurate about different constructs: perceived task time versus net coordination time including rework.</p><table><thead><tr><th>Question</th><th>What to inspect</th></tr></thead><tbody><tr><td>Construct</td><td>Do both studies measure the same work and outcome?</td></tr><tr><td>Comparison</td><td>Is there a matched baseline or only post-pilot impressions?</td></tr><tr><td>Sampling</td><td>Who was included, who volunteered, and who was omitted?</td></tr><tr><td>Provenance</td><td>Who collected and interpreted the data, and with what permissions?</td></tr></tbody></table>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "A product team claims that the Aster follow-up assistant reduces coordination time by 35 minutes per shift. Clinic A supplied a staff survey; Clinic B supplied timestamps that show a 24-minute task-time reduction alongside 17 minutes of added verification and rework.",
+    "steps": [
+      "Define coordination time as the elapsed and rework effort required to complete a follow-up, and bound the claim to the two pilot clinics and the study period.",
+      "Compare Clinic A's self-report with Clinic B's timestamps and observation, noting that the constructs and work boundaries differ.",
+      "Calculate the Clinic B net change: 24 minutes saved minus 17 minutes of verification and rework gives a net 7-minute reduction per shift.",
+      "Specify triangulation: matched baseline timestamps, observed verification steps, staff interviews, and negative cases such as slow or failed follow-ups.",
+      "State disconfirming evidence and claim limits: if net time does not fall under matched conditions, the broad time-saving claim fails, and results remain local until sampling and case mix are tested."
+    ],
+    "result": "The defensible claim is bounded: the assistant may save task time, but net coordination benefit depends on verification work and measurement method. The evidence plan tests both magnitude and meaning instead of treating one survey as proof."
+  },
+  "exercise": {
+    "guided": [
+      "Build an evidence ladder for the claim that the assistant reduces coordination time, labelling each source, what it measures, and how strong the inference is.",
+      "Match each source to a construct, a sampling frame, and a possible disconfirming result."
+    ],
+    "variation": [
+      "Reconcile the Clinic A self-report and Clinic B timestamp findings by identifying at least two construct or bias differences.",
+      "Rewrite one claim so it is supported by the weaker evidence without overstating causality."
+    ],
+    "transfer": [
+      "Produce a selected-case research and evidence plan with an answerable question, methods, sampling, ethics and permissions, analysis rules, disconfirming evidence, and claim limits."
+    ]
+  },
+  "misconception": {
+    "claim": "More data is better evidence, and qualitative evidence is mere anecdote.",
+    "selfCheck": "State construct, sampling, comparison, collection method, and possible disconfirmation for each source before treating volume as strength."
+  },
+  "failureModes": [
+    {
+      "mode": "Cherry-picking favourable cases and ignoring negative or failed cases.",
+      "signal": "The evidence set includes only enthusiastic pilot sites and no pre-specified negative-case search.",
+      "response": "Define disconfirming cases and sampling rules in advance, then report what they show."
+    },
+    {
+      "mode": "Causal overclaim from a post-pilot comparison without a baseline or counterfactual.",
+      "signal": "The claim says the assistant caused savings using only post-pilot self-report.",
+      "response": "Add a matched baseline or comparison, separate perception from observed time, and bound the causal claim."
+    },
+    {
+      "mode": "Vendor evidence treated as neutral and missing provenance or ethics review.",
+      "signal": "No record of who collected the data, permissions, consent for observation, or analysis transformations.",
+      "response": "Document provenance, permissions, roles, and analysis rules; seek independent verification of key claims."
+    },
+    {
+      "mode": "Intrusive data collection or exclusion of affected groups such as patients and community partners.",
+      "signal": "Observation or records capture people without consent, and sampling includes only staff insiders.",
+      "response": "Use proportionate collection, obtain permissions, include affected non-users, and justify exclusions."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "A triangulated inquiry brief with stakeholder sampling, value and ethics analysis, and bounded claims for decision-makers.",
+    "technical": "A study protocol with data provenance, metric definitions, missingness and analysis plan, and reproducibility notes."
+  },
+  "lab": {
+    "type": "evidence-plan",
+    "title": "Evidence plan for conflicting clinic results",
+    "description": "Design a proportionate evidence plan that reconciles the fictional Aster clinics' conflicting results and specifies sampling, provenance, ethics, disconfirming evidence, and claim limits.",
+    "data": {
+      "scenario": "Two fictional Aster Health clinics report different results for a follow-up assistant. Clinic A reports 35 minutes saved per shift from staff self-report. Clinic B uses timestamp logs and observation: task time falls by 24 minutes per shift, but verification and rework add 17 minutes. The pilot was run by the vendor team in Clinic A. Clinic B data were extracted by a clinic analyst. Staff volunteers were invited, and patients and community partners were not sampled. No baseline case-mix record exists.",
+      "artifact": "A triangulated evidence plan with an answerable question, construct, method mix, sampling, provenance and ethics, disconfirming checks, and claim limits.",
+      "evidence": [
+        "Clinic A: 18 staff volunteers completed a two-week self-report survey reporting 35 minutes saved per shift.",
+        "Clinic B: timestamps and observation for 22 staff over three weeks show 24 minutes of task-time saving and 17 minutes of added verification and rework.",
+        "Clinic A's pilot evaluation was designed and analysed by the vendor team.",
+        "Volunteers only were invited; patients, carers, and community partners were not sampled.",
+        "No matched baseline captured case mix, documentation quality, or missing records."
+      ],
+      "decisions": [
+        {
+          "id": "comparisonDesign",
+          "prompt": "Which comparison best tests whether the assistant reduces coordination time rather than only changing how staff report it?",
+          "options": [
+            "Post-pilot self-report survey compared with no baseline",
+            "Timestamped task time against a matched baseline including verification and rework",
+            "Staff confidence ratings before and after the pilot",
+            "Clinic A self-report compared directly with Clinic B self-report"
+          ],
+          "expected": "Timestamped task time against a matched baseline including verification and rework",
+          "feedback": "Self-report without a baseline or a cross-clinic survey comparison cannot separate perceived time from observed task time or include verification work.",
+          "explanation": "Clinic B shows that verification and rework change the net result, so the comparison must use a matched baseline and count the full coordination work."
+        },
+        {
+          "id": "disconfirmingCheck",
+          "prompt": "Which disconfirming check most directly tests whether apparent time savings are real?",
+          "options": [
+            "Re-interview only staff who reported large savings",
+            "Add more satisfaction questions to the existing survey",
+            "Audit a random sample of timestamp traces and observe verification and negative cases",
+            "Exclude Clinic B from the analysis as an outlier"
+          ],
+          "expected": "Audit a random sample of timestamp traces and observe verification and negative cases",
+          "feedback": "Re-interviewing only happy staff, adding satisfaction items, or excluding the conflicting clinic removes evidence that could challenge the claim.",
+          "explanation": "A random trace audit plus observation of verification and failed cases directly tests whether the saving survives full work measurement."
+        },
+        {
+          "id": "samplingBias",
+          "prompt": "Which sampling limitation most threatens a network-wide claim that the assistant reduces coordination time?",
+          "options": [
+            "Including only motivated pilot volunteers and clinic staff while omitting patients, carers, and community partners",
+            "Including both routine and urgent follow-up cases in the pilot",
+            "Collecting timestamps across more than one week",
+            "Asking staff to estimate time saved in minutes rather than seconds"
+          ],
+          "expected": "Including only motivated pilot volunteers and clinic staff while omitting patients, carers, and community partners",
+          "feedback": "Case mix, duration, and time units affect precision, but motivated-volunteer selection and omitted affected groups are the direct sampling bias.",
+          "explanation": "The sampling frame selects insiders who volunteered and leaves out non-users who may bear verification or access costs, limiting generalisation."
+        }
+      ],
+      "calculations": [
+        {
+          "id": "clinicBNetSaving",
+          "label": "Clinic B net coordination-time change per shift: 24 minutes saved minus 17 minutes of verification and rework",
+          "answer": 7,
+          "tolerance": 0,
+          "unit": "minutes per shift"
+        }
+      ],
+      "fields": [
+        {
+          "id": "inquiryQuestion",
+          "label": "Answerable inquiry question with construct, boundary, and intended decision",
+          "minLength": 40,
+          "minWords": 6
+        },
+        {
+          "id": "evidencePlan",
+          "label": "Proportionate mixed-method evidence plan with sampling and provenance/ethics",
+          "minLength": 60,
+          "minWords": 8
+        },
+        {
+          "id": "disconfirmationAndLimits",
+          "label": "Disconfirming evidence, bias controls, and claim limits",
+          "minLength": 60,
+          "minWords": 8
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 80,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-PHD-25-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which option best defines construct and triangulation in systems inquiry?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Construct: a measurable idea that changes over time; triangulation: checking one source twice to confirm its consistency."
+          },
+          {
+            "id": "b",
+            "text": "Construct: the idea being measured; triangulation: combining multiple sources and methods to test a claim."
+          },
+          {
+            "id": "c",
+            "text": "Construct: a causal loop; triangulation: ranking evidence from most to least quantitative."
+          },
+          {
+            "id": "d",
+            "text": "Construct: the project boundary; triangulation: adding more data to the same source."
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "A construct is the concept or outcome being measured, made observable through a definition. Triangulation combines multiple sources, methods, or perspectives to test whether a claim holds beyond one measurement route; repeating one source or ranking methods by type is not triangulation.",
+        "difficulty": "foundational",
+        "concept": "constructs and triangulation"
+      },
+      {
+        "id": "ST-PHD-25-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Two studies agree, but one analyses 50,000 records from a convenience sample while the other compares 12 matched cases with timestamps, observation, and negative cases. What best explains why data volume alone does not settle evidence strength?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Large datasets eliminate sampling bias whenever the analysis is automated and consistent across regions."
+          },
+          {
+            "id": "b",
+            "text": "More records always produce stronger causal claims than matched case comparisons with timestamps."
+          },
+          {
+            "id": "c",
+            "text": "Evidence strength depends on construct validity, sampling, comparison, provenance, and fit to the question, not volume alone."
+          },
+          {
+            "id": "d",
+            "text": "Small qualitative studies are always stronger because observation captures meaning that records miss entirely."
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "Volume cannot repair a biased sampling frame or a mismatched construct. Evidence strength depends on how well the design measures the construct, compares against a baseline, handles provenance and confounding, and tests alternatives. Small qualitative work is not automatically stronger either.",
+        "difficulty": "foundational",
+        "concept": "evidence strength and data volume"
+      },
+      {
+        "id": "ST-PHD-25-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Aster wants to know whether a follow-up assistant reduces coordination time without increasing verification work. Which method mix is most proportionate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A single staff satisfaction survey after the pilot that asks staff to rate time saved and confidence in the assistant."
+          },
+          {
+            "id": "b",
+            "text": "Matched baseline timestamps, observation of verification work, and staff and patient interviews."
+          },
+          {
+            "id": "c",
+            "text": "A vendor case study and a scripted product demonstration."
+          },
+          {
+            "id": "d",
+            "text": "Interviews with clinic managers about perceived savings only."
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "The question asks about both time and verification work, so timestamps plus observation measure the work while interviews test meaning and include affected perspectives. Satisfaction surveys, demonstrations, or manager perceptions alone cannot answer the full question.",
+        "difficulty": "intermediate",
+        "concept": "method selection"
+      },
+      {
+        "id": "ST-PHD-25-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which design is the strongest disconfirming check for a claim that the assistant saves coordination time?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ask the pilot team to identify cases where it saved the most time."
+          },
+          {
+            "id": "b",
+            "text": "Survey only staff who volunteered to use the assistant."
+          },
+          {
+            "id": "c",
+            "text": "Remove another clinic's data because it differs from the first clinic."
+          },
+          {
+            "id": "d",
+            "text": "Pre-specify a sample of slow or failed cases and test whether timestamps and observation confirm the claimed saving."
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "A disconfirming check looks for cases most likely to challenge the claim before the result is known. Sampling slow or failed cases and checking them against independent observations tests whether the saving holds outside favourable examples, unlike selecting supporters or excluding conflicting sites.",
+        "difficulty": "intermediate",
+        "concept": "disconfirming evidence design"
+      },
+      {
+        "id": "ST-PHD-25-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A pilot evaluation invites only staff volunteers, uses a vendor-run survey, and omits patients, carers, and community partners. Which sampling bias is most direct?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Selecting motivated insiders while omitting affected non-users whose experience could reverse the conclusion."
+          },
+          {
+            "id": "b",
+            "text": "Using timestamps instead of self-report whenever staff are comfortable with the dashboard and the pilot period is long enough."
+          },
+          {
+            "id": "c",
+            "text": "Measuring outcomes over a short period."
+          },
+          {
+            "id": "d",
+            "text": "Reporting a confidence interval for the estimate."
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "The direct bias is the sampling frame: motivated volunteers and insiders are included while affected non-users are excluded. Measurement method, duration, and interval reporting are separate design choices and do not describe who was selected.",
+        "difficulty": "intermediate",
+        "concept": "sampling bias"
+      },
+      {
+        "id": "ST-PHD-25-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Clinic A reports 35 minutes saved per shift from staff self-report; Clinic B finds a 24-minute task saving offset by 17 minutes of verification work using timestamps and observation. What is the most defensible reconciliation?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Clinic B is wrong because timestamps cannot measure coordination time."
+          },
+          {
+            "id": "b",
+            "text": "Both results prove the assistant saves about 30 minutes per shift."
+          },
+          {
+            "id": "c",
+            "text": "The conflict is probably noise, so more self-report data will settle it."
+          },
+          {
+            "id": "d",
+            "text": "The studies likely measure different constructs and work boundaries: self-report misses verification and rework, so the net effect depends on what is counted and how."
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "The findings can both be valid for different constructs and boundaries. Self-report captures perceived task time, while timestamps plus observation include verification work and give a 7-minute net change. Averaging or dismissing one study would ignore the measurement difference.",
+        "difficulty": "advanced",
+        "concept": "reconciling conflicting evidence"
+      },
+      {
+        "id": "ST-PHD-25-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "Which statement is a causal overclaim or vendor-bias failure?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A controlled comparison with matched baselines suggests the assistant may reduce task time under observed conditions."
+          },
+          {
+            "id": "b",
+            "text": "The vendor's pilot summary reports improved satisfaction and concludes the assistant will reduce network costs by 20% for all clinics."
+          },
+          {
+            "id": "c",
+            "text": "Timestamps show shorter task time, while observation reveals additional verification work."
+          },
+          {
+            "id": "d",
+            "text": "A bounded claim notes that results may not generalise beyond the pilot clinics."
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "The vendor summary generalises a satisfaction result into a network-wide cost claim without a comparison, full cost measure, or sampling basis, and the vendor has an interest in the result. The other options are bounded or report specific observations.",
+        "difficulty": "intermediate",
+        "concept": "causal overclaim and vendor bias"
+      },
+      {
+        "id": "ST-PHD-25-Q8",
+        "type": "multiple-choice",
+        "cognitiveLevel": "artifact",
+        "question": "A study plan lists interview quotes and timestamps but never states who collected the data, permissions and consent for observation, how missing records are handled, or analysis rules. Which critique is most accurate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The plan is complete because it uses both interview quotes and timestamps."
+          },
+          {
+            "id": "b",
+            "text": "The only problem is that the sample is too small for a correlation."
+          },
+          {
+            "id": "c",
+            "text": "Missing provenance, permissions, and analysis rules make the evidence hard to verify and potentially improper, regardless of data volume."
+          },
+          {
+            "id": "d",
+            "text": "Qualitative quotes make timestamps unnecessary, so analysis rules can be omitted."
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "A plan without provenance, ethics and permissions, missing-data handling, and analysis rules is not auditable or reproducible, and may collect data improperly. Having two data sources does not repair those gaps, and the critique is not primarily about sample size.",
+        "difficulty": "advanced",
+        "concept": "provenance and research ethics"
+      },
+      {
+        "id": "ST-PHD-25-Q9",
+        "type": "constructed-response",
+        "cognitiveLevel": "artifact",
+        "question": "Defend an evidence plan for the claim that the Aster follow-up assistant reduces coordination time. State the inquiry question and construct, methods and sampling, provenance and ethics, disconfirming evidence, and claim limits, and explain how you would revise the plan if Clinic B's findings held.",
+        "modelAnswer": "The inquiry question is whether the assistant reduces coordination time per completed follow-up, counting task time plus verification and rework, without reducing safety, for staff and affected patient groups at the pilot clinics. Coordination time is defined as elapsed work recorded by matched timestamp and observation logs, with interviews used to check meaning. The plan uses a matched pre/post baseline, timestamp traces, structured observation of verification work, and interviews with staff and a sample of patients and community partners; sampling includes reluctant adopters and non-users as well as volunteers. Provenance records who collected each source, when, under what permissions and consent, how missing records are handled, and the pre-specified analysis rules; vendor-collected data are treated as interested evidence and independently checked. Disconfirming evidence includes slow or failed follow-ups, cases where rework exceeds task savings, and groups whose experience differs from the volunteer sample. Claims are bounded to the clinics and period studied, and any network-wide claim waits for broader sampling. If Clinic B's findings held, I would narrow the claim from coordination time saved to task time saved offset by verification work, revise the intervention to reduce rework, and report the net bounded result rather than the 35-minute self-report figure.",
+        "rubric": [
+          {
+            "criterion": "States an answerable inquiry question with an explicit construct, boundary, and intended decision.",
+            "points": 2
+          },
+          {
+            "criterion": "Justifies a proportionate mixed-method design and sampling that includes affected groups and plausible disconfirmation.",
+            "points": 2
+          },
+          {
+            "criterion": "Addresses provenance, permissions and ethics, missingness, and reproducibility or analysis rules.",
+            "points": 2
+          },
+          {
+            "criterion": "Explains claim limits and how Clinic B's findings would revise the plan and conclusions.",
+            "points": 2
+          }
+        ],
+        "explanation": "A strong answer does not defend a single survey or average the studies. It makes the construct and boundary explicit, uses triangulation and negative cases, documents provenance and ethics, and states a revision trigger and bounded claim.",
+        "difficulty": "advanced",
+        "concept": "evidence plan defence"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S3",
+      "title": "Peter Checkland, Systems Thinking, Systems Practice (Wiley, 1981; 1999 edition with soft systems methodology)"
+    },
+    {
+      "id": "S4",
+      "title": "John D. Sterman, Business Dynamics: Systems Thinking and Modeling for a Complex World (Irwin/McGraw-Hill, 2000)"
+    },
+    {
+      "id": "S11",
+      "title": "John W. Creswell and Vicki L. Plano Clark, Designing and Conducting Mixed Methods Research (SAGE; edition varies)"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [
+    "401"
+  ],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-PHD-25-Q9"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-PHD-25-Q9"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-PHD-25-Q2"
+      ]
+    }
+  ]
+}

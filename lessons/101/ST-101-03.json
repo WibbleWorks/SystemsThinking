@@ -1,0 +1,505 @@
+{
+  "id": "ST-101-03",
+  "number": 3,
+  "level": "101",
+  "title": "Boundaries, Stakeholders, and Perspectives",
+  "subtitle": "Choose boundaries deliberately, map who is affected and who has power, and surface the perspectives a problem definition leaves out",
+  "estimatedMinutes": 35,
+  "difficulty": "Foundational",
+  "prerequisites": [
+    "ST-101-02"
+  ],
+  "outcomes": [
+    "Draw and justify two different boundaries for the same problem.",
+    "Map at least five stakeholders by interest, influence, incentive, and affectedness.",
+    "Identify one excluded perspective and explain how it changes the problem definition."
+  ],
+  "concepts": [
+    "system boundary",
+    "stakeholder interest and influence",
+    "excluded perspectives",
+    "trust and data boundaries",
+    "boundary trade-offs"
+  ],
+  "openingExample": "Meridian's portal reduces agent search time, but exception queues grow and customers receive inconsistent delay explanations. A team boundary shows higher productivity; an end-to-end service boundary reveals displaced work. Both views are partial, and the boundary you choose decides which costs become visible.",
+  "businessLens": "Customers, agents, compliance, partners, and regulators hold different interests and power. A boundary chosen for convenience can exclude the people who bear the cost, such as customers with limited digital confidence who fall into exception queues. The boundary should answer a specific decision question and be open to challenge.",
+  "technicalLens": "Boundaries also appear as trust zones, data ownership, APIs, and operational responsibility. A narrow application boundary can hide cross-tenant, provenance, or escalation failures, so a context diagram needs to show who owns data, who can act, and where responsibility stops.",
+  "content": [
+    {
+      "heading": "Boundaries are choices, not facts",
+      "body": "<p>A <strong>system boundary</strong> is a deliberate decision about what is treated as part of the system and what is treated as its environment for a particular question. A boundary around a Meridian review team includes agents, queues, and team metrics. A boundary around the end-to-end service includes customers, the portal, exception handling, compliance review, and partner handoffs. Neither boundary is simply 'the truth'; each brings some flows into focus and pushes others out of view.</p><p>A useful boundary answers a stated decision question. If the question is 'why is customer resolution slowing?', a boundary that stops at team productivity cannot see displaced work in exception queues. If the question is 'which team needs coaching this week?', a wider boundary may add complexity without changing the decision.</p><p>Boundary choices are also trade-offs. A narrow boundary is easier to measure but can hide harm. A wide boundary reveals more relationships but can become unactionable if it includes everything without priorities.</p>"
+    },
+    {
+      "heading": "Mapping stakeholders by interest, influence, incentive, and affectedness",
+      "body": "<p>Stakeholders differ along several dimensions that should not be collapsed into one score:</p><ul><li><strong>Interest</strong> is how much a stakeholder cares about the outcome or uses the service.</li><li><strong>Influence</strong> is the power to shape decisions, resources, rules, access, or timing.</li><li><strong>Incentive</strong> is what the stakeholder is rewarded or punished for doing.</li><li><strong>Affectedness</strong> is how much the stakeholder experiences the benefits, costs, delays, or harms.</li></ul><p>Interest is not the same as influence. A customer with limited digital confidence may have high interest and high affectedness but little influence over portal design. A compliance officer may have high influence and moderate direct use. A partner may have high incentive to pass work back quickly and moderate affectedness. Mapping these dimensions separately helps a team see where power and exposure diverge.</p><p>Stakeholder accounts are perspectives, not objective facts. When one team's dashboard is treated as the whole story, the experiences of non-users, frontline staff, or external partners can disappear from the problem definition.</p>"
+    },
+    {
+      "heading": "Excluded perspectives change the problem",
+      "body": "<p>For every boundary, ask who is outside it and what changes if they are brought inside. At Meridian, customers who cannot complete portal requests and wait in exception queues change the problem from 'agents are more productive' to 'the service displaces work onto customers and compliance'. At Aster, carers and community partners change a clinic-efficiency problem into a continuity-of-care problem. At Northstar, smaller independent carriers and drivers change a depot throughput problem into a network reliability and safety problem.</p><p>Including a perspective does not mean giving every voice equal decision power. It means recording the perspective, its evidence, and its stake in the outcome so that the boundary choice is visible and can be contested. A single stakeholder interview should never be treated as the objective account of a whole service.</p>"
+    },
+    {
+      "heading": "Technical boundaries, trust zones, and fit-for-purpose scope",
+      "body": "<p>In technical work, boundaries often appear as system context diagrams, trust zones, data ownership, APIs, and operational responsibility. A narrow application boundary may show that the portal validates input correctly while hiding that exception-handling teams keep shadow spreadsheets or that partners receive requests without the context needed to act.</p><p>A trust boundary is a security and responsibility distinction, not a reason to expose data freely inside it. Minimum necessary access, role-based permissions, provenance, and escalation ownership still apply within a shared boundary. Using a 'trusted team' boundary to justify broad data access is a failure mode, not a design rationale.</p><p>The test of a boundary is fitness for the decision: does it include the flows, stakeholders, and harms needed to answer the question, while stating what it excludes and why? When the question changes, redraw the boundary rather than defending the old one.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Meridian's portal cuts agent search time, but exception queues and compliance rework grow and customers receive inconsistent explanations for delay.",
+    "steps": [
+      "Draw a boundary around the review team: agents, portal queue, and team case-closure metrics. It shows higher cases closed per agent and shorter search time.",
+      "Draw a second boundary around the end-to-end service: business customers, agents, exception handling, compliance rework, partners, and delay communications.",
+      "Compare what each boundary makes visible: the team view hides exception queues and inconsistent explanations; the end-to-end view shows displaced work and customer impact.",
+      "Map stakeholders by interest, influence, incentive, and affectedness, noting that small business customers with limited digital confidence are highly affected but have little influence over design.",
+      "State the boundary rationale for the decision: use the end-to-end boundary to decide how to reduce resolution delays, while recording what is excluded and who must be involved."
+    ],
+    "result": "Neither boundary is automatically complete. The end-to-end boundary answers the resolution question better, but it must be scoped and justified rather than expanded without limit."
+  },
+  "exercise": {
+    "guided": [
+      "Complete a stakeholder and boundary matrix for a supplied Meridian scenario, recording interest, influence, incentive, and affectedness for at least five stakeholders."
+    ],
+    "variation": [
+      "Move the boundary one level outward and record the newly visible flows, harms, and unknowns."
+    ],
+    "transfer": [
+      "Submit two boundary sketches and a perspective register for your selected case pack, including one excluded perspective and how it changes the problem definition."
+    ]
+  },
+  "misconception": {
+    "claim": "The biggest possible boundary is always best because including everything removes bias.",
+    "selfCheck": "Check whether the boundary answers a decision question; if everything is included without priorities, analysis may become unactionable. A fit-for-purpose boundary states what is inside, what is outside, and why."
+  },
+  "failureModes": [
+    {
+      "mode": "Excluding affected non-users",
+      "signal": "The analysis leaves out people who bear delays, costs, or access barriers because they do not use the new system directly.",
+      "response": "Add affected non-users such as customers with limited digital confidence or small partners, record their affectedness, and test whether the problem definition changes."
+    },
+    {
+      "mode": "Treating one stakeholder account as objective fact",
+      "signal": "A single team's dashboard or interview is presented as the whole service reality without corroboration.",
+      "response": "Collect multiple perspectives, separate claims from evidence, and record disagreements rather than averaging them away."
+    },
+    {
+      "mode": "Using trust boundaries to justify data exposure",
+      "signal": "A diagram argues that data can be shared freely because everyone sits inside one team or partner boundary.",
+      "response": "Apply minimum necessary access, role permissions, provenance, and data-ownership controls within the boundary."
+    },
+    {
+      "mode": "Analysis paralysis",
+      "signal": "The boundary keeps expanding until it includes every possible influence, and no decision or priority is named.",
+      "response": "Anchor the boundary to a specific decision, prioritize the most material flows and stakeholders, and park lower-priority factors in an explicit exclusions list."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "A stakeholder and power map with a boundary rationale that states the decision question, included and excluded parties, and the effect on the problem definition.",
+    "technical": "A context diagram showing trust boundaries, data ownership, access paths, and operational responsibility for escalation and handoffs."
+  },
+  "lab": {
+    "type": "boundary-stakeholders",
+    "title": "Meridian Boundary and Stakeholder Register",
+    "description": "Draw two justified boundaries for the Meridian portal problem, map five stakeholders by interest, influence, incentive, and affectedness, and choose the excluded perspective that most changes the problem definition.",
+    "data": {
+      "scenario": "Meridian Financial introduced a self-service portal for business customer requests. Inside the review team, agents close more cases per day and search time has fallen. Across the end-to-end service, exception queues have grown, compliance rework has risen, and customers receive inconsistent explanations for delay. Some small business customers and customers with limited digital confidence cannot complete portal requests and wait in exception queues. Partners receive handoff requests with limited context. Team dashboards measure cases closed per agent, not resolution for the customer.",
+      "artifact": "Two justified boundary sketches, one around the review team and one around the end-to-end service, plus a five-stakeholder register and one excluded perspective.",
+      "evidence": [
+        "Review team view: cases closed per agent rose and document search time fell after the portal launched.",
+        "End-to-end view: exception queues grew, compliance rework rose, and delay explanations varied across customers.",
+        "Stakeholders named in the case: business customers, service agents, operations managers, compliance officers, fraud teams, risk officers, IT, partners, and regulators.",
+        "Small business customers with limited digital confidence cannot complete portal requests and wait in exception queues.",
+        "Team dashboards measure cases closed per agent and do not include customer resolution time or compliance rework."
+      ],
+      "decisions": [
+        {
+          "id": "stakeholder-map",
+          "prompt": "Which stakeholder has high affectedness but limited influence over portal design and should be explicitly included to challenge the team boundary?",
+          "options": [
+            "Operations managers who review team case-closure dashboards each week.",
+            "Compliance officers who set exception-review policy and can block releases.",
+            "Small business customers with limited digital confidence whose requests fall into exception queues.",
+            "IT platform owners who control portal access and change windows."
+          ],
+          "expected": "Small business customers with limited digital confidence whose requests fall into exception queues.",
+          "feedback": "Operations managers, compliance officers, and IT platform owners have formal influence over design or release decisions. The excluded customers bear delay and exclusion but have little power to change the portal.",
+          "explanation": "Affectedness and influence diverge here: these customers experience the failure directly yet have little ability to shape the portal, so their perspective needs deliberate inclusion."
+        },
+        {
+          "id": "boundary-effect",
+          "prompt": "Moving the boundary from the review team to the end-to-end service makes which set of effects visible?",
+          "options": [
+            "Higher team case-closure productivity with no change in customer waiting time.",
+            "Exception queues, compliance rework, and inconsistent customer delay explanations.",
+            "Automatic compliance with every regulatory obligation because customers submit structured data.",
+            "Disappearance of agent work because exception queues shrink once customers self-serve."
+          ],
+          "expected": "Exception queues, compliance rework, and inconsistent customer delay explanations.",
+          "feedback": "The wider boundary does not make compliance automatic or remove agent work. Its purpose is to bring displaced work and customer effects into view.",
+          "explanation": "At the end-to-end boundary, exception handling, compliance rework, and inconsistent delay explanations become part of the service being measured, showing work displaced beyond the team dashboard."
+        },
+        {
+          "id": "trust-boundary",
+          "prompt": "Which trust and data boundary decision is justified for the Meridian service?",
+          "options": [
+            "Share all customer documents across every team and partner because the portal already collects structured data.",
+            "Give external partners full customer records to reduce handoff delay and duplicate requests.",
+            "Limit access to the minimum needed for each role, record provenance, and assign escalation ownership across the end-to-end flow.",
+            "Use the team trust boundary to exclude compliance from exception cases so review speed improves."
+          ],
+          "expected": "Limit access to the minimum needed for each role, record provenance, and assign escalation ownership across the end-to-end flow.",
+          "feedback": "A shared portal or trust label does not justify bulk exposure, and excluding compliance hides a control failure. Minimum necessary access with provenance and escalation ownership protects both customers and the service.",
+          "explanation": "Trust boundaries describe where controls and responsibility change; they do not remove the need for least-privilege access, data provenance, and clear escalation ownership."
+        },
+        {
+          "id": "excluded-perspective",
+          "prompt": "Which excluded perspective would most change the problem definition for the portal?",
+          "options": [
+            "Operations managers who want lower average queue volume.",
+            "Service agents who want faster search across documents.",
+            "Customers with limited digital confidence or language support whose failures land in exception queues.",
+            "Platform owners who want higher portal uptime."
+          ],
+          "expected": "Customers with limited digital confidence or language support whose failures land in exception queues.",
+          "feedback": "Managers, agents, and platform owners already appear in the team boundary and its metrics. The customers who fail outside the portal are the perspective most likely to redefine the problem.",
+          "explanation": "Including customers who cannot complete portal requests changes the problem from improving agent productivity to preventing exclusion and displaced work at the end-to-end service level."
+        }
+      ],
+      "fields": [
+        {
+          "id": "two-boundaries",
+          "label": "Describe two boundaries for the Meridian case, one around the review team and one around the end-to-end service, and state what each reveals and hides.",
+          "minLength": 100,
+          "minWords": 16
+        },
+        {
+          "id": "stakeholder-register",
+          "label": "Map at least five stakeholders by interest, influence, incentive, and affectedness.",
+          "minLength": 100,
+          "minWords": 16
+        },
+        {
+          "id": "excluded-perspective-field",
+          "label": "Name one excluded perspective and explain how including it changes the problem definition.",
+          "minLength": 60,
+          "minWords": 9
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 60,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-101-03-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "What is a system boundary?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A technical firewall that blocks unauthorised network traffic between systems and prevents data from leaving an organization."
+          },
+          {
+            "id": "b",
+            "text": "A list of every stakeholder who has an interest in an organization."
+          },
+          {
+            "id": "c",
+            "text": "A fixed property of a problem that is discovered once and never revised."
+          },
+          {
+            "id": "d",
+            "text": "A deliberate choice about what is included in a system and its environment for a specific question."
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "A system boundary is a purposeful choice about what to include and exclude for a question. It is not just a firewall, a stakeholder list, or a fixed property; the boundary can and should be redrawn when the question changes.",
+        "difficulty": "foundational",
+        "concept": "system boundary"
+      },
+      {
+        "id": "ST-101-03-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "How do interest and influence differ when mapping stakeholders?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Interest is how much a stakeholder cares about an outcome; influence is the power to shape decisions, resources, or rules."
+          },
+          {
+            "id": "b",
+            "text": "Interest is the power to block a decision; influence is how often a stakeholder attends meetings, reviews documents, and approves budgets."
+          },
+          {
+            "id": "c",
+            "text": "Interest and influence are the same thing and should be recorded as one combined score."
+          },
+          {
+            "id": "d",
+            "text": "Interest applies to customers; influence applies only to regulators and executives."
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Interest describes how much a stakeholder cares or is affected, while influence describes their capacity to shape decisions and resources. They are distinct dimensions and can diverge sharply.",
+        "difficulty": "foundational",
+        "concept": "interest versus influence"
+      },
+      {
+        "id": "ST-101-03-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A Meridian stakeholder cares deeply about how quickly exception customers are told about delays but has little formal authority over portal changes. How should this stakeholder be placed in a stakeholder matrix?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Low interest, high influence; treat as a sponsor who can approve scope."
+          },
+          {
+            "id": "b",
+            "text": "High interest, low influence; record as affected and include in boundary discussions because impact is high."
+          },
+          {
+            "id": "c",
+            "text": "Low interest, low influence; exclude from mapping because they cannot change the design and are not direct users of the portal."
+          },
+          {
+            "id": "d",
+            "text": "High interest, high influence; rely on them to make all final design decisions."
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "The stakeholder cares deeply and is affected by delay explanations but has little authority, which is high interest and low influence. That combination is a reason to include their perspective, not to exclude them.",
+        "difficulty": "developing",
+        "concept": "stakeholder matrix placement"
+      },
+      {
+        "id": "ST-101-03-Q4",
+        "type": "multi-select",
+        "cognitiveLevel": "application",
+        "question": "When the boundary moves from the Meridian review team to the end-to-end service, which three changes become visible? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Exception queues created when portal requests cannot be completed."
+          },
+          {
+            "id": "b",
+            "text": "Compliance rework triggered by inconsistent exception handling."
+          },
+          {
+            "id": "c",
+            "text": "Inconsistent delay explanations received by customers."
+          },
+          {
+            "id": "d",
+            "text": "Automatic compliance with every regulatory obligation."
+          },
+          {
+            "id": "e",
+            "text": "Disappearance of workarounds once customers submit structured data."
+          }
+        ],
+        "correctOptionIds": [
+          "a",
+          "b",
+          "c"
+        ],
+        "explanation": "Expanding to the end-to-end service reveals displaced work in exception queues, compliance rework, and inconsistent customer explanations. It does not guarantee automatic compliance or make workarounds disappear.",
+        "difficulty": "developing",
+        "concept": "effects of moving a boundary"
+      },
+      {
+        "id": "ST-101-03-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which excluded perspective would most change the problem definition of Meridian's portal if included?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Service agents who want faster document search across inboxes."
+          },
+          {
+            "id": "b",
+            "text": "Operations managers who track average cases closed per agent."
+          },
+          {
+            "id": "c",
+            "text": "Small business customers with limited digital confidence whose requests fall into exception queues and bear longer delays."
+          },
+          {
+            "id": "d",
+            "text": "Platform owners who want to reduce portal downtime, keep change windows predictable, and avoid support incidents after releases."
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "Agents, operations managers, and platform owners are already represented in the team boundary. Customers who cannot complete portal requests and bear the resulting delays bring in exclusion and displaced work, changing the problem definition.",
+        "difficulty": "developing",
+        "concept": "selecting an excluded perspective"
+      },
+      {
+        "id": "ST-101-03-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Compare two boundaries for the same Meridian problem: a review-team boundary and an end-to-end service boundary. Which trade-off statement is most defensible?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The team boundary is always better because it produces clearer productivity measures, fewer variables, and faster decisions that stay within the team's control."
+          },
+          {
+            "id": "b",
+            "text": "The end-to-end boundary reveals displaced work and customer harm, but needs more data, stakeholders, and prioritization to stay actionable."
+          },
+          {
+            "id": "c",
+            "text": "The end-to-end boundary is always better because including everything removes bias."
+          },
+          {
+            "id": "d",
+            "text": "The two boundaries are equivalent because boundaries do not affect what is measured."
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "Option B balances the wider boundary's advantage in revealing displaced work against its cost in data and coordination. Options A and C treat one boundary as universally superior, and D ignores the effect of boundaries on measurement.",
+        "difficulty": "advanced",
+        "concept": "narrow versus wide boundary trade-offs"
+      },
+      {
+        "id": "ST-101-03-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "A Meridian review excludes customers who cannot use the portal because 'they are not users of the new system', and the team reports improved productivity. Which failure mode does this illustrate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Including too many stakeholders in the analysis and creating analysis paralysis before the team can make a decision."
+          },
+          {
+            "id": "b",
+            "text": "Using an end-to-end boundary that expands scope beyond the decision."
+          },
+          {
+            "id": "c",
+            "text": "Treating a narrow application boundary as complete while excluding affected non-users who bear the cost."
+          },
+          {
+            "id": "d",
+            "text": "Mapping interest and influence as separate dimensions for each stakeholder."
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "The review defines users narrowly as people who complete the portal journey and ignores customers whose failures create exception work. That is a harmful exclusion of affected non-users.",
+        "difficulty": "developing",
+        "concept": "harmful exclusion"
+      },
+      {
+        "id": "ST-101-03-Q8",
+        "type": "multiple-choice",
+        "cognitiveLevel": "artifact",
+        "question": "A learner's Meridian context diagram places customers, agents, compliance, and partners inside one big trust boundary and notes that all documents may be shared freely because everyone is inside the boundary. What is the main critique?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The diagram needs more arrows to show data flows between every pair of components, including every team and partner inside the shared boundary."
+          },
+          {
+            "id": "b",
+            "text": "The boundary is too narrow because it leaves out the IT department."
+          },
+          {
+            "id": "c",
+            "text": "Trust boundaries should be removed from context diagrams entirely."
+          },
+          {
+            "id": "d",
+            "text": "A shared trust boundary does not justify unrestricted data access; roles, ownership, provenance, and least-privilege controls still apply."
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "A trust boundary marks where controls and responsibility apply, not a zone of unrestricted sharing. The diagram needs least-privilege access, data ownership, provenance, and escalation responsibility.",
+        "difficulty": "advanced",
+        "concept": "unjustified trust boundary"
+      },
+      {
+        "id": "ST-101-03-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "A learner must defend a fit-for-purpose boundary for the Meridian portal decision. Which rationale is strongest?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Use an end-to-end boundary for the resolution question, record exclusions, and focus on customer, exception, compliance, and handoff flows."
+          },
+          {
+            "id": "b",
+            "text": "Set the boundary around the review team because its productivity metric is the easiest to collect."
+          },
+          {
+            "id": "c",
+            "text": "Set the boundary around the entire economy because every organisation and customer affects every other organisation and customer eventually."
+          },
+          {
+            "id": "d",
+            "text": "Set the boundary only around the portal application because software is where the new data are created."
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Option A ties the boundary to the decision question, states exclusions, and focuses on the flows that matter for resolution. Option B is too narrow for the question, C is unactionably broad, and D confuses where data are created with where the problem is experienced.",
+        "difficulty": "advanced",
+        "concept": "defending a fit-for-purpose boundary"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S3",
+      "title": "Peter Checkland, Systems Thinking, Systems Practice (Wiley, 1981; 1999 edition with soft systems methodology)"
+    },
+    {
+      "id": "S1",
+      "title": "Donella H. Meadows, Thinking in Systems: A Primer (Chelsea Green, 2008)"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-101-03-Q6"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-101-03-Q2"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-101-03-Q5"
+      ]
+    }
+  ]
+}

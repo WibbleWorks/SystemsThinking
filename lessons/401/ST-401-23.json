@@ -1,0 +1,533 @@
+{
+  "id": "ST-401-23",
+  "number": 23,
+  "level": "401",
+  "title": "Roadmapping from Novel Solution to Commodity",
+  "subtitle": "Use evolution hypotheses, signposts, and evidence gates to choose among conditional futures",
+  "estimatedMinutes": 50,
+  "difficulty": "expert",
+  "prerequisites": [
+    "ST-401-22"
+  ],
+  "outcomes": [
+    "Create novel-service, custom-differentiation, productisation, and possible-commodity hypotheses with evidence needs.",
+    "Define signposts, decision triggers, and at least two alternative evolution paths.",
+    "Align investment and architecture with where differentiation may persist or move."
+  ],
+  "concepts": [
+    "evolution hypotheses",
+    "novel service",
+    "custom differentiation",
+    "productisation",
+    "commodity pressure",
+    "signposts and decision triggers",
+    "remain-differentiated branch",
+    "modularity and portability"
+  ],
+  "openingExample": "Northstar’s real-time tracking begins as a novel feature and may become standard across the market. Differentiation might move to carrier collaboration, or it might persist in trusted service, audit evidence, integration, regulation, or a profitable niche. A useful roadmap treats these as conditional possibilities with evidence gates, not as a promise that every offering must pass through identical stages on a fixed timetable.",
+  "businessLens": "A roadmap is a set of conditional bets, not a deterministic forecast. Signposts include adoption, alternatives, price and cost trends, standards, switching costs, and margin. Each branch names the evidence that would trigger a change and the next reversible decision, so investment can continue, pivot, or stop.",
+  "technicalLens": "Reusable components, open interfaces, modular architecture, and data portability can support productisation and reduce lock-in. Excess customisation can also preserve value where standardisation would erase trust, regulatory fit, integration value, or niche service quality. Architecture should keep options open where the future is genuinely uncertain.",
+  "content": [
+    {
+      "heading": "Four evolution hypotheses and the evidence each needs",
+      "body": "<p>Use four hypotheses to frame an offering’s evolution. They are lenses, not a law that every service follows.</p><ul><li><strong>Novel service:</strong> the need is uncertain and workarounds dominate. Evidence: beneficiary interviews, baseline measures, service observations, and a smallest useful test.</li><li><strong>Custom differentiation:</strong> tailored capabilities create value and specialist knowledge matters. Evidence: outcome data, cost-to-serve, customer feedback, and willingness to pay.</li><li><strong>Productisation:</strong> repeated demand and reusable components appear alongside emerging alternatives. Evidence: adoption, repeatability, support demand, configuration effort, and alternatives.</li><li><strong>Possible commodity pressure:</strong> features become common and price competition grows. Evidence: alternative offerings, price/cost trends, standards, switching costs, and margin.</li></ul><p>State the current hypothesis and the evidence still missing. A stage label without evidence is just a story.</p>"
+    },
+    {
+      "heading": "Stage hypotheses are not dated promises",
+      "body": "<p>A stage hypothesis says what kind of service the offering appears to be now and what evidence would justify a transition. A dated promise says the offering will reach a stage by a calendar date regardless of evidence. Prefer conditional now/next/later branches with named signposts, thresholds, owners, and review cadence.</p><p>Wardley mapping can help frame evolution and dependencies, but a map position is a hypothesis about evidence, not a date and not a prophecy of inevitable commoditisation. Record the limitations of the map and the evidence that would change the position.</p>"
+    },
+    {
+      "heading": "Signposts, triggers, and alternative futures",
+      "body": "<p>A signpost is an observable indicator to watch, such as share of closed contracts requesting standard capabilities, alternative offerings in relevant segments, cost-to-serve trends, standards adoption, switching costs, or margin. A decision trigger combines the signpost with a threshold, duration, owner, and next decision.</p><p>Always design at least two alternative futures. One branch may standardise or partner for commodity efficiency; another may <strong>remain differentiated</strong> because trust, regulation, integration, service quality, or niche needs keep customers from treating the offering as interchangeable. Another may move differentiation to an adjacent capability such as carrier collaboration. Make continuation and exit conditions explicit.</p>"
+    },
+    {
+      "heading": "Align architecture and investment with uncertainty",
+      "body": "<p>Where standardisation is plausible, modular components, open interfaces, and data portability reduce switching costs and keep multiple futures available. Where differentiation is likely to persist, keep the valuable capability isolated from commodity plumbing and avoid prematurely standardising away the thing customers value.</p><p>Investment should be gated by evidence. Fund the next stage enough to learn, but avoid committing the whole budget to a commodity platform before signposts support it. Excess customisation and premature standardisation are both failure modes; the right choice depends on where value and switching constraints actually sit.</p>"
+    },
+    {
+      "heading": "Reviewing a conditional roadmap",
+      "body": "<p>At each review, refresh evidence about alternatives, standards, price and cost, switching, and margin, and check whether the assumptions behind each branch still hold. An architecture that cannot support a remain-differentiated branch, or an investment plan with no stop or continuation trigger, is misaligned with the roadmap.</p><p>Record what changed, which signpost moved, what decision was taken, and what would cause the next reversal. The roadmap is a governance instrument for reversible bets, not a static picture of a predetermined future.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Northstar’s real-time tracking feature starts as a novel offering and may become a standard expectation. Leadership wants a roadmap that keeps options open and does not assume commoditisation is inevitable.",
+    "steps": [
+      "Write four hypotheses: novel service (is tracking a real need, and what is the smallest useful service?), custom differentiation (which tracking capabilities create value?), productisation (which repeated needs can be reusable components?), and possible commodity pressure (what evidence would show alternatives and price convergence?).",
+      "Attach evidence needs and current confidence to each hypothesis, noting where evidence is incomplete.",
+      "Create now/next/later branches: now pilot the novel service; next productise repeated needs only if adoption, configuration, and cost-to-serve evidence support it; later branch either toward partner or commodity efficiency if alternatives and price convergence appear, or remain custom if trust, audit, integration, or niche needs persist.",
+      "Define signposts and triggers: share of new contracts requesting the same capabilities, support demand mix, alternatives in relevant segments, switching costs, margin, and cost-to-serve, each with an owner and review cadence.",
+      "Align architecture and investment: make the tracking core modular with open interfaces and portable data, isolate carrier-collaboration differentiation, and release funding only through evidence gates with a reversible next decision."
+    ],
+    "result": "The roadmap is a set of conditional bets with evidence, signposts, owners, and alternative futures. Differentiation may move to carrier collaboration or persist in trusted service and integration, so architecture and investment preserve both productisation and remain-differentiated paths."
+  },
+  "exercise": {
+    "guided": [
+      "Place supplied components into the four evolution hypotheses and attach one evidence source and one evidence gap to each.",
+      "Identify which components appear reusable or standardising and which may carry persistent differentiation."
+    ],
+    "variation": [
+      "Remove the commodity assumption and create distinct “standardises” and “remains differentiated” futures. Name the evidence and trigger that would select each branch.",
+      "Change one assumption, such as emerging alternatives or persistent audit/integration needs, and trace the impact on architecture and investment."
+    ],
+    "transfer": [
+      "Deliver a conditional roadmap for your selected case pack with signposts, owners, investment gates, architecture implications, alternative futures including remain-differentiated, and continue or exit branches.",
+      "Ask a reviewer to find any investment that lacks an evidence gate and to test whether architecture supports every branch you claim to keep open."
+    ]
+  },
+  "misconception": {
+    "claim": "Commodity is the inevitable endpoint, and a Wardley position supplies a date.",
+    "selfCheck": "Require observable evidence for every transition and an explicit remain-differentiated branch. If your roadmap has no evidence gate, no alternative future, or treats a map position as a date, it is a forecast rather than a conditional roadmap."
+  },
+  "failureModes": [
+    {
+      "mode": "Premature standardisation or over-customisation",
+      "signal": "The roadmap commits to a standardised platform before repeatability evidence arrives, or keeps bespoke work everywhere despite repeated configurable demand.",
+      "response": "Use evidence-gated productisation and keep valuable differentiation isolated; test cost-to-serve, repeatability, alternatives, and willingness to pay."
+    },
+    {
+      "mode": "Deterministic forecasts and dated promises",
+      "signal": "Milestones say a stage will be reached by a date with no signpost, threshold, owner, or exit branch.",
+      "response": "Replace dates with conditional now/next/later branches, signposts, decision triggers, and reversible next decisions."
+    },
+    {
+      "mode": "Ungated investment and vendor lock-in",
+      "signal": "Full platform spend is approved before evidence, interfaces are bespoke by default, or data portability and switching costs are ignored.",
+      "response": "Gate funding by evidence, require open interfaces and portable data where futures are uncertain, and define exit or continuation tests."
+    },
+    {
+      "mode": "Neglecting trust, regulation, or service quality",
+      "signal": "The roadmap assumes customers will treat the offering as interchangeable while audit, safety, integration, or niche needs remain important.",
+      "response": "Maintain a remain-differentiated branch with its own evidence and architecture, and review trust, regulatory fit, and service quality alongside price and cost."
+    }
+  ],
+  "lab": {
+    "type": "evolution-roadmap",
+    "title": "Build Northstar’s conditional tracking roadmap",
+    "description": "Develop four evolution hypotheses with evidence needs, calculate illustrative demand and configuration load, define signposts and triggers, and design alternative futures including a remain-differentiated branch.",
+    "data": {
+      "scenario": "Northstar’s real-time tracking feature is under roadmap review. All market and demand details here are illustrative fictional assumptions for the exercise, not verified market evidence. Of an illustrative 400 customers, 45% request tracking. Each quarter, 12 new tracking requests arrive: 8 fit reusable product configuration costing 20 illustrative hours each, and 4 need custom integration costing 60 illustrative hours each. Customers value trusted carrier collaboration and audit-grade exception handling; some contracts require audit evidence and carrier coordination. A fictional assumption is that alternative tracking offerings could appear in adjacent segments, while integrated carrier collaboration may remain hard to replicate.",
+      "artifact": "Conditional evolution roadmap with four hypotheses, evidence needs, signposts and triggers, at least two alternative futures including remain-differentiated, architecture and investment branches, and continue/exit conditions.",
+      "evidence": [
+        "Fictional assumptions only; not verified market evidence.",
+        "Illustrative 400 customers; 45% request tracking.",
+        "Illustrative quarterly demand: 8 of 12 requests fit reusable configuration at 20 hours each; 4 need custom integration at 60 hours each.",
+        "Some customer contracts require audit evidence and carrier coordination; customers value trusted carrier collaboration.",
+        "Fictional assumption: alternative tracking offerings may emerge in adjacent segments, but integrated carrier collaboration may remain hard to replicate.",
+        "Architecture currently mixes tracking core and carrier-collaboration logic in bespoke components; data export is manual."
+      ],
+      "decisions": [
+        {
+          "id": "currentStage",
+          "prompt": "Which stage hypothesis is best supported by the evidence right now?",
+          "options": [
+            "Commodity pressure is proven because tracking features are common everywhere.",
+            "Early productisation hypothesis: repeated demand exists, but reusable configuration evidence and alternatives are still incomplete, so the stage must be tested.",
+            "Pure novel service: there is no repeated demand and every request is unique.",
+            "Dated promise: tracking will be fully commoditised by a fixed quarter."
+          ],
+          "expected": "Early productisation hypothesis: repeated demand exists, but reusable configuration evidence and alternatives are still incomplete, so the stage must be tested.",
+          "feedback": "Commodity and pure-novel claims overstate the evidence; a dated promise confuses a hypothesis with a forecast.",
+          "explanation": "Repeated requests and configuration patterns support an early productisation hypothesis, while incomplete evidence and fictional assumptions keep it conditional."
+        },
+        {
+          "id": "productisationTrigger",
+          "prompt": "Which signpost and trigger best governs a move into productisation?",
+          "options": [
+            "Trigger productisation when at least 60% of new contracts request the same tracking capabilities, most support demand is configurable rather than bespoke, and cost-to-serve falls across two review cycles; a named product owner reviews quarterly.",
+            "Trigger productisation on a fixed calendar date regardless of demand evidence.",
+            "Trigger productisation when a competitor announces a tracking feature, without checking customer demand or cost-to-serve.",
+            "Trigger productisation after one customer requests a custom report."
+          ],
+          "expected": "Trigger productisation when at least 60% of new contracts request the same tracking capabilities, most support demand is configurable rather than bespoke, and cost-to-serve falls across two review cycles; a named product owner reviews quarterly.",
+          "feedback": "Dates, competitor announcements alone, and single requests do not demonstrate repeatable demand or configurable cost-to-serve.",
+          "explanation": "The trigger uses observable adoption, repeatability, and cost evidence, with a named owner and review cadence."
+        },
+        {
+          "id": "remainDifferentiated",
+          "prompt": "Which branch best represents a credible remain-differentiated future?",
+          "options": [
+            "Assume all tracking will standardise and drop carrier-collaboration investment.",
+            "Keep tracking fully bespoke for every customer regardless of repeatability.",
+            "If customers continue paying a premium for trusted carrier collaboration and audit-grade exception handling, and switching costs stay high for integrated needs, keep those capabilities differentiated and expose tracking through open interfaces.",
+            "Move differentiation only to the lowest price."
+          ],
+          "expected": "If customers continue paying a premium for trusted carrier collaboration and audit-grade exception handling, and switching costs stay high for integrated needs, keep those capabilities differentiated and expose tracking through open interfaces.",
+          "feedback": "Dropping collaboration assumes commoditisation; bespoke everywhere ignores repeatability; competing only on price abandons the value evidence.",
+          "explanation": "The remain-differentiated branch ties persistent value in trust, audit, integration, and niche needs to evidence and keeps commodity tracking separable."
+        },
+        {
+          "id": "architectureInvestment",
+          "prompt": "Which architecture and investment choice best matches the conditional roadmap?",
+          "options": [
+            "Build a full commodity platform now for all customers, commit all tracking spend, and review after launch.",
+            "Keep tracking core modular with open interfaces and portable data, isolate carrier-collaboration differentiation, and fund the next stage only through evidence gates with a reversible decision.",
+            "Customise every layer for every customer to preserve maximum flexibility.",
+            "Outsource the customer relationship and stop collecting switching-cost or margin evidence."
+          ],
+          "expected": "Keep tracking core modular with open interfaces and portable data, isolate carrier-collaboration differentiation, and fund the next stage only through evidence gates with a reversible decision.",
+          "feedback": "Ungated commodity build forecloses alternatives; universal customisation raises cost-to-serve; outsourcing the relationship removes evidence and control.",
+          "explanation": "Modularity, portability, isolated differentiation, and gated investment keep both productisation and remain-differentiated futures viable."
+        }
+      ],
+      "calculations": [
+        {
+          "id": "customersRequestingTracking",
+          "label": "Illustrative customers requesting tracking (400 × 45%)",
+          "answer": 180,
+          "tolerance": 0,
+          "unit": "customers"
+        },
+        {
+          "id": "quarterlyConfigurationHours",
+          "label": "Illustrative quarterly configuration hours (8 × 20 reusable + 4 × 60 custom)",
+          "answer": 400,
+          "tolerance": 0,
+          "unit": "hours per quarter"
+        }
+      ],
+      "fields": [
+        {
+          "id": "fourHypotheses",
+          "label": "Four hypotheses: for novel service, custom differentiation, productisation, and possible commodity pressure, state the evidence for and against and what evidence is still needed",
+          "minLength": 60,
+          "minWords": 9
+        },
+        {
+          "id": "signpostsAndTriggers",
+          "label": "Signposts and triggers: cover adoption, alternatives, price/cost, standards, switching costs, and margin with threshold, owner, cadence, and next decision",
+          "minLength": 60,
+          "minWords": 9
+        },
+        {
+          "id": "alternativeFutures",
+          "label": "Alternative futures: describe at least two branches including remain-differentiated and a standardise or partner branch, with conditions and exit/continuation choices",
+          "minLength": 60,
+          "minWords": 9
+        },
+        {
+          "id": "architectureInvestmentFit",
+          "label": "Architecture and investment fit: explain modularity, open interfaces, portability and lock-in, where customisation is preserved, and the evidence gates for funding",
+          "minLength": 50,
+          "minWords": 8
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 80,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-401-23-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which list names the four evolution hypotheses used in roadmapping from novel solution to commodity?",
+        "explanation": "The four hypotheses are novel service, custom differentiation, productisation, and possible commodity pressure; they are conditional lenses, not a guaranteed sequence.",
+        "difficulty": "easy",
+        "concept": "four evolution hypotheses",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pilot, launch, scale, and mature"
+          },
+          {
+            "id": "b",
+            "text": "Novel service, custom differentiation, productisation, and possible commodity pressure"
+          },
+          {
+            "id": "c",
+            "text": "Research, build, buy, and sunset"
+          },
+          {
+            "id": "d",
+            "text": "Idea, prototype, product, and platform"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      },
+      {
+        "id": "ST-401-23-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "What distinguishes a stage hypothesis from a dated promise in a roadmap?",
+        "explanation": "A stage hypothesis is conditional on evidence and revisable; a dated promise fixes a stage to a calendar date regardless of what the evidence shows.",
+        "difficulty": "easy",
+        "concept": "stage hypothesis versus dated promise",
+        "options": [
+          {
+            "id": "a",
+            "text": "A stage hypothesis is a forecast with dates; a dated promise is a diagram"
+          },
+          {
+            "id": "b",
+            "text": "They are the same except that a hypothesis uses more slides"
+          },
+          {
+            "id": "c",
+            "text": "A dated promise is always reversible; a stage hypothesis is fixed once approved"
+          },
+          {
+            "id": "d",
+            "text": "A stage hypothesis is a conditional, evidence-dependent view of the offering now; a dated promise asserts a stage will occur by a fixed time regardless of evidence"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ]
+      },
+      {
+        "id": "ST-401-23-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A tracking offering has repeated demand, most new requests fit reusable configuration, support demand is mostly configuration, cost-to-serve is falling, and some emerging alternatives appear. Which stage hypothesis is best supported?",
+        "explanation": "Repeatable demand, reusable configuration, and emerging alternatives support productisation, while commodity pressure still requires stronger evidence of interchangeable alternatives and price convergence.",
+        "difficulty": "medium",
+        "concept": "evidence-to-stage attachment",
+        "options": [
+          {
+            "id": "a",
+            "text": "Novel service only, because some uncertainty remains"
+          },
+          {
+            "id": "b",
+            "text": "Proven commodity pressure, because any alternative exists"
+          },
+          {
+            "id": "c",
+            "text": "Productisation hypothesis, with evidence gates before any commodity branch"
+          },
+          {
+            "id": "d",
+            "text": "No hypothesis applies until a standard is mandated"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      },
+      {
+        "id": "ST-401-23-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which option best defines a signpost and decision trigger for productising Northstar tracking?",
+        "explanation": "A signpost is an observable indicator; a trigger links it to a threshold, duration, owner, review cadence, and next decision, unlike a date or single event.",
+        "difficulty": "medium",
+        "concept": "signpost and trigger",
+        "options": [
+          {
+            "id": "a",
+            "text": "Signpost: share of new contracts requesting the same tracking capabilities exceeds 60% and support demand is mostly configurable; trigger: named product owner reviews quarterly and opens a productisation gate"
+          },
+          {
+            "id": "b",
+            "text": "Signpost: the calendar; trigger: productise in the third quarter"
+          },
+          {
+            "id": "c",
+            "text": "Signpost: one competitor announcement; trigger: copy the competitor immediately"
+          },
+          {
+            "id": "d",
+            "text": "Signpost: one customer complaint; trigger: escalate to the executive team"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "ST-401-23-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Northstar sees emerging alternatives and some price convergence, while customers still pay for trusted carrier collaboration and audit-grade exception handling. Which alternative path design is best?",
+        "explanation": "The roadmap should keep two evidence-gated branches: commodity or partner efficiency where alternatives converge, and remain-differentiated where trust, audit, and integration value persist.",
+        "difficulty": "medium",
+        "concept": "alternative evolution path",
+        "options": [
+          {
+            "id": "a",
+            "text": "Commit to commodity efficiency for all customers and stop investing in carrier collaboration"
+          },
+          {
+            "id": "b",
+            "text": "Run two evidence-gated branches: partner or commodity efficiency if alternatives and price convergence appear, and remain differentiated in carrier collaboration and audit handling if trust and integration needs persist"
+          },
+          {
+            "id": "c",
+            "text": "Keep every component bespoke and never review alternatives"
+          },
+          {
+            "id": "d",
+            "text": "Move differentiation only to lower price while dropping service quality"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      },
+      {
+        "id": "ST-401-23-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Which analysis best compares a standardise/commodity future with a remain-differentiated future?",
+        "explanation": "Standardisation can lower cost and improve reuse where demand is repeatable, while remaining differentiated can protect margin where trust, regulation, integration, or niche value persists; both carry failure risks.",
+        "difficulty": "hard",
+        "concept": "standardise versus remain differentiated",
+        "options": [
+          {
+            "id": "a",
+            "text": "One future is always correct: standardise unless customers complain"
+          },
+          {
+            "id": "b",
+            "text": "Standardisation never creates value; every service should remain bespoke"
+          },
+          {
+            "id": "c",
+            "text": "Remaining differentiated always guarantees higher margin regardless of cost-to-serve"
+          },
+          {
+            "id": "d",
+            "text": "Standardisation can reduce cost and reuse components where demand repeats, while remain-differentiated can preserve value where trust, audit, integration, or niche needs persist; each has risks of premature standardisation or over-customisation and should be compared with evidence"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ]
+      },
+      {
+        "id": "ST-401-23-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "Which reasoning pattern best shows the inevitable-commoditisation failure?",
+        "explanation": "Treating a map position or stage as an inevitable endpoint and a date ignores evidence gates and the possibility of persistent differentiation.",
+        "difficulty": "medium",
+        "concept": "inevitable-commoditisation reasoning",
+        "options": [
+          {
+            "id": "a",
+            "text": "“The map puts tracking near commodity, so it must commoditise by next year; stop investing in differentiation without testing remain-differentiated evidence.”"
+          },
+          {
+            "id": "b",
+            "text": "“We treat commoditisation as a hypothesis and define evidence that would trigger or reverse the branch.”"
+          },
+          {
+            "id": "c",
+            "text": "“We compare standardise and remain-differentiated futures and keep the valuable capability modular.”"
+          },
+          {
+            "id": "d",
+            "text": "“We set signposts for alternatives, switching costs, and margin with named owners.”"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "ST-401-23-Q8",
+        "type": "multi-select",
+        "cognitiveLevel": "artifact",
+        "question": "Review this roadmap fragment: “Build the full commodity platform now for all customers, keep all interfaces bespoke for speed, commit all tracking spend, and review after launch; no signposts, owner, or continue/exit branch is listed.” Which two findings are the most serious gaps?",
+        "explanation": "The investment is ungated with no signposts, agent, or exit branch, and the bespoke architecture plus full commitment forecloses alternative and remain-differentiated futures.",
+        "difficulty": "medium",
+        "concept": "ungated roadmap critique",
+        "options": [
+          {
+            "id": "a",
+            "text": "The fragment includes a post-launch review point"
+          },
+          {
+            "id": "b",
+            "text": "Investment is ungated: no signposts, decision triggers, named owner, or continue/exit condition"
+          },
+          {
+            "id": "c",
+            "text": "The architecture and full commitment foreclose remain-differentiated and alternative futures while bespoke interfaces increase lock-in"
+          },
+          {
+            "id": "d",
+            "text": "The fragment mentions customers"
+          }
+        ],
+        "correctOptionIds": [
+          "b",
+          "c"
+        ]
+      },
+      {
+        "id": "ST-401-23-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "A Northstar roadmap keeps the tracking core modular with open interfaces and portable data, isolates carrier-collaboration differentiation, sets signposts for alternatives and switching costs, and releases funding only through review gates. Which conclusion is best supported?",
+        "explanation": "Architecture and investment are aligned with conditional branches: modularity and portability preserve alternatives, differentiation remains isolated, and gated funding allows reversible decisions.",
+        "difficulty": "hard",
+        "concept": "architecture and investment alignment",
+        "options": [
+          {
+            "id": "a",
+            "text": "The architecture and investment are misaligned because any customisation prevents productisation"
+          },
+          {
+            "id": "b",
+            "text": "The roadmap proves commoditisation will occur on schedule"
+          },
+          {
+            "id": "c",
+            "text": "Architecture and investment match the conditional branches: modularity and portability keep options open, differentiation stays isolated, and evidence gates support reversible next decisions"
+          },
+          {
+            "id": "d",
+            "text": "The roadmap fails because it includes a remain-differentiated branch alongside a standardise branch"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S5",
+      "title": "Simon Wardley and the Wardley mapping community, Wardley mapping materials on value chains, evolution, constraints, inertia, and gameplay"
+    },
+    {
+      "id": "S6",
+      "title": "Richard P. Rumelt, Good Strategy Bad Strategy: The Difference and Why It Matters (Crown Business, 2011)"
+    }
+  ],
+  "evidenceOptions": {
+    "business": "Scenario roadmap with market signposts, evidence gates, investment branches, alternative futures, and margin evidence.",
+    "technical": "Evolution and dependency roadmap with modularity, open interfaces, portability, standards assumptions, and migration or exit triggers."
+  },
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-401-23-Q1"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-401-23-Q9"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-401-23-Q9"
+      ]
+    }
+  ]
+}

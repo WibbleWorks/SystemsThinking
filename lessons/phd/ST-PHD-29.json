@@ -1,0 +1,520 @@
+{
+  "id": "ST-PHD-29",
+  "number": 29,
+  "level": "PhD",
+  "title": "Capstone Design Studio and Proposal Defence",
+  "subtitle": "Test the proposal against genuine alternatives, hostile questions, and a traceable revision log",
+  "estimatedMinutes": 45,
+  "difficulty": "PhD research",
+  "prerequisites": [
+    "ST-PHD-28",
+    "ST-NANO"
+  ],
+  "outcomes": [
+    "Assemble a capstone proposal covering every required dossier dimension.",
+    "Defend the problem frame, option choice, strongest counterargument, risk control, and decision-changing evidence in 10 minutes.",
+    "Revise the proposal through a traceable review-and-response log."
+  ],
+  "concepts": [
+    "capstone proposal structure",
+    "proposal versus final dossier",
+    "defence reasoning",
+    "genuinely different options",
+    "strongest counterargument",
+    "risk control and decision-changing evidence",
+    "review-and-response log",
+    "assessable and accessible artifacts"
+  ],
+  "openingExample": "A fictional learner presents three options for their capstone, but all three are variants of the same copilot. Studio reviewers ask for genuinely different mechanisms, a clearer boundary, and the evidence that would change the preferred choice. The defence becomes a test of reasoning rather than presentation polish.",
+  "businessLens": "The defence tests strategic coherence, stakeholder value, feasibility, and willingness to expose uncertainty, not sales polish. A proposal should state the beneficiary, alternatives, operating ownership, economics, and the conditions under which the choice would be revisited.",
+  "technicalLens": "Reviewers test whether the problem model, architecture, controls, measures, and evolution claims connect, and whether artifacts are assessable. Diagrams need text alternatives and cross-references so an independent reviewer can trace claims to evidence.",
+  "content": [
+    {
+      "heading": "From proposal to dossier",
+      "body": "<p>A <strong>proposal</strong> is a plan and early argument tested in the studio; the <strong>final dossier</strong> is the completed independent submission assessed against the rubric. The proposal should cover the required dossier dimensions at proposal depth: problem-system model, stakeholders and boundary, evidence plan, options, evaluation under uncertainty, Wardley Map, positioning, blueprint, pre-mortem, metrics, evolution, and reflection.</p><p>Coverage is not a slide checklist. Each artifact should answer a distinct question and point to the decision it informs. If the Wardley Map is disconnected from the option choice or the pre-mortem does not change a design decision, the proposal is a collection of artifacts rather than a coherent strategy.</p>"
+    },
+    {
+      "heading": "Genuine options and the strongest counterargument",
+      "body": "<p><strong>Genuinely different options</strong> differ in causal mechanism, boundary, ownership, or commitment, not just labels. Replace three copilot variants with process redesign, platform partnership, and a staged service pilot, and include do-nothing or defer where relevant. Evaluate them against the same criteria and evidence.</p><p>State the <strong>strongest counterargument</strong> fairly, then respond to it with evidence rather than dismissing it. Defending a proposal means exposing assumptions, uncertainties, and the evidence that would change the choice. A defence that rewards confidence over evidence is failing even when it sounds persuasive.</p>"
+    },
+    {
+      "heading": "Delivering a 10-minute defence",
+      "body": "<p>A concise defence covers the problem and beneficiary, alternatives considered, chosen design and why its mechanisms cohere, strongest counterargument, negative outcome and control, and evidence that would change the decision. Practise pacing so the argument is clear and the weakest claim is not hidden.</p><p>Bring artifacts a reviewer can assess: readable diagrams or text alternatives, assumptions, measures, controls, owners, and decision triggers. A slide that looks polished but leaves the boundary, option mechanism, or risk ownership unassessable invites revision.</p>"
+    },
+    {
+      "heading": "Review-response log and revision",
+      "body": "<p>A <strong>review-and-response log</strong> records each substantial comment, the learner's reasoned response, the revision made or why it was not made, and any unresolved disagreement. Consensus is not required; traceability is. Reviewers may be wrong, but the response should show the reasoning and the effect on the dossier.</p><p>After the studio, revise the affected artifacts so the final dossier is consistent. Dedicated revision means rebuilding an option set, narrowing a claim, adding a control owner and trigger, or changing a recommendation when evidence warrants it—not just adding a sentence that acknowledges feedback.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "A learner's proposal presents three copilot variants for a fictional Aster Health follow-up problem. Reviewers note that the options share the same mechanism and ownership, the Wardley Map treats technology as the anchor, and the risk plan lacks owners and triggers.",
+    "steps": [
+      "Audit the proposal against the capstone checklist and mark gaps in options, boundary, evidence, Wardley mapping, controls, metrics, and evolution.",
+      "Replace the copilot variants with process redesign, a platform partnership, and a staged service pilot, including a defer option where relevant.",
+      "Link each option to the same problem-system evidence, evaluation criteria, risk controls, and decision triggers.",
+      "State the strongest counterargument to the preferred option and the comparative evidence that would change the choice.",
+      "Record reviewer comments, reasoned responses, revisions, and unresolved disagreements in a traceable revision log."
+    ],
+    "result": "The defence becomes a test of reasoning: alternatives and counterevidence are real, artifacts cross-reference decisions, and revisions can be traced to feedback rather than presentation polish."
+  },
+  "exercise": {
+    "guided": [
+      "Audit a supplied proposal against the capstone checklist and repair two gaps in coverage or cross-reference.",
+      "Label each artifact with the decision it informs and the evidence supporting it."
+    ],
+    "variation": [
+      "Respond to a constructive hostile challenge on boundary, option difference, or residual risk, then revise the proposal and record the change.",
+      "Identify which claim in the proposal is least supported and state what evidence would change the preferred option."
+    ],
+    "transfer": [
+      "Deliver a 10-minute proposal defence with accessible artifacts and submit a revision log recording feedback, responses, revisions, and unresolved disagreements."
+    ]
+  },
+  "misconception": {
+    "claim": "Defence means persuasion, and reviewer feedback requires consensus.",
+    "selfCheck": "Check that the strongest counterargument, the evidence that would change the decision, and any unresolved disagreement are explicit in the defence and revision log."
+  },
+  "failureModes": [
+    {
+      "mode": "Solution lock-in with superficial option variants.",
+      "signal": "All options share the same mechanism, ownership, or boundary despite different names.",
+      "response": "Rebuild divergence around mechanism-different alternatives and include defer or do-nothing where relevant."
+    },
+    {
+      "mode": "Hidden critical risk and missing control ownership.",
+      "signal": "The pre-mortem lists generic risks but no affected parties, owners, triggers, or design changes.",
+      "response": "Name concrete failure paths, controls, owners, triggers, residual risk, and the design decision each changes."
+    },
+    {
+      "mode": "Unassessable or inaccessible artifacts.",
+      "signal": "Diagrams lack text alternatives and claims cannot be traced to evidence or decision criteria.",
+      "response": "Provide readable artifacts, text alternatives, cross-references, and evidence links a reviewer can inspect."
+    },
+    {
+      "mode": "Persuasion replacing evidence or copied submission.",
+      "signal": "The defence relies on confidence and polish while counterevidence is dismissed; work is reused from another submission.",
+      "response": "Return to evidence, state bounded claims and uncertainty, and ensure the submission is the learner's own independent analysis."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "A proposal narrative with stakeholder and value case, strategy options, and defence slides or an equivalent accessible recording.",
+    "technical": "A proposal model and blueprint pack with architecture rationale, controls, measures, and a defence demonstration or recorded walkthrough."
+  },
+  "lab": {
+    "type": "proposal-defence",
+    "title": "Capstone proposal defence and revision log",
+    "description": "Repair a weak fictional capstone proposal, plan a concise 10-minute defence, and produce a traceable review-and-response log with decision-changing evidence and unresolved disagreements.",
+    "data": {
+      "scenario": "A fictional learner's capstone proposal for an Aster Health follow-up service presents three options that are all copilot variants, a technology-first Wardley Map, an economic case counting only a pilot licence cost, and a risk register with no owners or triggers. Studio reviewers challenge the option mechanisms, boundary, residual risk, and what evidence would change the preferred choice.",
+      "artifact": "A 10-minute proposal-defence outline and traceable review-and-response log with revised options, economic reasoning, decision-changing evidence, and unresolved disagreements.",
+      "evidence": [
+        "Options A, B, and C all propose a copilot with different interface features and the same ownership boundary.",
+        "The Wardley Map anchors on the copilot model rather than user needs and has no evidence labels.",
+        "The economic case includes only pilot licence cost and omits human review, verification, and rework.",
+        "The risk register lists missed follow-up and data exposure without owners, triggers, residual risk, or design changes.",
+        "Capstone rubric: pass at 18/24 with no criterion scored 0, C6 at least 2/4, and critical unsafe, unlawful, or privacy-violating recommendations requiring revision."
+      ],
+      "decisions": [
+        {
+          "id": "optionSetRevision",
+          "prompt": "Which revision best fixes the weak option set?",
+          "options": [
+            "Rename the three copilot variants so they sound more distinct",
+            "Replace them with mechanism-different options such as process redesign, platform partnership, and a staged service pilot, including defer where relevant",
+            "Keep the copilot options and add more interface slides",
+            "Remove all alternatives and present only the preferred copilot"
+          ],
+          "expected": "Replace them with mechanism-different options such as process redesign, platform partnership, and a staged service pilot, including defer where relevant",
+          "feedback": "Renaming variants, adding slides, or removing alternatives does not create genuine divergence in mechanism, boundary, ownership, or commitment.",
+          "explanation": "Genuine options differ in causal mechanism and commitment, letting evaluation test the preferred choice rather than variants of one solution."
+        },
+        {
+          "id": "economicRevision",
+          "prompt": "Which economic revision makes the proposal defensible?",
+          "options": [
+            "Count only the pilot licence cost because it is easiest to measure",
+            "Repeat the vendor's savings claim without a comparison baseline",
+            "Compare whole-life and verified-outcome costs including human review, verification, and rework across alternatives",
+            "Defer all operating costs until after the capstone is submitted"
+          ],
+          "expected": "Compare whole-life and verified-outcome costs including human review, verification, and rework across alternatives",
+          "feedback": "A pilot licence alone, vendor assertions, or deferred costs hides the operating and rework burden that determines feasibility.",
+          "explanation": "Whole-life and verified-outcome costs make alternatives comparable and expose the human review and rework that a licence-only case omits."
+        },
+        {
+          "id": "reviewResponse",
+          "prompt": "How should the review-and-response log handle a reviewer disagreement that remains unresolved?",
+          "options": [
+            "Delete the feedback so the proposal looks consistent",
+            "Record the feedback, reasoned response, any revision made, and the unresolved disagreement without forcing consensus",
+            "Claim the reviewer agreed even if the learner disagrees",
+            "Replace the reviewer's concern with a generic statement about uncertainty"
+          ],
+          "expected": "Record the feedback, reasoned response, any revision made, and the unresolved disagreement without forcing consensus",
+          "feedback": "Deleting feedback, inventing agreement, or generalising away the concern breaks traceability and hides the disagreement.",
+          "explanation": "A review log records feedback, reasoning, revisions, and genuine disagreement so reviewers can trace how the proposal changed."
+        },
+        {
+          "id": "decisionChangingEvidence",
+          "prompt": "Which evidence should be named as decision-changing?",
+          "options": [
+            "Only evidence that confirms the preferred option",
+            "A general statement that more data would be useful",
+            "Pre-agreed comparative thresholds on safety, verified outcomes, and residual risk that would reverse the choice if crossed",
+            "Vendor assurances that the pilot will succeed"
+          ],
+          "expected": "Pre-agreed comparative thresholds on safety, verified outcomes, and residual risk that would reverse the choice if crossed",
+          "feedback": "Confirming evidence cannot test the choice, vague data requests have no trigger, and vendor assurances are not comparative evidence.",
+          "explanation": "Decision-changing evidence is specific, comparative, and tied to thresholds that would trigger a reversal or revision of the choice."
+        }
+      ],
+      "calculations": [
+        {
+          "id": "c6MinimumForPass",
+          "label": "Minimum C6 score needed for the capstone pass rule if C1=3, C2=3, C3=2, C4=3, C5=3 and the total must reach 18/24",
+          "answer": 4,
+          "tolerance": 0,
+          "unit": "C6 points"
+        }
+      ],
+      "fields": [
+        {
+          "id": "defenceOutline",
+          "label": "10-minute defence outline covering problem, alternatives, choice, counterargument, risk control, and decision-changing evidence",
+          "minLength": 80,
+          "minWords": 10
+        },
+        {
+          "id": "revisionLog",
+          "label": "Traceable review-and-response log with feedback, reasoned responses, revisions, and unresolved disagreements",
+          "minLength": 60,
+          "minWords": 8
+        },
+        {
+          "id": "decisionChangingEvidencePlan",
+          "label": "Specific evidence and thresholds that would change the preferred choice",
+          "minLength": 50,
+          "minWords": 7
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 80,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-PHD-29-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which option lists the required elements of the 10-minute capstone defence?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Problem and beneficiary, alternatives considered, chosen design and why, strongest counterargument, negative outcome and control, and evidence that would change the decision."
+          },
+          {
+            "id": "b",
+            "text": "Vendor history, feature list, pricing table, implementation schedule, team biographies, and customer testimonials."
+          },
+          {
+            "id": "c",
+            "text": "Only the chosen solution, its benefits, and a summary of every course lesson."
+          },
+          {
+            "id": "d",
+            "text": "A financial forecast, a marketing plan, a logo, and a list of slides."
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "The defence requires reasoning about the problem and beneficiary, alternatives, chosen design, strongest counterargument, negative outcome and control, and the evidence that would change the decision. It is not a sales pitch or lesson summary.",
+        "difficulty": "foundational",
+        "concept": "required defence elements"
+      },
+      {
+        "id": "ST-PHD-29-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which statement best distinguishes a capstone proposal from the final dossier?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A proposal is the final assessed submission with no changes permitted after feedback, while a dossier is only the slide outline used during the studio session."
+          },
+          {
+            "id": "b",
+            "text": "A proposal is an early plan and argument tested in the studio; the final dossier is the completed independent submission assessed against the rubric."
+          },
+          {
+            "id": "c",
+            "text": "A proposal needs no alternatives, while a dossier needs at least ten."
+          },
+          {
+            "id": "d",
+            "text": "Proposal and dossier are identical and cannot be revised after studio feedback."
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "The studio proposal covers the required dossier dimensions at proposal depth and is challenged and revised. The final dossier is the completed independent submission assessed against the capstone rubric, with revisions and defence record included.",
+        "difficulty": "foundational",
+        "concept": "proposal versus final dossier"
+      },
+      {
+        "id": "ST-PHD-29-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A proposal includes a problem brief, a CLD, an options table, and a risk list, but no evidence plan, no Wardley Map, and no metrics or evolution path. What is the best audit finding?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The proposal is complete because it contains several artifacts."
+          },
+          {
+            "id": "b",
+            "text": "The proposal only needs a longer executive summary."
+          },
+          {
+            "id": "c",
+            "text": "The proposal is missing required dossier dimensions: evidence plan, Wardley Map, and metrics/evolution, and its existing artifacts need cross-references to decisions."
+          },
+          {
+            "id": "d",
+            "text": "The risk list can replace the evidence plan and evolution path."
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "Completeness means covering the required dossier dimensions and ensuring each artifact supports a decision. A problem brief, CLD, options table, and risk list do not substitute for the missing evidence, Wardley, metrics, and evolution reasoning.",
+        "difficulty": "intermediate",
+        "concept": "proposal completeness audit"
+      },
+      {
+        "id": "ST-PHD-29-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A learner offers three options: copilot with chat, copilot with forms, and copilot with voice. How should an application-focused reviewer improve the option set?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Keep all three copilot options and describe each interface in more detail, adding screenshots and user stories so reviewers can compare them carefully across the pilot clinics."
+          },
+          {
+            "id": "b",
+            "text": "Add a fourth copilot interface variant."
+          },
+          {
+            "id": "c",
+            "text": "Remove the options and select the chat copilot."
+          },
+          {
+            "id": "d",
+            "text": "Replace them with mechanism-different choices such as process redesign, platform partnership, and a staged service pilot, including defer where relevant."
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "Interface variants of one mechanism do not test the strategy. Genuinely different options change causal mechanism, boundary, ownership, or commitment so evaluation can reveal which assumptions drive the choice.",
+        "difficulty": "intermediate",
+        "concept": "improving weak option sets"
+      },
+      {
+        "id": "ST-PHD-29-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which statement is the strongest decision-changing evidence for a proposal to expand a clinic follow-up assistant network-wide?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A matched evaluation shows that net verified follow-up completion stays below the agreed threshold or safety-critical misses rise beyond the pre-set limit."
+          },
+          {
+            "id": "b",
+            "text": "A pilot team member says the assistant feels promising."
+          },
+          {
+            "id": "c",
+            "text": "The vendor's presentation says the pilot was successful at one clinic."
+          },
+          {
+            "id": "d",
+            "text": "A general statement that future monitoring might find something."
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Decision-changing evidence is specific, comparative, and tied to pre-agreed thresholds that would reverse the choice. Anecdotes, vendor summaries, and vague future monitoring cannot specify what would change the decision.",
+        "difficulty": "intermediate",
+        "concept": "decision-changing evidence"
+      },
+      {
+        "id": "ST-PHD-29-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "In a defence, a reviewer argues that the boundary excludes community partners who perform follow-up handoffs. The learner replies: 'We focused on clinics because that is where the software is used.' Which evaluation is best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The response is strong because it stays on the learner's preferred scope."
+          },
+          {
+            "id": "b",
+            "text": "The response is defensive and incomplete: the critique identifies an affected actor and system boundary issue, so the learner should justify the exclusion with evidence, assess how handoffs affect outcomes, and revise the boundary or record residual disagreement."
+          },
+          {
+            "id": "c",
+            "text": "The response is sufficient because software use defines the whole system."
+          },
+          {
+            "id": "d",
+            "text": "The reviewer's concern is irrelevant unless community partners complain in writing."
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "A strong defence engages the strongest challenge. If community partners perform handoffs, excluding them may hide harm or miss a causal path; the learner must justify the boundary with evidence, assess the consequence, and revise or record the disagreement.",
+        "difficulty": "advanced",
+        "concept": "evaluating counterargument responses"
+      },
+      {
+        "id": "ST-PHD-29-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "Which pattern shows persuasion replacing evidence in a defence?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The learner names a limitation, explains what evidence would change the choice, and records the strongest counterargument with a response that is open to revision during the studio."
+          },
+          {
+            "id": "b",
+            "text": "The learner compares options using the same criteria and reports the trade-offs."
+          },
+          {
+            "id": "c",
+            "text": "The learner relies on confident delivery and polished slides, dismisses contrary evidence, and gives no threshold that would change the preferred option."
+          },
+          {
+            "id": "d",
+            "text": "The learner records a reviewer disagreement and explains why the choice remains provisional."
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "Persuasion replacing evidence shows confidence and polish substituting for traceable argument, dismissal of counterevidence, and no decision-changing threshold. The other responses expose assumptions and trade-offs.",
+        "difficulty": "intermediate",
+        "concept": "persuasion versus evidence"
+      },
+      {
+        "id": "ST-PHD-29-Q8",
+        "type": "multiple-choice",
+        "cognitiveLevel": "artifact",
+        "question": "A defence uses a complex causal-loop diagram with unreadable labels, no text alternative, and no reference to the option choice it informs. Which critique is most accurate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The diagram is fine because it looks sophisticated and occupies a full slide."
+          },
+          {
+            "id": "b",
+            "text": "Only the font size matters; reviewers can assume the diagram supports the chosen option."
+          },
+          {
+            "id": "c",
+            "text": "The diagram should be removed because diagrams are never useful in a defence."
+          },
+          {
+            "id": "d",
+            "text": "The artifact is unassessable and inaccessible: it needs readable labels, a text alternative, and an explicit link to the decision and evidence it informs."
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "Reviewers must be able to inspect and trace artifacts. An unreadable diagram without a text alternative or decision link is inaccessible and unassessable; the answer is to make it readable and cross-referenced, not automatically to remove diagrams.",
+        "difficulty": "advanced",
+        "concept": "assessable and accessible artifacts"
+      },
+      {
+        "id": "ST-PHD-29-Q9",
+        "type": "constructed-response",
+        "cognitiveLevel": "artifact",
+        "question": "Deliver a concise defence excerpt for the fictional Aster Health proposal. State the problem and beneficiary, three genuinely different options, the chosen option and rationale, the strongest counterargument, one negative outcome with control, and the evidence that would change the decision.",
+        "modelAnswer": "The problem is that patients are passed between clinics and community services without reliable follow-up, with missed follow-ups and duplicated verification work affecting patients waiting for urgent advice. The beneficiary is patients and their carers, with clinic staff and community partners as operational participants. Three mechanism-different options are: redesign referral and scheduling rules across the network; partner with a shared care-coordination platform for handoffs while retaining local clinical ownership; or run a staged service pilot with a human-approved assistant that drafts next actions and escalates gaps. I would choose the staged service pilot only if matched evaluation shows it improves verified follow-up completion without adding verification burden, because it tests the coordination mechanism with reversible commitment. The strongest counterargument is that the assistant adds documentation and verification work and may miss urgent needs when context is incomplete. The negative outcome is an urgent follow-up being missed because a care plan is stale; the control is a freshness and completeness check that suppresses the draft and escalates to a named coordinator when required information is missing, with a rollback trigger. Evidence that would change the decision is a matched comparison showing net verified completion below the pre-agreed threshold, safety-critical misses above the limit, or verification time erasing the coordination gain.",
+        "rubric": [
+          {
+            "criterion": "States a clear problem and intended beneficiary with a justified boundary.",
+            "points": 2
+          },
+          {
+            "criterion": "Presents at least three genuinely mechanism-different options and a reasoned choice.",
+            "points": 2
+          },
+          {
+            "criterion": "Engages the strongest counterargument and describes a concrete negative outcome with control and owner or trigger.",
+            "points": 2
+          },
+          {
+            "criterion": "Names specific decision-changing evidence and communicates a bounded, assessable argument.",
+            "points": 2
+          }
+        ],
+        "explanation": "A strong defence excerpt is concise, covers the required defence elements, makes alternatives real, engages the strongest challenge, and specifies evidence that would reverse the choice.",
+        "difficulty": "advanced",
+        "concept": "proposal defence excerpt"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S6",
+      "title": "Richard P. Rumelt, Good Strategy Bad Strategy: The Difference and Why It Matters (Crown Business, 2011)"
+    },
+    {
+      "id": "S7",
+      "title": "Gary Klein, “Performing a Project Premortem,” Harvard Business Review (September 2007)"
+    },
+    {
+      "id": "S3",
+      "title": "Peter Checkland, Systems Thinking, Systems Practice (Wiley, 1981; 1999 edition with soft systems methodology)"
+    },
+    {
+      "id": "S5",
+      "title": "Simon Wardley and the Wardley mapping community, Wardley mapping materials on value chains, evolution, constraints, inertia, and gameplay"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-PHD-29-Q2"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-PHD-29-Q9"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-PHD-29-Q6"
+      ]
+    }
+  ]
+}

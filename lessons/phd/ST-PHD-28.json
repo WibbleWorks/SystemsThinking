@@ -1,0 +1,515 @@
+{
+  "id": "ST-PHD-28",
+  "number": 28,
+  "level": "PhD",
+  "title": "Standards, Platforms, and the Economics of Commoditisation",
+  "subtitle": "Analyse interoperability, lock-in, and where value can accumulate as components evolve",
+  "estimatedMinutes": 40,
+  "difficulty": "PhD research",
+  "prerequisites": [
+    "ST-PHD-27"
+  ],
+  "outcomes": [
+    "Analyse how standards and platforms change interoperability, substitution, bargaining power, and cost.",
+    "Evaluate lock-in and where value may accumulate as components evolve.",
+    "Recommend a posture with evidence, alternatives, and a non-commoditisation scenario."
+  ],
+  "concepts": [
+    "interoperability standards",
+    "platform economics",
+    "substitution and lock-in",
+    "bargaining power",
+    "ecosystem value versus value capture",
+    "data portability and exit",
+    "commoditisation",
+    "persistent differentiation"
+  ],
+  "openingExample": "A common fictional Northstar tracking interface lowers integration cost and makes tracking easier to replace, while a logistics platform may gain advantage through data, network effects, or switching costs. Custom exception coordination may still retain value, showing that commoditisation redistributes value rather than erasing it everywhere.",
+  "businessLens": "Standards can enable competition and adoption but also create governance and lowest-common-denominator issues. Platforms can reduce costs while concentrating power and capturing value, so strategy must distinguish total ecosystem value from the share a firm can defend.",
+  "technicalLens": "Interoperability, modularity, data portability, identity, and dependency design shape substitution and lock-in. A standard interface does not guarantee behavioural compatibility or easy exit; exit tests and dependency mapping are needed to test portability claims.",
+  "content": [
+    {
+      "heading": "Standards, platforms, and substitution",
+      "body": "<p>A <strong>standard</strong> is a shared specification or convention that lets components or organisations interoperate. Lower integration cost can expand adoption and total ecosystem value, but it also makes conforming components easier to substitute, which can compress margin where offering little differentiation.</p><p>A <strong>platform</strong> provides shared capabilities and coordination rules that participants build on. Platforms can reduce cost and create network effects, yet they also shape bargaining power: the operator may control identity, data, terms, and access. A platform should not be conflated with a standard because a platform can expose a standard interface while retaining control through proprietary services and switching costs.</p>"
+    },
+    {
+      "heading": "Lock-in, portability, and technical exit",
+      "body": "<p><strong>Lock-in</strong> arises when switching costs, data gravity, identity linkage, integrated workflows, or contractual terms make exit expensive. High lock-in may raise a supplier's bargaining power and extract value from participants, even where an interface is nominally open.</p><p>Technical portability controls include documented export formats, decoupled service logic, withdrawal of identity and customer records, regular exit tests, and avoiding premature abstraction that freezes a weak interface. A standard interface does not guarantee behavioural compatibility or data portability, so assess the dependency chain and test whether a real alternative can be adopted.</p>"
+    },
+    {
+      "heading": "Economic effects and value capture",
+      "body": "<p>Standards change cost and competition in several ways: they can reduce integration cost, widen the addressable network, shift competition onto differentiated layers, and create governance disputes over extensions. They can also produce lowest-common-denominator design or fragmentation when competing versions coexist.</p><p>Distinguish <strong>ecosystem value</strong> from <strong>firm value capture</strong>. A standard may increase total value while reducing the share captured by an undifferentiated component. Where value accumulates depends on constraints, scarcity, switching costs, data access, and where customer needs remain differentiated. Claims that a component will commoditise should rest on evidence about alternatives and adoption, not slogans.</p>"
+    },
+    {
+      "heading": "Posture, counter-scenarios, and persistent differentiation",
+      "body": "<p>A defensible posture states what to standardise, where to differentiate, what to build, buy, or partner, and which portability controls preserve options. Evaluate winners and losers: customers may gain choice and lower cost, while incumbents in commoditising layers lose margin and platform operators may gain concentrated power.</p><p>Test the analysis against a counter-scenario where <em>differentiation persists</em>. Exception coordination, trust, local knowledge, regulation, integration quality, or service reliability may continue to command value even when tracking interfaces become common. Recommending a posture requires evidence, alternatives, and a plausible non-commoditisation path; treating commoditisation as universal or inevitable is a reasoning failure.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Northstar considers adopting a common tracking interface across its network while a logistics platform offers cheaper integration and data services. Tracking is becoming easier to replace, but exception coordination and local carrier relationships remain valued by customers.",
+    "steps": [
+      "Analyse the standard's effect: a common interface lowers integration effort and makes interchangeable tracking easier to substitute, compressing undifferentiated tracking margin while expanding ecosystem participation.",
+      "Analyse platform bargaining power: proprietary identity, data model, and switching terms could concentrate dependency if Northstar moves its customer relationships and service logic onto the platform.",
+      "Separate ecosystem value from capture: total value may rise as integration costs fall, while Northstar's share depends on whether exception coordination remains scarce and trusted.",
+      "Design portability controls: keep service logic and customer identity documented and exportable, test exit from the platform, and avoid prematurely abstracting the coordination workflow.",
+      "State a conditional posture and counter-scenario: adopt the standard interface for tracking and partner where cheaper, but differentiate on exception coordination; if customers treat coordination as interchangeable too, reassess the investment."
+    ],
+    "result": "The recommendation preserves options: standardise the commoditising tracking layer, limit platform lock-in with portability and exit tests, and invest in coordination where evidence of persistent differentiation exists."
+  },
+  "exercise": {
+    "guided": [
+      "Annotate a supplied map with standard, platform, substitution, and lock-in effects.",
+      "Identify winners and losers from the standard's cost and interoperability changes."
+    ],
+    "variation": [
+      "Introduce standards fragmentation or adverse platform-term changes, then revise the posture and identify which control limits harm.",
+      "Test the posture against a counter-scenario where differentiation persists."
+    ],
+    "transfer": [
+      "Produce a standards and platform analysis with winners and losers, lock-in controls, economic implications, alternatives, and a non-commoditisation counter-scenario."
+    ]
+  },
+  "misconception": {
+    "claim": "Standards are always good, platforms always commoditise everything, and commoditisation is universal.",
+    "selfCheck": "Identify winners, losers, dependencies, and a plausible persistent-differentiation case before recommending a posture."
+  },
+  "failureModes": [
+    {
+      "mode": "Lock-in and concentrated platform dependency.",
+      "signal": "Identity, customer data, and service logic sit only inside one platform with costly or untested exit.",
+      "response": "Document dependencies, keep portable copies of service logic and customer identity, and run exit tests before committing."
+    },
+    {
+      "mode": "Lowest-common-denominator standards and premature abstraction.",
+      "signal": "A standard freezes a weak interface, or abstraction is built before demand and variation are understood.",
+      "response": "Separate stable interchange from differentiating workflow, keep extension and versioning governance, and delay abstraction until evidence supports it."
+    },
+    {
+      "mode": "Ignored data portability and behavioural incompatibility.",
+      "signal": "An open interface is treated as proof of easy exit although workflows, identity, and data cannot move.",
+      "response": "Test behavioural compatibility and data export end to end, including identity and permissions."
+    },
+    {
+      "mode": "Economic claims based only on vendor assertions or inevitable-commoditisation slogans.",
+      "signal": "No evidence of alternatives, switching costs, or willingness to pay; the case assumes all value migrates automatically.",
+      "response": "Ground claims in evidence and alternatives, compare ecosystem value with firm capture, and include a persistent-differentiation scenario."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "An ecosystem and value-capture analysis with bargaining power, winners and losers, alternatives, and counter-scenarios.",
+    "technical": "An interoperability and portability assessment with dependency map, exit tests, and lock-in evidence."
+  },
+  "lab": {
+    "type": "standards-platform",
+    "title": "Northstar tracking standard and platform posture",
+    "description": "Analyse the fictional Northstar tracking standard and platform option, identify winners and losers, evaluate lock-in and portability controls, and recommend a conditional posture with a persistent-differentiation counter-scenario.",
+    "data": {
+      "scenario": "A fictional Northstar Logistics network considers a common tracking interface while a logistics platform offers cheaper integration and shared data services. Tracking interfaces are becoming easier to replicate and substitute; custom exception coordination and local carrier knowledge remain valued. The platform requires its proprietary identity and data model, offers no documented bulk export, and proposes exclusive terms. Northstar has three partner connections to plan.",
+      "artifact": "A standards and platform posture with ecosystem and value-capture analysis, lock-in controls, build/buy/partner alternatives, and a non-commoditisation counter-scenario.",
+      "evidence": [
+        "Common tracking interface: fictional planning estimate shows integration effort falls by 40 illustrative units per connection.",
+        "Platform offer: cheaper shared integration but proprietary identity and data model, no documented bulk export, and exclusive terms.",
+        "Custom exception coordination: customers report that local carrier knowledge and exception handling remain important and are not encoded in standard tracking messages.",
+        "Current state: Northstar's service logic and customer identity are partly embedded in integration scripts with no tested exit path.",
+        "Planning scope: three partner connections, each facing the same interface decision."
+      ],
+      "decisions": [
+        {
+          "id": "standardEffect",
+          "prompt": "What is the likely effect of a common tracking interface on integration cost and substitutability?",
+          "options": [
+            "Integration cost rises and tracking becomes harder to replace",
+            "Tracking becomes perfectly differentiated and loses all price competition",
+            "Integration cost falls and interchangeable tracking components become easier to substitute, expanding ecosystem use while compressing undifferentiated margin",
+            "Nothing changes because interfaces do not affect substitution"
+          ],
+          "expected": "Integration cost falls and interchangeable tracking components become easier to substitute, expanding ecosystem use while compressing undifferentiated margin",
+          "feedback": "A standard interface lowers integration cost and makes conforming components easier to substitute; it does not raise cost or make undifferentiated tracking automatically unique.",
+          "explanation": "The common interface reduces integration effort and increases substitutability, shifting competitive pressure onto differentiated layers such as exception coordination."
+        },
+        {
+          "id": "platformDependency",
+          "prompt": "Which platform term most increases Northstar's concentrated dependency?",
+          "options": [
+            "A documented export format with regular portability tests",
+            "Proprietary data model, exclusive identity linkage, and punitive switching terms that make exit costly",
+            "An open standard interface with multiple providers",
+            "Read-only public status sharing"
+          ],
+          "expected": "Proprietary data model, exclusive identity linkage, and punitive switching terms that make exit costly",
+          "feedback": "Documented exports, open interfaces, and public status sharing reduce dependency; proprietary identity and exit costs concentrate it.",
+          "explanation": "Lock-in increases when data, identity, and workflow cannot leave and switching is costly, raising platform bargaining power."
+        },
+        {
+          "id": "portabilityControl",
+          "prompt": "Which portability control best preserves Northstar's options?",
+          "options": [
+            "Store service logic and customer identity in documented, exportable form with tested exit paths",
+            "Keep all logic inside the platform to reduce internal maintenance",
+            "Rely on the platform's promise that data can always be exported later",
+            "Accept long-term exclusivity in exchange for a discount"
+          ],
+          "expected": "Store service logic and customer identity in documented, exportable form with tested exit paths",
+          "feedback": "Hidden logic, unverified promises, and exclusivity increase lock-in; documented export and exit tests make switching claimable.",
+          "explanation": "Portable, tested exports preserve the option to switch or partner differently without losing customer relationships or service logic."
+        },
+        {
+          "id": "counterScenario",
+          "prompt": "Which counter-scenario most plausibly preserves Northstar's differentiation if tracking commoditises?",
+          "options": [
+            "Tracking becomes cheaper for everyone and customers choose only on price",
+            "Exception coordination and shared local knowledge remain valuable and are not encoded by standard tracking interfaces, so customers pay for that coordination",
+            "Standards make all logistics services identical",
+            "A platform captures all value because its interface is popular"
+          ],
+          "expected": "Exception coordination and shared local knowledge remain valuable and are not encoded by standard tracking interfaces, so customers pay for that coordination",
+          "feedback": "Price-only choice and identical services assume universal commoditisation; a popular interface does not automatically capture all value.",
+          "explanation": "Persistent differentiation is plausible where coordination, trust, and local knowledge continue solving problems a standard interface does not cover."
+        }
+      ],
+      "calculations": [
+        {
+          "id": "integrationEffortSaving",
+          "label": "Illustrative integration effort saved across 3 partner connections at 40 fictional units each",
+          "answer": 120,
+          "tolerance": 0,
+          "unit": "illustrative units"
+        }
+      ],
+      "fields": [
+        {
+          "id": "ecosystemPosture",
+          "label": "Winners, losers, ecosystem value, and firm value-capture analysis",
+          "minLength": 60,
+          "minWords": 8
+        },
+        {
+          "id": "lockInControls",
+          "label": "Lock-in risks, portability controls, exit tests, and alternatives",
+          "minLength": 60,
+          "minWords": 8
+        },
+        {
+          "id": "nonCommodityScenario",
+          "label": "Non-commoditisation counter-scenario and conditional recommendation",
+          "minLength": 60,
+          "minWords": 8
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 80,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-PHD-28-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which option best distinguishes a standard, a platform, and commodity pressure?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Standard: a shared specification for interoperability; platform: shared capabilities and coordination rules; commodity pressure: common interchangeable offerings with price-based competition."
+          },
+          {
+            "id": "b",
+            "text": "Standard: a single supplier's proprietary service; platform: a published specification; commodity pressure: unique differentiated value."
+          },
+          {
+            "id": "c",
+            "text": "Standard: a pricing agreement; platform: a regulatory body; commodity pressure: rapid innovation without substitutes."
+          },
+          {
+            "id": "d",
+            "text": "Standard: a customer contract; platform: a hardware device; commodity pressure: any market with more than one seller."
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "A standard is a shared specification enabling interoperability; a platform provides shared capabilities and governance for participants; commodity pressure arises when offerings become interchangeable and price competition intensifies. The other options confuse these concepts.",
+        "difficulty": "foundational",
+        "concept": "standard platform commodity pressure"
+      },
+      {
+        "id": "ST-PHD-28-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which statement best explains substitution versus lock-in?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Substitution is the rising switching cost that makes a supplier hard to replace, while lock-in is the lower integration cost created by a shared interface."
+          },
+          {
+            "id": "b",
+            "text": "Substitution is the ease of replacing a component; lock-in is the cost or constraint that makes exit difficult."
+          },
+          {
+            "id": "c",
+            "text": "Substitution and lock-in both mean the same thing whenever an interface is standard."
+          },
+          {
+            "id": "d",
+            "text": "Lock-in is only about price, while substitution is only about data export."
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "Substitution concerns how easily one component or supplier can be replaced by another. Lock-in is the set of technical, data, identity, contractual, or switching constraints that make exit costly, even when an interface looks open.",
+        "difficulty": "foundational",
+        "concept": "substitution versus lock-in"
+      },
+      {
+        "id": "ST-PHD-28-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Northstar adopts a common tracking interface that lowers integration cost. What effect is most consistent with standard economics?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tracking components become more substitutable and undifferentiated tracking margin faces pressure, while total ecosystem adoption may rise."
+          },
+          {
+            "id": "b",
+            "text": "All tracking providers gain durable pricing power because integration is easier."
+          },
+          {
+            "id": "c",
+            "text": "Total ecosystem value must fall because standards restrict participation."
+          },
+          {
+            "id": "d",
+            "text": "Lock-in disappears automatically once an interface is published."
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Lower integration cost and common interfaces make conforming components easier to substitute, which pressures undifferentiated margin while often expanding participation and total value. Standards do not automatically remove lock-in or give every provider pricing power.",
+        "difficulty": "intermediate",
+        "concept": "standard cost and substitution effects"
+      },
+      {
+        "id": "ST-PHD-28-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A logistics platform controls identity, data exports, and the terms on which carriers access its network. Which factor most increases the platform's bargaining power?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Published documentation for a simple public status feed that any carrier can read without negotiating access or sharing identity data."
+          },
+          {
+            "id": "b",
+            "text": "Multiple competing platforms offering the same integration."
+          },
+          {
+            "id": "c",
+            "text": "Low switching costs and tested customer data export."
+          },
+          {
+            "id": "d",
+            "text": "Exclusive identity linkage, proprietary data gravity, and costly exit for participants."
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "Bargaining power rises when participants cannot easily leave, move their data, or preserve identity elsewhere. Public status feeds, competing platforms, and low switching costs reduce rather than increase platform leverage.",
+        "difficulty": "intermediate",
+        "concept": "platform bargaining power"
+      },
+      {
+        "id": "ST-PHD-28-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which portability control best reduces Northstar's lock-in to a platform while preserving its service logic?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Keep all service logic inside the platform and rely on long-term exclusivity for lower cost, while documenting export requirements only in the contract schedule."
+          },
+          {
+            "id": "b",
+            "text": "Maintain documented export of customer identity and data, keep service logic portable, and run periodic exit tests."
+          },
+          {
+            "id": "c",
+            "text": "Accept a proprietary schema and test export only after contract renewal."
+          },
+          {
+            "id": "d",
+            "text": "Avoid documenting interfaces so internal staff remain the only experts."
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "Portability requires the ability to move identity, data, and service logic, plus tested exit paths that demonstrate a real alternative can be adopted. Exclusivity, untested export, or undocumented knowledge increases dependency.",
+        "difficulty": "intermediate",
+        "concept": "portability control design"
+      },
+      {
+        "id": "ST-PHD-28-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "A common interface lowers integration cost for many carriers and expands the market, but Northstar's tracking revenue falls. Which analysis distinguishes ecosystem value from firm value capture?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Total value fell because Northstar's revenue fell, so the standard destroyed value."
+          },
+          {
+            "id": "b",
+            "text": "Firm value capture cannot change when a standard is adopted."
+          },
+          {
+            "id": "c",
+            "text": "Ecosystem value may have risen through lower integration cost and wider participation while Northstar's share fell because its tracking layer became easier to substitute; it should seek differentiated value capture elsewhere."
+          },
+          {
+            "id": "d",
+            "text": "The standard must be harmful because one firm lost margin."
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "Ecosystem value and firm capture can move in opposite directions. Lower integration costs and wider adoption can increase total value while a specific interchangeable component loses margin; the strategic question is where defendable value moves.",
+        "difficulty": "advanced",
+        "concept": "ecosystem value and value capture"
+      },
+      {
+        "id": "ST-PHD-28-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "Which statement shows inevitable-commoditisation reasoning failure?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Evidence that tracking is standardising suggests testing where differentiation may persist in exception coordination."
+          },
+          {
+            "id": "b",
+            "text": "A platform analysis compares eligible alternatives and switching costs before recommending a posture."
+          },
+          {
+            "id": "c",
+            "text": "The recommendation notes that a standard may raise ecosystem value while changing firm capture."
+          },
+          {
+            "id": "d",
+            "text": "Because one layer is standardising, the analysis concludes every layer will inevitably become a commodity everywhere with no possible persistent differentiation."
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "Commoditisation is a conditional, evidence-based hypothesis about layers and contexts, not a universal law. Assuming every layer must commoditise ignores constraints, trust, regulation, and persistent differentiation; the other options test evidence or bounded conditions.",
+        "difficulty": "intermediate",
+        "concept": "inevitable commoditisation reasoning"
+      },
+      {
+        "id": "ST-PHD-28-Q8",
+        "type": "multiple-choice",
+        "cognitiveLevel": "artifact",
+        "question": "A vendor's platform proposal claims 'open ecosystem, guaranteed lowest total cost, and no lock-in' but provides no interface specification, no portability documentation, no alternatives analysis, and no switching-cost evidence. Which critique is most accurate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The claims are sufficient because the vendor uses the word open and promises low cost."
+          },
+          {
+            "id": "b",
+            "text": "The proposal is unsupported: economic and portability claims need specification, export and exit evidence, switching-cost analysis, and comparison with alternatives."
+          },
+          {
+            "id": "c",
+            "text": "Only the price claim matters; portability is irrelevant to a platform choice."
+          },
+          {
+            "id": "d",
+            "text": "The lack of documentation is harmless because lock-in can be assessed after signing."
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "Vendor assertions about openness, cost, and lock-in are not evidence. A defensible assessment requires interface specifications, tested portability, switching-cost and dependency analysis, and alternatives before commitment; waiting until after signing forfeits leverage.",
+        "difficulty": "advanced",
+        "concept": "unsupported vendor and economic claims"
+      },
+      {
+        "id": "ST-PHD-28-Q9",
+        "type": "constructed-response",
+        "cognitiveLevel": "artifact",
+        "question": "Defend a standards/platform posture for Northstar under a counter-scenario where tracking standardises quickly and a platform changes its terms adversely. State winners and losers, lock-in controls, alternatives, and the evidence that would change your recommendation.",
+        "modelAnswer": "Northstar should treat the common tracking interface as a standard to adopt rather than fight, because lower integration cost expands participation and makes tracking components easier to substitute. Winners include customers and smaller carriers gaining access; losers include providers whose only value is undifferentiated tracking. The platform offer can lower cost, but its proprietary identity and data model plus exclusive terms concentrate bargaining power, so Northstar should use it only at the commoditising layer while keeping service logic and customer identity documented and exportable and running exit tests. Alternatives include building only the differentiating coordination layer, partnering for shared tracking, or adopting a multi-provider standard with portability clauses; premature abstraction of exception coordination should be avoided. The strongest counter-scenario is that tracking standardises quickly and the platform raises terms or changes identity rules. In that case the portability and exit tests limit switching cost, and the recommendation shifts toward a multi-provider or partnership posture while Northstar differentiates on exception coordination and local knowledge. Evidence that would change the choice includes customers treating exception coordination as interchangeable, a demonstrated exit path failing in testing, or platform terms becoming compatible with portability.",
+        "rubric": [
+          {
+            "criterion": "Analyses winners and losers and separates ecosystem value from firm value capture.",
+            "points": 2
+          },
+          {
+            "criterion": "Evaluates lock-in, platform bargaining power, and concrete portability/exit controls.",
+            "points": 2
+          },
+          {
+            "criterion": "Compares alternatives and recommends a conditional posture rather than a universal commoditisation claim.",
+            "points": 2
+          },
+          {
+            "criterion": "States a plausible persistent-differentiation counter-scenario and evidence that would change the recommendation.",
+            "points": 2
+          }
+        ],
+        "explanation": "A strong answer uses economic reasoning about substitution and capture, names concrete lock-in controls, compares alternatives, and conditions its posture on a non-commoditisation scenario and decision evidence.",
+        "difficulty": "advanced",
+        "concept": "standards posture defence"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S5",
+      "title": "Simon Wardley and the Wardley mapping community, Wardley mapping materials on value chains, evolution, constraints, inertia, and gameplay"
+    },
+    {
+      "id": "S16",
+      "title": "Joseph Farrell and Garth Saloner, “Standardization, Compatibility, and Innovation,” RAND Journal of Economics 16(1) (1985)"
+    },
+    {
+      "id": "S15",
+      "title": "Geoffrey G. Parker, Marshall W. Van Alstyne, and Sangeet Paul Choudary, Platform Revolution (W. W. Norton, 2016)"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-PHD-28-Q3"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-PHD-28-Q3"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-PHD-28-Q9"
+      ]
+    }
+  ]
+}
