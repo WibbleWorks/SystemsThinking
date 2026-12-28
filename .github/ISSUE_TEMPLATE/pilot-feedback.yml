@@ -1,0 +1,120 @@
+name: Systems Thinking pilot feedback
+description: Report a non-sensitive content, assessment, accessibility, source, or usability issue from the Systems Thinking & Design pilot.
+title: "[Pilot feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve **Systems Thinking & Design**.
+
+        **Do not include** personal data, confidential information, or real organisation case material. Use the fictional Northstar, Aster, or Meridian cases, or sanitised details only. Public issues are visible to others.
+
+        **Do not report security vulnerabilities, privacy incidents, safeguarding concerns, or legal/regulatory matters here.** Use the repository's private security advisory or the maintainer's private contact channel instead.
+
+        This course is a public pilot/preview. Human release gates remain open; see `docs/RELEASE_GATE.md`.
+
+  - type: dropdown
+    id: feedback_type
+    attributes:
+      label: Feedback type
+      options:
+        - Content accuracy or clarity
+        - Quiz or assessment issue
+        - Lab or artifact issue
+        - Accessibility barrier
+        - Source, citation, or currency concern
+        - Navigation, offline, or PWA issue
+        - Capstone or dossier clarity
+        - Other usability feedback
+    validations:
+      required: true
+
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson ID or location
+      description: If known, e.g. ST-101-01, ST-301-13, ST-PHD-30, or the relevant section.
+      placeholder: ST-...
+
+  - type: dropdown
+    id: lens
+    attributes:
+      label: Your lens
+      options:
+        - Business
+        - Technical
+        - Both
+        - Other
+        - Prefer not to say
+
+  - type: dropdown
+    id: case_pack
+    attributes:
+      label: Case pack used
+      options:
+        - Northstar
+        - Aster
+        - Meridian
+        - Authorised and sanitised own organisation
+        - Did not use a case
+        - Not applicable
+        - Other
+
+  - type: input
+    id: environment
+    attributes:
+      label: Device, browser, and assistive technology
+      description: Optional, but helpful for accessibility and layout issues.
+      placeholder: e.g. iPhone Safari with VoiceOver; Windows Chrome at 200% zoom
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Blocker — prevents completion or creates a privacy/safety risk
+        - Major — wrong, misleading, or inaccessible with no workaround
+        - Minor — friction with a workaround
+        - Suggestion — enhancement
+    validations:
+      required: true
+
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: One short sentence describing the issue.
+    validations:
+      required: true
+
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened?
+      description: Describe what you tried, what you expected, and what happened instead. Include the lesson ID and exact wording where relevant.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Steps, screenshots, or supporting evidence
+      description: Optional. Remove any personal, confidential, or real-organisation information before uploading.
+
+  - type: textarea
+    id: accessibility_details
+    attributes:
+      label: Accessibility details
+      description: If this is an accessibility issue, describe the barrier, assistive technology, browser, input method, and whether a workaround exists.
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have not included personal data, confidential information, or real organisation case material.
+          required: true
+        - label: This is not a confidential security, privacy, safeguarding, or legal report.
+          required: true
+        - label: I understand that issues in this repository are public.
+          required: true
