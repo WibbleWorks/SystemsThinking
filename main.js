@@ -131,8 +131,9 @@ function persist(next = null) {
     return false;
   }
   if (storedRaw !== lastPersistedRaw) {
-    syncFromStorage(storedRaw);
-    setStatus('Progress changed in another tab; loaded the latest saved progress. Please retry your change.', true);
+    syncFromStorage();
+    lastPersistError = new Error('Progress changed in another tab; loaded the latest saved progress. Retry your change.');
+    setStatus(lastPersistError.message, true);
     return false;
   }
   try {
@@ -171,7 +172,20 @@ function syncFromStorage() {
   applyTheme();
   renderSidebar();
   updateProgress();
-  if (currentLessonId) renderLesson(currentLessonId, { persistState: false });
+  if (currentLessonId) {
+    const lesson = getLesson(lessons, currentLessonId);
+    if (lesson) renderPagination(lesson);
+    if (!canAccess(currentLessonId)) {
+      const fallback = lessons[0];
+      if (fallback && canAccess(fallback.id)) {
+        currentLessonId = fallback.id;
+        window.history.replaceState(null, '', `#lesson=${fallback.id}`);
+        renderLesson(fallback.id, { persistState: false });
+      } else {
+        elements.article.hidden = true;
+      }
+    }
+  }
 }
 
 function canAccess(id) {
@@ -1020,7 +1034,7 @@ byId('import-file').addEventListener('change', async (event) => {
 elements.downloadOriginal.addEventListener('click', () => {
   let raw = null;
   try {
-    raw = localStorage.getItem(`${STORAGE_KEY}:invalid-backup`) ?? localStorage.getItem(STORAGE_KEY);
+    raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(`${STORAGE_KEY}:invalid-backup`);
   } catch (error) {
     setStatus(`Original data could not be read: ${error.message}`, true);
     return;

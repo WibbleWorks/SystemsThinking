@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
-import { startServer } from './server-helper.mjs';
+import { loadCourse, progressFixture, startServer } from './server-helper.mjs';
+import { flattenLessons } from '../js/course.js';
 
 const root = resolve(import.meta.dirname, '..');
 const server = await startServer(root);
@@ -172,13 +173,31 @@ try {
   await tabA.goto(`${server.origin}/index.html`, { waitUntil: 'networkidle' });
   await tabB.goto(`${server.origin}/index.html`, { waitUntil: 'networkidle' });
   await tabA.locator('#notes-button').click();
+  await tabA.locator('#notes-text').fill('Unsaved draft note in tab A');
+  await tabA.locator('#lab-root textarea').first().fill('Unsaved lab draft evidence in tab A');
+  await tabB.locator('#theme-toggle').click();
+  await tabA.waitForFunction(() => /updated from another tab/i.test(document.querySelector('#status-message').textContent));
+  assert.equal(await tabA.locator('#notes-text').inputValue(), 'Unsaved draft note in tab A', 'External updates must not wipe unsaved notes');
+  assert.equal(await tabA.locator('#lab-root textarea').first().inputValue(), 'Unsaved lab draft evidence in tab A', 'External updates must not wipe unsaved lab inputs');
   await tabA.locator('#notes-text').fill('Note saved from tab A');
   await tabA.locator('#save-note-button').click();
   await tabB.waitForFunction(() => /updated from another tab/i.test(document.querySelector('#status-message').textContent));
   await tabB.locator('#theme-toggle').click();
   const synced = await tabA.evaluate(() => JSON.parse(localStorage.getItem('systemsThinkingCourseProgress')));
   assert.equal(synced.notes['ST-101-01'], 'Note saved from tab A', 'A stale tab must not erase another tab’s saved note');
-  assert.equal(synced.theme, 'dark');
+  assert.equal(synced.theme, 'light');
+  const lessons = flattenLessons(loadCourse(root));
+  const tabC = await tabContext.newPage();
+  await tabC.goto(`${server.origin}/index.html`, { waitUntil: 'networkidle' });
+  await tabC.evaluate(({ progress, id }) => {
+    localStorage.setItem('systemsThinkingCourseProgress', JSON.stringify(progress));
+    history.replaceState(null, '', `#lesson=${id}`);
+  }, { progress: progressFixture(['ST-101-01'], 'ST-101-02', lessons), id: 'ST-101-02' });
+  await tabC.reload({ waitUntil: 'networkidle' });
+  assert.equal(await tabC.locator('#lesson-title').textContent(), 'Elements, Interconnections, and Purposes');
+  await tabB.evaluate(() => localStorage.removeItem('systemsThinkingCourseProgress'));
+  await tabC.waitForFunction(() => document.querySelector('#lesson-title').textContent === 'Seeing Systems Rather Than Events');
+  assert.equal(await tabC.evaluate(() => window.location.hash), '#lesson=ST-101-01');
   await tabContext.close();
   console.log('Recording UI smoke passed: validation, export, quota atomicity, multi-tab sync, later-save isolation, and backup-failure recovery.');
 } finally {

@@ -67,10 +67,12 @@ try {
   await page.evaluate(() => { Storage.prototype.setItem = window.__originalSetItem; });
   assert.equal(await page.locator('#download-original-button').isVisible(), true);
   assert.equal(await page.locator('#reset-progress-button').isVisible(), true);
+  await page.evaluate(() => localStorage.setItem('systemsThinkingCourseProgress:invalid-backup', 'STALE-OLDER-BACKUP'));
   const downloadPromise = page.waitForEvent('download');
   await page.locator('#download-original-button').click();
   const download = await downloadPromise;
-  assert.match(await download.path().then((file) => readFileSync(file, 'utf8')), /invalid-json/);
+  const downloaded = await download.path().then((file) => readFileSync(file, 'utf8'));
+  assert.equal(downloaded, '{invalid-json', 'Download original must return the current stored record, not a stale backup');
   page.once('dialog', (dialog) => dialog.accept());
   await page.locator('#reset-progress-button').click();
   await page.waitForFunction(() => /Local progress was reset/i.test(document.querySelector('#status-message').textContent));
