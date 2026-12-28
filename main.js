@@ -154,7 +154,10 @@ function renderSidebar() {
       button.setAttribute('aria-current', String(currentLessonId === lesson.id));
       button.setAttribute('aria-disabled', String(!accessible));
       button.disabled = !accessible;
-      button.title = accessible ? lesson.title : `Locked: complete ${lesson.prerequisites.join(', ')} first`;
+      const lockParts = [...(lesson.prerequisites ?? [])];
+      for (const projectId of lesson.artifactPrerequisites ?? []) lockParts.push(`${projectId} nano-project evidence`);
+      if (lesson.id === 'ST-PHD-30') lockParts.push('approved or revised Lesson 29 proposal review');
+      button.title = accessible ? lesson.title : `Locked: complete ${lockParts.join(', ')} first`;
       button.append(
         makeElement('span', 'lesson-number', String(lesson.number).padStart(2, '0')),
         makeElement('span', 'lesson-link-title', lesson.title),
@@ -414,8 +417,8 @@ function renderCaseSelector(lesson) {
   const panel = makeElement('section', 'manual-section case-selection-panel');
   panel.id = 'case-selection-panel';
   panel.append(makeElement('h2', '', 'Selected case orientation'));
-  panel.append(makeElement('p', '', 'Choose a fictional pack or an authorised, sanitised own-organisation case. Selection guides transfer work only; it never gates lessons, passing, or certificates.'));
-  const label = makeElement('label', '', 'Case pack (optional)');
+  panel.append(makeElement('p', '', 'Choose a fictional pack or an authorised, sanitised own-organisation case. Selection guides transfer work and is required before recording capstone local evidence (and therefore before the coursework record); it never gates individual lessons or quizzes.'));
+  const label = makeElement('label', '', 'Case pack (required for capstone)');
   const selector = document.createElement('select');
   selector.id = 'case-selector';
   const placeholder = makeElement('option', '', 'Choose a case');
@@ -787,6 +790,8 @@ const api = {
         : 'Formative self-assessment recorded; the objective ratio did not pass and self-awarded points cannot complete this lesson.', !objectivePassed);
     }
     renderSidebar();
+    const recordedLesson = lessons.find((lesson) => lesson.id === lessonId);
+    if (recordedLesson) renderPagination(recordedLesson);
     return progress;
   },
   recordNanoProject(projectId, evidence) {

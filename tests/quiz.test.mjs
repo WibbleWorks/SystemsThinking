@@ -101,6 +101,24 @@ test('attempt scoring computes percentage, pass status, concepts, and unanswered
   assert.equal(partial.details.filter((detail) => detail.earned === 0).length, 4);
 });
 
+test('constructed-response prompts are separated from scored objective sampling and pass boundaries', () => {
+  for (const file of ['lessons/phd/ST-PHD-25.json', 'lessons/phd/ST-PHD-30.json']) {
+    const lesson = JSON.parse(readFileSync(resolve(root, file), 'utf8'));
+    const quiz = createQuiz(lesson, seeded(13));
+    assert.equal(quiz.questions.length, 5, lesson.id);
+    assert.equal(quiz.questions.some((question) => question.type === 'constructed-response'), false, `${lesson.id} scored sample must contain only objective questions`);
+    assert.ok(quiz.formativeQuestions.length >= 1, `${lesson.id} keeps constructed-response prompts as separate formative practice`);
+    const responses = Object.fromEntries(quiz.questions.map((question, index) => [question.id, index < 4 ? (question.type === 'numeric' ? question.answer : question.type === 'ordering' ? question.correctOrder : question.type === 'multi-select' ? question.correctOptionIds : question.correctOptionIds[0]) : (question.type === 'numeric' ? -999 : question.type === 'ordering' ? [...question.correctOrder].reverse() : question.type === 'multi-select' ? [] : 'wrong')]));
+    const result = scoreAttempt(lesson, responses, quiz.questions);
+    assert.equal(result.earned, 4);
+    assert.equal(result.possible, 5);
+    assert.equal(result.percent, 80);
+    assert.equal(result.passed, true, `${lesson.id} must pass at 4/5 objective questions for an 80% threshold`);
+    assert.equal(result.selfAssessed, false);
+    assert.equal(result.details.some((detail) => detail.selfAssessed), false);
+  }
+});
+
 test('pass comparison uses the unrounded percentage rather than a rounded display value', () => {
   const questions = Array.from({ length: 200 }, (_, index) => ({
     id: `Q${index}`,

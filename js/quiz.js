@@ -24,7 +24,12 @@ export function sampleQuestions(bank, count = 5, rng = Math.random) {
 }
 
 export function createQuiz(lesson, rng = Math.random) {
-  const questions = sampleQuestions(lesson.quiz.questions, lesson.quiz.sampleSize, rng);
+  const objectiveBank = lesson.quiz.questions.filter((question) => question.type !== 'constructed-response');
+  const formativeQuestions = lesson.quiz.questions.filter((question) => question.type === 'constructed-response');
+  if (objectiveBank.length < lesson.quiz.sampleSize) {
+    throw new Error(`Lesson ${lesson.id} needs at least ${lesson.quiz.sampleSize} objective questions for scored sampling.`);
+  }
+  const questions = sampleQuestions(objectiveBank, lesson.quiz.sampleSize, rng);
   return {
     lessonId: lesson.id,
     passingScore: lesson.quiz.passingScore,
@@ -32,6 +37,7 @@ export function createQuiz(lesson, rng = Math.random) {
       ...question,
       options: question.options ? shuffle(question.options, rng) : undefined,
     })),
+    formativeQuestions,
   };
 }
 
@@ -138,8 +144,8 @@ function labeledInput(labelText, input) {
   return label;
 }
 
-function renderQuestion(question, orderingState) {
-  const fieldset = element('fieldset', 'quiz-question');
+function renderQuestion(question, orderingState, className = 'quiz-question') {
+  const fieldset = element('fieldset', className);
   fieldset.dataset.questionId = question.id;
   fieldset.append(element('legend', '', question.question));
   fieldset.append(element('p', 'helper-text', `${question.cognitiveLevel} · ${question.concept} · ${question.difficulty}`));
@@ -272,7 +278,7 @@ function collectResponses(form, questions, orderingState) {
   return responses;
 }
 
-function renderResult(container, lesson, questions, result, { record, mode, api, onRetry }) {
+function renderResult(container, lesson, questions, result, { record, mode, api, onRetry, formativeDetails = [] }) {
   container.replaceChildren();
   const completion = result.objective ?? {
     earned: result.earned,
@@ -298,6 +304,26 @@ function renderResult(container, lesson, questions, result, { record, mode, api,
   }
   container.append(summary);
 
+  if (formativeDetails.length > 0) {
+    const formativeSection = element('section', 'formative-extended');
+    formativeSection.append(element('h3', '', 'Formative extended response — not scored'));
+    formativeSection.append(element('p', 'helper-text', 'Self-assessment feedback only; constructed responses are excluded from scored questions and lesson completion.'));
+    for (const detail of formativeDetails) {
+      const card = element('section', 'lab-card');
+      card.append(element('h3', '', detail.question));
+      card.append(element('p', 'metric', `Self-assessment: ${detail.earned} / ${detail.possible} · not scored`));
+      card.append(element('p', '', detail.explanation));
+      if (detail.modelAnswer) {
+        const model = element('details');
+        model.append(element('summary', '', 'Compare with the model answer'));
+        model.append(element('p', '', detail.modelAnswer));
+        card.append(model);
+      }
+      formativeSection.append(card);
+    }
+    container.append(formativeSection);
+  }
+
   for (const detail of result.details) {
     const card = element('section', 'lab-card');
     card.append(element('h3', '', detail.question));
@@ -317,19 +343,33 @@ function renderResult(container, lesson, questions, result, { record, mode, api,
   container.append(retry);
 }
 
-function renderForm(container, lesson, questions, { record, mode, api }) {
+function renderForm(container, lesson, questions, { record, mode, api, formativeQuestions = [] }) {
   const orderingState = {};
   const form = element('form', 'quiz-form');
   const ariaLabel = record ? `${lesson.title} knowledge check` : mode === 'targeted' ? 'Targeted formative check' : 'Missed-question review';
   form.setAttribute('aria-label', ariaLabel);
   for (const question of questions) form.append(renderQuestion(question, orderingState));
+  if (formativeQuestions.length > 0) {
+    const formativeSection = element('section', 'formative-extended');
+    formativeSection.append(element('h2', '', 'Formative extended response — not scored'));
+    formativeSection.append(element('p', 'helper-text', 'Constructed responses are self-assessment practice only; they do not affect scored questions, pass marks, or lesson completion.'));
+    for (const question of formativeQuestions) formativeSection.append(renderQuestion(question, orderingState, 'formative-question'));
+    form.append(formativeSection);
+  }
   const submit = element('button', '', record ? 'Submit answers' : mode === 'targeted' ? 'Check answers' : 'Check review answers');
   submit.type = 'submit';
   form.append(submit);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const responses = collectResponses(form, questions, orderingState);
+    const responses = collectResponses(form, [...questions, ...formativeQuestions], orderingState);
     const result = scoreAttempt(lesson, responses, questions);
+    const formativeDetails = formativeQuestions.map((question) => ({
+      questionId: question.id,
+      concept: question.concept,
+      question: question.question,
+      modelAnswer: question.modelAnswer,
+      ...scoreQuestion(question, responses[question.id]),
+    }));
     try {
       if (record) {
         api.recordAttempt(lesson.id, {
@@ -355,6 +395,7 @@ function renderForm(container, lesson, questions, { record, mode, api }) {
       record,
       mode,
       api,
+      formativeDetails,
       onRetry: () => {
         const returnLesson = record ? lesson : api.lessons.find((item) => item.id === api.getProgress().currentLessonId) ?? lesson;
         renderQuiz(container, returnLesson, api);
@@ -372,7 +413,10 @@ export function renderQuiz(container, lesson, api, options = {}) {
   if (targeted) {
     intro.append(element('p', '', `${options.questionIds.length} targeted question${options.questionIds.length === 1 ? '' : 's'} · formative practice only · not recorded toward completion`));
   } else {
-    intro.append(element('p', '', `${lesson.quiz.questions.length} questions in the bank · ${lesson.quiz.sampleSize} sampled · ${lesson.quiz.passingScore}% required to complete this lesson`));
+    intro.append(element('p', '', `${lesson.quiz.questions.length} questions in the bank · ${lesson.quiz.sampleSize} objective questions sampled · ${lesson.quiz.passingScore}% required to complete this lesson`));
+    if (lesson.quiz.questions.some((question) => question.type === 'constructed-response')) {
+      intro.append(element('p', 'helper-text', 'Constructed-response prompts are presented separately as formative self-assessment and are excluded from scored sampling and completion.'));
+    }
   }
   const progress = api.getProgress();
   const reviewIds = getReviewIds(progress);
@@ -381,16 +425,23 @@ export function renderQuiz(container, lesson, api, options = {}) {
   start.type = 'button';
   start.addEventListener('click', () => {
     let questions;
+    let formativeQuestions = [];
     if (targeted) {
       if (!Array.isArray(options.questionIds) || options.questionIds.length === 0 || new Set(options.questionIds).size !== options.questionIds.length) {
         throw new Error('Targeted formative quizzes require unique question IDs.');
       }
       questions = options.questionIds.map((id) => lesson.quiz.questions.find((question) => question.id === id)).filter(Boolean);
       if (questions.length !== options.questionIds.length) throw new Error('Unknown question ID in targeted quiz.');
+      questions = questions.map((question) => ({
+        ...question,
+        options: question.options ? shuffle(question.options) : undefined,
+      }));
     } else {
-      questions = createQuiz(lesson).questions;
+      const quiz = createQuiz(lesson);
+      questions = quiz.questions;
+      formativeQuestions = quiz.formativeQuestions;
     }
-    renderForm(container, lesson, questions, { record: !targeted, mode: targeted ? 'targeted' : 'lesson', api });
+    renderForm(container, lesson, questions, { record: !targeted, mode: targeted ? 'targeted' : 'lesson', api, formativeQuestions });
   });
   intro.append(start);
   if (reviewIds.length > 0) {
@@ -404,7 +455,11 @@ export function renderQuiz(container, lesson, api, options = {}) {
         return;
       }
       const reviewLesson = { ...lesson, id: 'review', quiz: { ...lesson.quiz, questions } };
-      renderForm(container, reviewLesson, questions.slice(0, 5), { record: false, mode: 'review', api });
+      const reviewQuestions = questions.slice(0, 5).map((question) => ({
+        ...question,
+        options: question.options ? shuffle(question.options) : undefined,
+      }));
+      renderForm(container, reviewLesson, reviewQuestions, { record: false, mode: 'review', api });
     });
     intro.append(review);
   }

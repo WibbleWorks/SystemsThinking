@@ -6,7 +6,9 @@
   "subtitle": "Use stock/flow models to challenge assumptions, not to manufacture forecasts",
   "estimatedMinutes": 45,
   "difficulty": "PhD research",
-  "prerequisites": ["ST-PHD-25"],
+  "prerequisites": [
+    "ST-PHD-25"
+  ],
   "outcomes": [
     "Specify a small stock/flow model with explicit equations, parameters, boundaries, and delays.",
     "Compare baseline and intervention behaviour through sensitivity analysis.",
@@ -181,28 +183,24 @@
           "id": "baseline",
           "arrivals": 12,
           "completions": 10,
-          "backlogAfterOnePeriod": 52,
           "note": "Baseline assumption set."
         },
         {
           "id": "intervention",
           "arrivals": 12,
           "completions": 13,
-          "backlogAfterOnePeriod": 49,
           "note": "Fixed-demand intervention run."
         },
         {
           "id": "induced-demand-delay",
           "arrivals": 14,
           "completions": 11,
-          "backlogAfterOnePeriod": 53,
           "note": "Sensitivity run with induced arrivals and delayed capacity."
         },
         {
           "id": "extreme-zero-completions",
           "arrivals": 12,
           "completions": 0,
-          "backlogAfterOnePeriod": 62,
           "note": "Extreme-condition check that stock grows when completions stop."
         }
       ],
@@ -225,7 +223,8 @@
           "minLength": 60,
           "minWords": 8
         }
-      ]
+      ],
+      "sensitivityNote": "Derive the backlog after one period from the initial stock and stated flows; derived results are not pre-filled."
     }
   },
   "quiz": {
@@ -238,12 +237,26 @@
         "cognitiveLevel": "recall",
         "question": "In a model of Northstar's shipment backlog, which set correctly names a stock, a flow, a parameter, and a delay?",
         "options": [
-          { "id": "a", "text": "Stock: backlog; flow: arrivals and completions; parameter: completion capacity; delay: hiring lead time." },
-          { "id": "b", "text": "Stock: arrivals; flow: backlog; parameter: hiring lead time; delay: completions; with capacity treated as outside the model boundary entirely." },
-          { "id": "c", "text": "Stock: completions; flow: capacity; parameter: backlog; delay: demand." },
-          { "id": "d", "text": "Stock: delay; flow: parameter; parameter: stock; delay: arrival." }
+          {
+            "id": "a",
+            "text": "Stock: backlog; flow: arrivals and completions; parameter: completion capacity; delay: hiring lead time."
+          },
+          {
+            "id": "b",
+            "text": "Stock: arrivals; flow: backlog; parameter: hiring lead time; delay: completions; with capacity treated as outside the model boundary entirely."
+          },
+          {
+            "id": "c",
+            "text": "Stock: completions; flow: capacity; parameter: backlog; delay: demand."
+          },
+          {
+            "id": "d",
+            "text": "Stock: delay; flow: parameter; parameter: stock; delay: arrival."
+          }
         ],
-        "correctOptionIds": ["a"],
+        "correctOptionIds": [
+          "a"
+        ],
         "explanation": "A stock accumulates or depletes over time, so backlog is the stock. Arrivals and completions are flows changing it; completion capacity is a parameter; hiring lead time is a delay. The other options swap these roles.",
         "difficulty": "foundational",
         "concept": "stocks flows parameters delays"
@@ -254,12 +267,26 @@
         "cognitiveLevel": "recall",
         "question": "Which statement best distinguishes a simulation from a forecast?",
         "options": [
-          { "id": "a", "text": "A simulation predicts one future value and reports it as a point estimate, while a forecast explores assumptions and structural consequences across multiple scenarios." },
-          { "id": "b", "text": "A simulation explores consequences of explicit assumptions and structure, while a forecast projects a future outcome." },
-          { "id": "c", "text": "A simulation is only valid after calibration, while a forecast needs no assumptions." },
-          { "id": "d", "text": "A simulation and a forecast are the same when the model reproduces history." }
+          {
+            "id": "a",
+            "text": "A simulation predicts one future value and reports it as a point estimate, while a forecast explores assumptions and structural consequences across multiple scenarios."
+          },
+          {
+            "id": "b",
+            "text": "A simulation explores consequences of explicit assumptions and structure, while a forecast projects a future outcome."
+          },
+          {
+            "id": "c",
+            "text": "A simulation is only valid after calibration, while a forecast needs no assumptions."
+          },
+          {
+            "id": "d",
+            "text": "A simulation and a forecast are the same when the model reproduces history."
+          }
         ],
-        "correctOptionIds": ["b"],
+        "correctOptionIds": [
+          "b"
+        ],
         "explanation": "Simulation tests how assumptions and structure produce behaviour across scenarios; a forecast projects what is expected to happen. Useful simulation does not need to be an accurate forecast, and reproduction of history does not make the two identical.",
         "difficulty": "foundational",
         "concept": "simulation versus forecast"
@@ -282,12 +309,26 @@
         "cognitiveLevel": "application",
         "question": "Which intervention run best tests whether adding vehicles reduces Northstar's backlog without hiding demand effects?",
         "options": [
-          { "id": "a", "text": "Calibrate the model to past backlog and stop at a single baseline run." },
-          { "id": "b", "text": "Change completions and arrivals together without recording the values." },
-          { "id": "c", "text": "Raise completions from 10 to 13 while also testing induced arrivals and delayed capacity in separate sensitivity runs." },
-          { "id": "d", "text": "Hold completions fixed and only increase arrivals." }
+          {
+            "id": "a",
+            "text": "Calibrate the model to past backlog and stop at a single baseline run."
+          },
+          {
+            "id": "b",
+            "text": "Change completions and arrivals together without recording the values."
+          },
+          {
+            "id": "c",
+            "text": "Raise completions from 10 to 13 while also testing induced arrivals and delayed capacity in separate sensitivity runs."
+          },
+          {
+            "id": "d",
+            "text": "Hold completions fixed and only increase arrivals."
+          }
         ],
-        "correctOptionIds": ["c"],
+        "correctOptionIds": [
+          "c"
+        ],
         "explanation": "An intervention run changes the proposed lever, completions, while keeping other assumptions explicit, then tests key sensitivities such as induced demand and delay. Calibration alone, unrecorded simultaneous changes, or only changing arrivals cannot isolate the intervention.",
         "difficulty": "intermediate",
         "concept": "intervention run design"
@@ -298,12 +339,26 @@
         "cognitiveLevel": "application",
         "question": "With completions raised to 13, backlog falls to 49 after one period when arrivals stay at 12. Which sensitivity result most challenges the intervention's reassuring conclusion?",
         "options": [
-          { "id": "a", "text": "Arrivals rise to 14 after a delay while completions are 11, so backlog becomes 53 instead of falling." },
-          { "id": "b", "text": "The baseline backlog is 47 after one period once the initial stock and both flows are recalculated using the same equation." },
-          { "id": "c", "text": "The simulation time step is one period." },
-          { "id": "d", "text": "The initial stock is 50 shipment groups." }
+          {
+            "id": "a",
+            "text": "Arrivals rise to 14 after a delay while completions are 11, so backlog becomes 53 instead of falling."
+          },
+          {
+            "id": "b",
+            "text": "The baseline backlog is 47 after one period once the initial stock and both flows are recalculated using the same equation."
+          },
+          {
+            "id": "c",
+            "text": "The simulation time step is one period."
+          },
+          {
+            "id": "d",
+            "text": "The initial stock is 50 shipment groups."
+          }
         ],
-        "correctOptionIds": ["a"],
+        "correctOptionIds": [
+          "a"
+        ],
         "explanation": "A sensitivity run that changes induced demand and delayed completion gives 50 + 14 − 11 = 53, reversing the improvement. The other statements restate baseline values or model conventions and do not challenge the intervention's sign.",
         "difficulty": "intermediate",
         "concept": "sensitivity check"
@@ -314,12 +369,26 @@
         "cognitiveLevel": "analysis",
         "question": "A reviewer says: 'Your model predicts adding vehicles cuts delays, but it holds demand and driver behaviour fixed and omits the loop from improved service to demand.' What is the best evaluation of this critique?",
         "options": [
-          { "id": "a", "text": "The critique is irrelevant because vehicle counts are a parameter." },
-          { "id": "b", "text": "The critique is valid only if the model fails to reproduce historical data exactly." },
-          { "id": "c", "text": "The critique is wrong because simulation is not a forecast." },
-          { "id": "d", "text": "The critique identifies omitted feedback that could reverse the policy conclusion, so structural and sensitivity checks are needed before using the result." }
+          {
+            "id": "a",
+            "text": "The critique is irrelevant because vehicle counts are a parameter."
+          },
+          {
+            "id": "b",
+            "text": "The critique is valid only if the model fails to reproduce historical data exactly."
+          },
+          {
+            "id": "c",
+            "text": "The critique is wrong because simulation is not a forecast."
+          },
+          {
+            "id": "d",
+            "text": "The critique identifies omitted feedback that could reverse the policy conclusion, so structural and sensitivity checks are needed before using the result."
+          }
         ],
-        "correctOptionIds": ["d"],
+        "correctOptionIds": [
+          "d"
+        ],
         "explanation": "The critique targets model structure, not parameter naming. If better service induces demand, the fixed-demand result may not hold, so the model needs explicit feedback or a sensitivity test showing whether the conclusion changes. Exact historical fit alone does not answer structural omission.",
         "difficulty": "advanced",
         "concept": "omitted feedback critique"
@@ -330,12 +399,26 @@
         "cognitiveLevel": "failure",
         "question": "Which statement recognises a calibration-overclaim failure?",
         "options": [
-          { "id": "a", "text": "The model matches three historical periods, so the intervention must work in all future conditions." },
-          { "id": "b", "text": "Matching history after tuning parameters shows the structure may work for some conditions, but it does not prove validity or justify policy without extreme-condition and sensitivity tests." },
-          { "id": "c", "text": "Calibration guarantees the causal structure is correct because the fit is close." },
-          { "id": "d", "text": "Once calibrated, a model no longer needs assumption limits." }
+          {
+            "id": "a",
+            "text": "The model matches three historical periods, so the intervention must work in all future conditions."
+          },
+          {
+            "id": "b",
+            "text": "Matching history after tuning parameters shows the structure may work for some conditions, but it does not prove validity or justify policy without extreme-condition and sensitivity tests."
+          },
+          {
+            "id": "c",
+            "text": "Calibration guarantees the causal structure is correct because the fit is close."
+          },
+          {
+            "id": "d",
+            "text": "Once calibrated, a model no longer needs assumption limits."
+          }
         ],
-        "correctOptionIds": ["b"],
+        "correctOptionIds": [
+          "b"
+        ],
         "explanation": "Calibration can fit history for the wrong reasons and does not establish causal structure or future validity. Recognising the limit means using calibration only as partial evidence alongside structural, extreme-condition, and sensitivity checks, not as proof.",
         "difficulty": "intermediate",
         "concept": "calibration overclaim"
@@ -346,12 +429,26 @@
         "cognitiveLevel": "application",
         "question": "A model report gives a precise forecast of exactly 18.4 minutes of average delay with no range, no extreme-condition tests, and parameters taken from an unverified vendor summary. Which critique best identifies false precision and missing validation?",
         "options": [
-          { "id": "a", "text": "The result is acceptable because a decimal implies numerical accuracy." },
-          { "id": "b", "text": "Only the vendor source matters; extreme conditions are unnecessary for a baseline model." },
-          { "id": "c", "text": "The model should remove all assumptions and report only observed history." },
-          { "id": "d", "text": "The point estimate hides uncertainty, lacks extreme-condition tests, and relies on unsupported parameters, so it needs ranges, sensitivity, and validation evidence." }
+          {
+            "id": "a",
+            "text": "The result is acceptable because a decimal implies numerical accuracy."
+          },
+          {
+            "id": "b",
+            "text": "Only the vendor source matters; extreme conditions are unnecessary for a baseline model."
+          },
+          {
+            "id": "c",
+            "text": "The model should remove all assumptions and report only observed history."
+          },
+          {
+            "id": "d",
+            "text": "The point estimate hides uncertainty, lacks extreme-condition tests, and relies on unsupported parameters, so it needs ranges, sensitivity, and validation evidence."
+          }
         ],
-        "correctOptionIds": ["d"],
+        "correctOptionIds": [
+          "d"
+        ],
         "explanation": "A precise decimal without ranges or validation implies false precision. The report should reframe results as conditional ranges, test extreme conditions and sensitivity, document parameter provenance, and state limits; removing assumptions would merely hide the model structure.",
         "difficulty": "advanced",
         "concept": "false precision and validation"
@@ -363,10 +460,22 @@
         "question": "Defend the usefulness and limits of a small system-dynamics model for Northstar's vehicle decision. Explain the stock/flow structure, baseline and intervention results, sensitivity and omitted feedback, validation checks, and how you would communicate uncertainty without calling the output a forecast.",
         "modelAnswer": "The model is useful because it makes the backlog mechanism explicit: backlog next period equals current backlog plus arrivals minus completions, with capacity, hiring delay, and demand response named as parameters or feedback. Starting at 50 with 12 arrivals and 10 completions gives a baseline of 52 shipment groups, while raising completions to 13 gives 49. Those numbers support a conditional comparison, not a forecast. Sensitivity testing changes the conclusion: if improved service induces arrivals of 14 and delayed capacity gives completions of 11, the stock becomes 53, so the reassuring result depends on fixed demand and prompt capacity. The current model's main limits are omitted feedback from service to demand, uncertain parameter provenance, no driver-behaviour response, and an unverified arrival estimate. Validation should include structural review, reproduction of observed behaviour for the right reasons, extreme-condition checks such as zero completions, and sensitivity ranges around arrivals, completions, and delay. I would communicate uncertainty by showing the equations and assumption register, reporting scenario ranges and the assumptions that flip the sign, and stating that the intervention reduces backlog only under the fixed-demand prompt-capacity case; it is not evidence that adding vehicles will forecastably reduce delays network-wide.",
         "rubric": [
-          { "criterion": "Specifies the stock/flow structure, explicit equation, and boundary with delays and feedback.", "points": 2 },
-          { "criterion": "Calculates and compares baseline and intervention runs accurately with conditional interpretation.", "points": 2 },
-          { "criterion": "Uses sensitivity and omitted-feedback reasoning to show when the conclusion changes.", "points": 2 },
-          { "criterion": "States validation checks, model limits, and an uncertainty communication approach that avoids forecast claims.", "points": 2 }
+          {
+            "criterion": "Specifies the stock/flow structure, explicit equation, and boundary with delays and feedback.",
+            "points": 2
+          },
+          {
+            "criterion": "Calculates and compares baseline and intervention runs accurately with conditional interpretation.",
+            "points": 2
+          },
+          {
+            "criterion": "Uses sensitivity and omitted-feedback reasoning to show when the conclusion changes.",
+            "points": 2
+          },
+          {
+            "criterion": "States validation checks, model limits, and an uncertainty communication approach that avoids forecast claims.",
+            "points": 2
+          }
         ],
         "explanation": "A strong defence explains the mechanism and arithmetic, treats simulation as conditional policy comparison, tests fragile assumptions, and states what the model cannot show.",
         "difficulty": "advanced",
@@ -375,8 +484,39 @@
     ]
   },
   "sources": [
-    { "id": "S4", "title": "John D. Sterman, *Business Dynamics: Systems Thinking and Modeling for a Complex World* (Irwin/McGraw-Hill, 2000)" },
-    { "id": "S1", "title": "Donella H. Meadows, *Thinking in Systems: A Primer* (Chelsea Green, 2008)" }
+    {
+      "id": "S4",
+      "title": "John D. Sterman, Business Dynamics: Systems Thinking and Modeling for a Complex World (Irwin/McGraw-Hill, 2000)"
+    },
+    {
+      "id": "S1",
+      "title": "Donella H. Meadows, Thinking in Systems: A Primer (Chelsea Green, 2008)"
+    }
   ],
-  "casePacks": ["northstar", "aster", "meridian"]
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-PHD-26-Q1"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-PHD-26-Q5"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-PHD-26-Q9"
+      ]
+    }
+  ]
 }

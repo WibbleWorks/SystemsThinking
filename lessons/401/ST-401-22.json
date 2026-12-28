@@ -6,7 +6,9 @@
   "subtitle": "Align workflow, policy, support, capability, and trust so adoption changes work rather than producing workarounds",
   "estimatedMinutes": 45,
   "difficulty": "expert",
-  "prerequisites": ["ST-401-21"],
+  "prerequisites": [
+    "ST-401-21"
+  ],
   "outcomes": [
     "Analyse adoption across workflow, capability, trust, incentives, and accessibility.",
     "Align policy, process, training, support, and technical operation around one change.",
@@ -112,7 +114,7 @@
         "Policy still requires dual documentation for referrals; the summary tool does not write back to the main record.",
         "Adoption dashboard tracks logins only.",
         "Screen-magnification users report lost section headings and navigation cues in the summary view.",
-        "Illustrative net across both clinics: (30 × 8) − (40 × 5) = 40 minutes per day saved, masking Clinic B’s burden."
+        "Clinic workloads differ; calculate any illustrative net only from the stated inputs rather than using an average as the decision measure."
       ],
       "decisions": [
         {
@@ -232,12 +234,26 @@
         "difficulty": "easy",
         "concept": "adoption and operating-model dimensions",
         "options": [
-          { "id": "a", "text": "Download counts, licence totals, training hours, and help-desk tickets" },
-          { "id": "b", "text": "Project budget, launch date, vendor contract, and communication plan" },
-          { "id": "c", "text": "Workflow, capability, trust, incentives, and accessibility; plus ongoing ownership, funding, support, and decision rights" },
-          { "id": "d", "text": "Server capacity, login records, feature list, and release cadence" }
+          {
+            "id": "a",
+            "text": "Download counts, licence totals, training hours, and help-desk tickets"
+          },
+          {
+            "id": "b",
+            "text": "Project budget, launch date, vendor contract, and communication plan"
+          },
+          {
+            "id": "c",
+            "text": "Workflow, capability, trust, incentives, and accessibility; plus ongoing ownership, funding, support, and decision rights"
+          },
+          {
+            "id": "d",
+            "text": "Server capacity, login records, feature list, and release cadence"
+          }
         ],
-        "correctOptionIds": ["c"]
+        "correctOptionIds": [
+          "c"
+        ]
       },
       {
         "id": "ST-401-22-Q2",
@@ -248,12 +264,26 @@
         "difficulty": "easy",
         "concept": "deployment versus adoption",
         "options": [
-          { "id": "a", "text": "Deployment means people use the tool in daily work; adoption means the software is installed" },
-          { "id": "b", "text": "They are the same event measured by login counts" },
-          { "id": "c", "text": "Adoption is a one-time training session; deployment is the budget approval" },
-          { "id": "d", "text": "Deployment makes a tool available; adoption is changed work and use in context, supported by workflow fit, capability, trust, incentives, and accessibility" }
+          {
+            "id": "a",
+            "text": "Deployment means people use the tool in daily work; adoption means the software is installed"
+          },
+          {
+            "id": "b",
+            "text": "They are the same event measured by login counts"
+          },
+          {
+            "id": "c",
+            "text": "Adoption is a one-time training session; deployment is the budget approval"
+          },
+          {
+            "id": "d",
+            "text": "Deployment makes a tool available; adoption is changed work and use in context, supported by workflow fit, capability, trust, incentives, and accessibility"
+          }
         ],
-        "correctOptionIds": ["d"]
+        "correctOptionIds": [
+          "d"
+        ]
       },
       {
         "id": "ST-401-22-Q3",
@@ -264,12 +294,26 @@
         "difficulty": "medium",
         "concept": "workflow barrier diagnosis",
         "options": [
-          { "id": "a", "text": "Clinicians lack belief in automation and just need a stronger mandate" },
-          { "id": "b", "text": "Verification and duplicate entry create real extra work under current policy and integration; the design and policy need to change, not just training" },
-          { "id": "c", "text": "The tool is fully aligned with the work and the concern is only a communication issue" },
-          { "id": "d", "text": "The clinic has too many staff and should reduce headcount" }
+          {
+            "id": "a",
+            "text": "Clinicians lack belief in automation and just need a stronger mandate"
+          },
+          {
+            "id": "b",
+            "text": "Verification and duplicate entry create real extra work under current policy and integration; the design and policy need to change, not just training"
+          },
+          {
+            "id": "c",
+            "text": "The tool is fully aligned with the work and the concern is only a communication issue"
+          },
+          {
+            "id": "d",
+            "text": "The clinic has too many staff and should reduce headcount"
+          }
         ],
-        "correctOptionIds": ["b"]
+        "correctOptionIds": [
+          "b"
+        ]
       },
       {
         "id": "ST-401-22-Q4",
@@ -280,12 +324,26 @@
         "difficulty": "medium",
         "concept": "policy and training alignment",
         "options": [
-          { "id": "a", "text": "Revise policy so verification is proportional to risk, remove duplicate re-entry where feasible, and train clinicians on the revised workflow and final-action accountability" },
-          { "id": "b", "text": "Keep the old policy and add a training module telling staff to work harder" },
-          { "id": "c", "text": "Change the tool but leave policy and workflow untouched so staff decide locally" },
-          { "id": "d", "text": "Remove the verification requirement entirely without assessing risk or accountability" }
+          {
+            "id": "a",
+            "text": "Revise policy so verification is proportional to risk, remove duplicate re-entry where feasible, and train clinicians on the revised workflow and final-action accountability"
+          },
+          {
+            "id": "b",
+            "text": "Keep the old policy and add a training module telling staff to work harder"
+          },
+          {
+            "id": "c",
+            "text": "Change the tool but leave policy and workflow untouched so staff decide locally"
+          },
+          {
+            "id": "d",
+            "text": "Remove the verification requirement entirely without assessing risk or accountability"
+          }
         ],
-        "correctOptionIds": ["a"]
+        "correctOptionIds": [
+          "a"
+        ]
       },
       {
         "id": "ST-401-22-Q5",
@@ -296,12 +354,26 @@
         "difficulty": "medium",
         "concept": "support ownership",
         "options": [
-          { "id": "a", "text": "Each clinic’s informal champions answer questions in their spare time with no funded hours" },
-          { "id": "b", "text": "The pilot inbox remains open with volunteer coverage and no named owner" },
-          { "id": "c", "text": "The technology vendor answers all workflow and policy questions without local involvement" },
-          { "id": "d", "text": "Name a funded support owner with first-line staffing, escalation routes, and authority to update workflow guidance and resolve recurring issues" }
+          {
+            "id": "a",
+            "text": "Each clinic’s informal champions answer questions in their spare time with no funded hours"
+          },
+          {
+            "id": "b",
+            "text": "The pilot inbox remains open with volunteer coverage and no named owner"
+          },
+          {
+            "id": "c",
+            "text": "The technology vendor answers all workflow and policy questions without local involvement"
+          },
+          {
+            "id": "d",
+            "text": "Name a funded support owner with first-line staffing, escalation routes, and authority to update workflow guidance and resolve recurring issues"
+          }
         ],
-        "correctOptionIds": ["d"]
+        "correctOptionIds": [
+          "d"
+        ]
       },
       {
         "id": "ST-401-22-Q6",
@@ -312,12 +384,26 @@
         "difficulty": "hard",
         "concept": "mandate versus participative redesign",
         "options": [
-          { "id": "a", "text": "Mandating a tool while known verification and policy burdens remain risks workarounds and hidden inequity; a bounded cohort with participative workflow and policy redesign addresses the valid concern and tests the change" },
-          { "id": "b", "text": "Mandates always produce adoption faster and eliminate the need for support or policy changes" },
-          { "id": "c", "text": "Participative redesign means letting each clinic use any tool it prefers with no shared accountability" },
-          { "id": "d", "text": "The choice is irrelevant because adoption depends only on individual motivation" }
+          {
+            "id": "a",
+            "text": "Mandating a tool while known verification and policy burdens remain risks workarounds and hidden inequity; a bounded cohort with participative workflow and policy redesign addresses the valid concern and tests the change"
+          },
+          {
+            "id": "b",
+            "text": "Mandates always produce adoption faster and eliminate the need for support or policy changes"
+          },
+          {
+            "id": "c",
+            "text": "Participative redesign means letting each clinic use any tool it prefers with no shared accountability"
+          },
+          {
+            "id": "d",
+            "text": "The choice is irrelevant because adoption depends only on individual motivation"
+          }
         ],
-        "correctOptionIds": ["a"]
+        "correctOptionIds": [
+          "a"
+        ]
       },
       {
         "id": "ST-401-22-Q7",
@@ -328,12 +414,26 @@
         "difficulty": "medium",
         "concept": "resistance framing failure",
         "options": [
-          { "id": "a", "text": "A clinic reports extra verification work; the team maps the workflow and revises policy with clinicians" },
-          { "id": "b", "text": "A leader says objecting clinicians lack training, mandates deployment, and tracks logins while ignoring added verification work and workarounds" },
-          { "id": "c", "text": "Support staff escalate recurring usability issues to a funded owner" },
-          { "id": "d", "text": "A bounded cohort measures burden and accessibility before expansion" }
+          {
+            "id": "a",
+            "text": "A clinic reports extra verification work; the team maps the workflow and revises policy with clinicians"
+          },
+          {
+            "id": "b",
+            "text": "A leader says objecting clinicians lack training, mandates deployment, and tracks logins while ignoring added verification work and workarounds"
+          },
+          {
+            "id": "c",
+            "text": "Support staff escalate recurring usability issues to a funded owner"
+          },
+          {
+            "id": "d",
+            "text": "A bounded cohort measures burden and accessibility before expansion"
+          }
         ],
-        "correctOptionIds": ["b"]
+        "correctOptionIds": [
+          "b"
+        ]
       },
       {
         "id": "ST-401-22-Q8",
@@ -344,12 +444,27 @@
         "difficulty": "medium",
         "concept": "adoption artifact critique",
         "options": [
-          { "id": "a", "text": "Support relies on volunteers with no funded staffing or named owner" },
-          { "id": "b", "text": "The first cohort has a scheduled review date" },
-          { "id": "c", "text": "Policy still requires dual documentation for all referrals despite the new summary tool" },
-          { "id": "d", "text": "Training includes a recorded demonstration and quick reference" }
+          {
+            "id": "a",
+            "text": "Support relies on volunteers with no funded staffing or named owner"
+          },
+          {
+            "id": "b",
+            "text": "The first cohort has a scheduled review date"
+          },
+          {
+            "id": "c",
+            "text": "Policy still requires dual documentation for all referrals despite the new summary tool"
+          },
+          {
+            "id": "d",
+            "text": "Training includes a recorded demonstration and quick reference"
+          }
         ],
-        "correctOptionIds": ["a", "c"]
+        "correctOptionIds": [
+          "a",
+          "c"
+        ]
       },
       {
         "id": "ST-401-22-Q9",
@@ -360,36 +475,75 @@
         "difficulty": "hard",
         "concept": "correction trigger evaluation",
         "options": [
-          { "id": "a", "text": "Trigger when weekly logins fall below 80%; action is reminder emails and manager follow-up" },
-          { "id": "b", "text": "Trigger when quarterly satisfaction falls below 4 out of 5; action is another training session" },
-          { "id": "c", "text": "Trigger at annual budget review; action is continue rollout if spending is within plan" },
-          { "id": "d", "text": "Trigger when verification burden exceeds 6 minutes per summary, shadow-tool use exceeds 10%, or accessibility barriers persist for two weeks; action is the support owner pausing expansion and co-designing a fix with affected clinics" }
+          {
+            "id": "a",
+            "text": "Trigger when weekly logins fall below 80%; action is reminder emails and manager follow-up"
+          },
+          {
+            "id": "b",
+            "text": "Trigger when quarterly satisfaction falls below 4 out of 5; action is another training session"
+          },
+          {
+            "id": "c",
+            "text": "Trigger at annual budget review; action is continue rollout if spending is within plan"
+          },
+          {
+            "id": "d",
+            "text": "Trigger when verification burden exceeds 6 minutes per summary, shadow-tool use exceeds 10%, or accessibility barriers persist for two weeks; action is the support owner pausing expansion and co-designing a fix with affected clinics"
+          }
         ],
-        "correctOptionIds": ["d"]
+        "correctOptionIds": [
+          "d"
+        ]
       }
     ]
   },
   "sources": [
     {
       "id": "S3",
-      "title": "Peter Checkland, *Systems Thinking, Systems Practice* (Wiley, 1981; 1999 edition with soft systems methodology)"
+      "title": "Peter Checkland, Systems Thinking, Systems Practice (Wiley, 1981; 1999 edition with soft systems methodology)"
     },
     {
       "id": "S2",
-      "title": "Peter M. Senge, *The Fifth Discipline: The Art and Practice of the Learning Organization* (rev. ed., Doubleday, 2006)"
+      "title": "Peter M. Senge, The Fifth Discipline: The Art and Practice of the Learning Organization (rev. ed., Doubleday, 2006)"
     },
     {
       "id": "S19",
-      "title": "John P. Kotter, *Leading Change* (Harvard Business Review Press; edition varies)"
+      "title": "John P. Kotter, Leading Change (Harvard Business Review Press; edition varies)"
     },
     {
       "id": "S17",
-      "title": "Eric L. Trist and Kenneth W. Bamforth, “Some Social and Psychological Consequences of the Longwall Method of Coal-Getting,” *Human Relations* 4(1) (1951)"
+      "title": "Eric L. Trist and Kenneth W. Bamforth, “Some Social and Psychological Consequences of the Longwall Method of Coal-Getting,” Human Relations 4(1) (1951)"
     }
   ],
   "evidenceOptions": {
     "business": "Adoption impact assessment, policy and change plan, operating-model charter, and correction-trigger register.",
     "technical": "Rollout and dependency plan with identity, permissions, integration, accessibility, support, telemetry, and workaround monitoring."
   },
-  "casePacks": ["northstar", "aster", "meridian"]
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-401-22-Q1"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-401-22-Q4"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-401-22-Q9"
+      ]
+    }
+  ]
 }

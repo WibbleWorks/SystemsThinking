@@ -6,11 +6,13 @@
   "subtitle": "Decide capability ownership using strategic value, whole-life economics, reversibility, and exit readiness",
   "estimatedMinutes": 45,
   "difficulty": "expert",
-  "prerequisites": ["ST-401-23"],
+  "prerequisites": [
+    "ST-401-23"
+  ],
   "outcomes": [
     "Evaluate build, buy, partner, and sunset choices using strategic value, economics, risk, and reversibility.",
     "Assess dependencies, concentration, lock-in, and exit requirements.",
-    "Produce a decision record with an owner and review or exit trigger."
+    "Produce a decision record with an owner and review/exit trigger."
   ],
   "concepts": [
     "build, buy, partner, and sunset",
@@ -119,11 +121,11 @@
           "prompt": "Which portfolio choice and rationale best fits document assembly?",
           "options": [
             "Build internally because every component should be controlled, regardless of whole-life cost or differentiation.",
-            "Buy a configurable commodity capability with portable data and exit terms: document assembly is common, switching is manageable, and illustrative whole-life buy cost (310) is lower than build (395).",
+            "Buy a configurable commodity capability with portable data and exit terms: document assembly is common, switching is manageable, and illustrative whole-life buy cost calculated from the stated inputs is lower than building internally.",
             "Partner for document assembly with no exit plan or data portability terms because integration is convenient.",
             "Sunset document assembly immediately because it is not differentiating."
           ],
-          "expected": "Buy a configurable commodity capability with portable data and exit terms: document assembly is common, switching is manageable, and illustrative whole-life buy cost (310) is lower than build (395).",
+          "expected": "Buy a configurable commodity capability with portable data and exit terms: document assembly is common, switching is manageable, and illustrative whole-life buy cost calculated from the stated inputs is lower than building internally.",
           "feedback": "Building everything ignores differentiation and cost; unmanaged partnering creates lock-in; sunsetting a needed capability strands the service.",
           "explanation": "Buying fit here because the capability is common, switching can be made manageable with portability and exit terms, and whole-life economics favour buy under the stated illustrative assumptions."
         },
@@ -231,12 +233,26 @@
         "difficulty": "easy",
         "concept": "portfolio options",
         "options": [
-          { "id": "a", "text": "Build means leasing a tool, buy means writing custom code, partner means retiring a service, and sunset means running a pilot" },
-          { "id": "b", "text": "Build means outsourcing operations, buy means using open source, partner means hiring internally, and sunset means expansion" },
-          { "id": "c", "text": "Build develops capability internally; buy purchases ready capability; partner shares delivery with explicit governance; sunset withdraws capability with migration and continuity for affected users" },
-          { "id": "d", "text": "All four terms describe procurement paperwork and differ only in contract length" }
+          {
+            "id": "a",
+            "text": "Build means leasing a tool, buy means writing custom code, partner means retiring a service, and sunset means running a pilot"
+          },
+          {
+            "id": "b",
+            "text": "Build means outsourcing operations, buy means using open source, partner means hiring internally, and sunset means expansion"
+          },
+          {
+            "id": "c",
+            "text": "Build develops capability internally; buy purchases ready capability; partner shares delivery with explicit governance; sunset withdraws capability with migration and continuity for affected users"
+          },
+          {
+            "id": "d",
+            "text": "All four terms describe procurement paperwork and differ only in contract length"
+          }
         ],
-        "correctOptionIds": ["c"]
+        "correctOptionIds": [
+          "c"
+        ]
       },
       {
         "id": "ST-401-24-Q2",
@@ -247,12 +263,26 @@
         "difficulty": "easy",
         "concept": "whole-life cost",
         "options": [
-          { "id": "a", "text": "Whole-life cost is the purchase price plus a fixed contingency percentage" },
-          { "id": "b", "text": "Whole-life cost considers only annual licence fees and ignores integration and exit" },
-          { "id": "c", "text": "Whole-life cost and purchase price are the same when a vendor offers a discount" },
-          { "id": "d", "text": "Purchase price covers only initial acquisition; whole-life cost also includes integration, migration, support, operations, change, risk, and exit over the horizon" }
+          {
+            "id": "a",
+            "text": "Whole-life cost is the purchase price plus a fixed contingency percentage"
+          },
+          {
+            "id": "b",
+            "text": "Whole-life cost considers only annual licence fees and ignores integration and exit"
+          },
+          {
+            "id": "c",
+            "text": "Whole-life cost and purchase price are the same when a vendor offers a discount"
+          },
+          {
+            "id": "d",
+            "text": "Purchase price covers only initial acquisition; whole-life cost also includes integration, migration, support, operations, change, risk, and exit over the horizon"
+          }
         ],
-        "correctOptionIds": ["d"]
+        "correctOptionIds": [
+          "d"
+        ]
       },
       {
         "id": "ST-401-24-Q3",
@@ -263,12 +293,26 @@
         "difficulty": "medium",
         "concept": "portfolio choice justification",
         "options": [
-          { "id": "a", "text": "Build internally to keep full control, regardless of differentiation or whole-life cost" },
-          { "id": "b", "text": "Buy the configurable capability with portable data, documented interfaces, and exit terms, and record the whole-life economic rationale" },
-          { "id": "c", "text": "Partner without exit or portability terms because partnership is always more flexible" },
-          { "id": "d", "text": "Sunset document assembly because it is not a differentiating capability" }
+          {
+            "id": "a",
+            "text": "Build internally to keep full control, regardless of differentiation or whole-life cost"
+          },
+          {
+            "id": "b",
+            "text": "Buy the configurable capability with portable data, documented interfaces, and exit terms, and record the whole-life economic rationale"
+          },
+          {
+            "id": "c",
+            "text": "Partner without exit or portability terms because partnership is always more flexible"
+          },
+          {
+            "id": "d",
+            "text": "Sunset document assembly because it is not a differentiating capability"
+          }
         ],
-        "correctOptionIds": ["b"]
+        "correctOptionIds": [
+          "b"
+        ]
       },
       {
         "id": "ST-401-24-Q4",
@@ -279,12 +323,26 @@
         "difficulty": "medium",
         "concept": "lock-in identification",
         "options": [
-          { "id": "a", "text": "Data export is available only in a proprietary format, interfaces are bespoke, exit fees are high, and no transition assistance is offered" },
-          { "id": "b", "text": "The provider publishes documented interfaces and supports metadata export" },
-          { "id": "c", "text": "The decision record names an accountable owner and a review date" },
-          { "id": "d", "text": "The contract includes a tested exit plan and transition assistance" }
+          {
+            "id": "a",
+            "text": "Data export is available only in a proprietary format, interfaces are bespoke, exit fees are high, and no transition assistance is offered"
+          },
+          {
+            "id": "b",
+            "text": "The provider publishes documented interfaces and supports metadata export"
+          },
+          {
+            "id": "c",
+            "text": "The decision record names an accountable owner and a review date"
+          },
+          {
+            "id": "d",
+            "text": "The contract includes a tested exit plan and transition assistance"
+          }
         ],
-        "correctOptionIds": ["a"]
+        "correctOptionIds": [
+          "a"
+        ]
       },
       {
         "id": "ST-401-24-Q5",
@@ -295,12 +353,26 @@
         "difficulty": "medium",
         "concept": "exit trigger design",
         "options": [
-          { "id": "a", "text": "Review the partnership annually if someone remembers, with no threshold or action" },
-          { "id": "b", "text": "Trigger only when a customer complains publicly, with no continuity owner" },
-          { "id": "c", "text": "Trigger when the partner misses two consecutive service or recovery reviews or proposes terms beyond the agreed cost or risk thresholds; the named owner activates the continuity plan, verifies portable data export, and decides to remediate or transition" },
-          { "id": "d", "text": "Trigger when the partner’s purchase price rises at all, and immediately stop the service without migration" }
+          {
+            "id": "a",
+            "text": "Review the partnership annually if someone remembers, with no threshold or action"
+          },
+          {
+            "id": "b",
+            "text": "Trigger only when a customer complains publicly, with no continuity owner"
+          },
+          {
+            "id": "c",
+            "text": "Trigger when the partner misses two consecutive service or recovery reviews or proposes terms beyond the agreed cost or risk thresholds; the named owner activates the continuity plan, verifies portable data export, and decides to remediate or transition"
+          },
+          {
+            "id": "d",
+            "text": "Trigger when the partner’s purchase price rises at all, and immediately stop the service without migration"
+          }
         ],
-        "correctOptionIds": ["c"]
+        "correctOptionIds": [
+          "c"
+        ]
       },
       {
         "id": "ST-401-24-Q6",
@@ -311,12 +383,26 @@
         "difficulty": "hard",
         "concept": "control and reversibility trade-off",
         "options": [
-          { "id": "a", "text": "Build always gives both maximum control and maximum reversibility" },
-          { "id": "b", "text": "Buy always has the least lock-in because someone else operates the service" },
-          { "id": "c", "text": "Reversibility depends only on the purchase price of the alternative" },
-          { "id": "d", "text": "Build can increase control but commits capital and operating capability; buy or partner may be faster but reduce control, and reversibility depends on portability, exit terms, and concentration rather than contract type alone" }
+          {
+            "id": "a",
+            "text": "Build always gives both maximum control and maximum reversibility"
+          },
+          {
+            "id": "b",
+            "text": "Buy always has the least lock-in because someone else operates the service"
+          },
+          {
+            "id": "c",
+            "text": "Reversibility depends only on the purchase price of the alternative"
+          },
+          {
+            "id": "d",
+            "text": "Build can increase control but commits capital and operating capability; buy or partner may be faster but reduce control, and reversibility depends on portability, exit terms, and concentration rather than contract type alone"
+          }
         ],
-        "correctOptionIds": ["d"]
+        "correctOptionIds": [
+          "d"
+        ]
       },
       {
         "id": "ST-401-24-Q7",
@@ -327,12 +413,26 @@
         "difficulty": "medium",
         "concept": "weighted-score false precision",
         "options": [
-          { "id": "a", "text": "Sound whole-life comparison because the score uses two decimal places" },
-          { "id": "b", "text": "Weighted-score false precision that hides arbitrary weights and an ignored lock-in trade-off; surface assumptions, test sensitivity, and record the real judgement and reversal evidence" },
-          { "id": "c", "text": "A data-quality check that proves build is safer because it scored higher" },
-          { "id": "d", "text": "A valid exit trigger because the score was reviewed" }
+          {
+            "id": "a",
+            "text": "Sound whole-life comparison because the score uses two decimal places"
+          },
+          {
+            "id": "b",
+            "text": "Weighted-score false precision that hides arbitrary weights and an ignored lock-in trade-off; surface assumptions, test sensitivity, and record the real judgement and reversal evidence"
+          },
+          {
+            "id": "c",
+            "text": "A data-quality check that proves build is safer because it scored higher"
+          },
+          {
+            "id": "d",
+            "text": "A valid exit trigger because the score was reviewed"
+          }
         ],
-        "correctOptionIds": ["b"]
+        "correctOptionIds": [
+          "b"
+        ]
       },
       {
         "id": "ST-401-24-Q8",
@@ -343,12 +443,27 @@
         "difficulty": "medium",
         "concept": "portfolio artifact critique",
         "options": [
-          { "id": "a", "text": "The legacy archive shutdown has no migration or continuity owner for customers who still retrieve records" },
-          { "id": "b", "text": "The document assembly decision names an accountable owner and a review date" },
-          { "id": "c", "text": "The single-provider document-exchange dependency has no exit plan, portability terms, or concentration mitigation" },
-          { "id": "d", "text": "The document assembly choice is buy rather than build" }
+          {
+            "id": "a",
+            "text": "The legacy archive shutdown has no migration or continuity owner for customers who still retrieve records"
+          },
+          {
+            "id": "b",
+            "text": "The document assembly decision names an accountable owner and a review date"
+          },
+          {
+            "id": "c",
+            "text": "The single-provider document-exchange dependency has no exit plan, portability terms, or concentration mitigation"
+          },
+          {
+            "id": "d",
+            "text": "The document assembly choice is buy rather than build"
+          }
         ],
-        "correctOptionIds": ["a", "c"]
+        "correctOptionIds": [
+          "a",
+          "c"
+        ]
       },
       {
         "id": "ST-401-24-Q9",
@@ -359,12 +474,26 @@
         "difficulty": "hard",
         "concept": "defending partner or sunset choice",
         "options": [
-          { "id": "a", "text": "Activate the continuity and exit plan: the named owner verifies portable data export, protects customer access, decides to remediate or transition, and records the trigger, evidence, and updated decision" },
-          { "id": "b", "text": "Ignore the trigger because the partner is convenient and the integration already works" },
-          { "id": "c", "text": "Shut the service off immediately with no migration, communication, or continuity for users" },
-          { "id": "d", "text": "Promise customers a seamless transition without testing portability or assigning an owner" }
+          {
+            "id": "a",
+            "text": "Activate the continuity and exit plan: the named owner verifies portable data export, protects customer access, decides to remediate or transition, and records the trigger, evidence, and updated decision"
+          },
+          {
+            "id": "b",
+            "text": "Ignore the trigger because the partner is convenient and the integration already works"
+          },
+          {
+            "id": "c",
+            "text": "Shut the service off immediately with no migration, communication, or continuity for users"
+          },
+          {
+            "id": "d",
+            "text": "Promise customers a seamless transition without testing portability or assigning an owner"
+          }
         ],
-        "correctOptionIds": ["a"]
+        "correctOptionIds": [
+          "a"
+        ]
       }
     ]
   },
@@ -375,16 +504,41 @@
     },
     {
       "id": "S6",
-      "title": "Richard P. Rumelt, *Good Strategy Bad Strategy: The Difference and Why It Matters* (Crown Business, 2011)"
+      "title": "Richard P. Rumelt, Good Strategy Bad Strategy: The Difference and Why It Matters (Crown Business, 2011)"
     },
     {
       "id": "S16",
-      "title": "Joseph Farrell and Garth Saloner, “Standardization, Compatibility, and Innovation,” *RAND Journal of Economics* 16(1) (1985)"
+      "title": "Joseph Farrell and Garth Saloner, “Standardization, Compatibility, and Innovation,” RAND Journal of Economics 16(1) (1985)"
     }
   ],
   "evidenceOptions": {
     "business": "Portfolio investment brief with whole-life economics, stakeholder and stranded-user impact, and decision record with owner and triggers.",
     "technical": "Architecture decision record with dependencies, interoperability, security, data portability, exit test, and continuity analysis."
   },
-  "casePacks": ["northstar", "aster", "meridian"]
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-401-24-Q6"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-401-24-Q4"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-401-24-Q8"
+      ]
+    }
+  ]
 }

@@ -588,5 +588,32 @@
     "northstar",
     "aster",
     "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-301-14-Q3"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-301-14-Q5"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-301-14-Q6"
+      ]
+    },
+    {
+      "outcomeIndex": 4,
+      "questionIds": [
+        "ST-301-14-Q8"
+      ]
+    }
   ]
 }

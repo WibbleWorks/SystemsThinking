@@ -6,7 +6,9 @@
   "subtitle": "Turn systemic questions into proportionate, auditable evidence plans",
   "estimatedMinutes": 40,
   "difficulty": "PhD research",
-  "prerequisites": ["ST-401-24"],
+  "prerequisites": [
+    "ST-401-24"
+  ],
   "outcomes": [
     "Formulate an answerable systems-inquiry question with construct, boundary, and intended decision.",
     "Design a proportionate mixed-method evidence plan with triangulation and disconfirming evidence.",
@@ -193,12 +195,26 @@
         "cognitiveLevel": "recall",
         "question": "Which option best defines construct and triangulation in systems inquiry?",
         "options": [
-          { "id": "a", "text": "Construct: a measurable idea that changes over time; triangulation: checking one source twice to confirm its consistency." },
-          { "id": "b", "text": "Construct: the idea being measured; triangulation: combining multiple sources and methods to test a claim." },
-          { "id": "c", "text": "Construct: a causal loop; triangulation: ranking evidence from most to least quantitative." },
-          { "id": "d", "text": "Construct: the project boundary; triangulation: adding more data to the same source." }
+          {
+            "id": "a",
+            "text": "Construct: a measurable idea that changes over time; triangulation: checking one source twice to confirm its consistency."
+          },
+          {
+            "id": "b",
+            "text": "Construct: the idea being measured; triangulation: combining multiple sources and methods to test a claim."
+          },
+          {
+            "id": "c",
+            "text": "Construct: a causal loop; triangulation: ranking evidence from most to least quantitative."
+          },
+          {
+            "id": "d",
+            "text": "Construct: the project boundary; triangulation: adding more data to the same source."
+          }
         ],
-        "correctOptionIds": ["b"],
+        "correctOptionIds": [
+          "b"
+        ],
         "explanation": "A construct is the concept or outcome being measured, made observable through a definition. Triangulation combines multiple sources, methods, or perspectives to test whether a claim holds beyond one measurement route; repeating one source or ranking methods by type is not triangulation.",
         "difficulty": "foundational",
         "concept": "constructs and triangulation"
@@ -209,12 +225,26 @@
         "cognitiveLevel": "recall",
         "question": "Two studies agree, but one analyses 50,000 records from a convenience sample while the other compares 12 matched cases with timestamps, observation, and negative cases. What best explains why data volume alone does not settle evidence strength?",
         "options": [
-          { "id": "a", "text": "Large datasets eliminate sampling bias whenever the analysis is automated and consistent across regions." },
-          { "id": "b", "text": "More records always produce stronger causal claims than matched case comparisons with timestamps." },
-          { "id": "c", "text": "Evidence strength depends on construct validity, sampling, comparison, provenance, and fit to the question, not volume alone." },
-          { "id": "d", "text": "Small qualitative studies are always stronger because observation captures meaning that records miss entirely." }
+          {
+            "id": "a",
+            "text": "Large datasets eliminate sampling bias whenever the analysis is automated and consistent across regions."
+          },
+          {
+            "id": "b",
+            "text": "More records always produce stronger causal claims than matched case comparisons with timestamps."
+          },
+          {
+            "id": "c",
+            "text": "Evidence strength depends on construct validity, sampling, comparison, provenance, and fit to the question, not volume alone."
+          },
+          {
+            "id": "d",
+            "text": "Small qualitative studies are always stronger because observation captures meaning that records miss entirely."
+          }
         ],
-        "correctOptionIds": ["c"],
+        "correctOptionIds": [
+          "c"
+        ],
         "explanation": "Volume cannot repair a biased sampling frame or a mismatched construct. Evidence strength depends on how well the design measures the construct, compares against a baseline, handles provenance and confounding, and tests alternatives. Small qualitative work is not automatically stronger either.",
         "difficulty": "foundational",
         "concept": "evidence strength and data volume"
@@ -225,12 +255,26 @@
         "cognitiveLevel": "application",
         "question": "Aster wants to know whether a follow-up assistant reduces coordination time without increasing verification work. Which method mix is most proportionate?",
         "options": [
-          { "id": "a", "text": "A single staff satisfaction survey after the pilot that asks staff to rate time saved and confidence in the assistant." },
-          { "id": "b", "text": "Matched baseline timestamps, observation of verification work, and staff and patient interviews." },
-          { "id": "c", "text": "A vendor case study and a scripted product demonstration." },
-          { "id": "d", "text": "Interviews with clinic managers about perceived savings only." }
+          {
+            "id": "a",
+            "text": "A single staff satisfaction survey after the pilot that asks staff to rate time saved and confidence in the assistant."
+          },
+          {
+            "id": "b",
+            "text": "Matched baseline timestamps, observation of verification work, and staff and patient interviews."
+          },
+          {
+            "id": "c",
+            "text": "A vendor case study and a scripted product demonstration."
+          },
+          {
+            "id": "d",
+            "text": "Interviews with clinic managers about perceived savings only."
+          }
         ],
-        "correctOptionIds": ["b"],
+        "correctOptionIds": [
+          "b"
+        ],
         "explanation": "The question asks about both time and verification work, so timestamps plus observation measure the work while interviews test meaning and include affected perspectives. Satisfaction surveys, demonstrations, or manager perceptions alone cannot answer the full question.",
         "difficulty": "intermediate",
         "concept": "method selection"
@@ -241,12 +285,26 @@
         "cognitiveLevel": "application",
         "question": "Which design is the strongest disconfirming check for a claim that the assistant saves coordination time?",
         "options": [
-          { "id": "a", "text": "Ask the pilot team to identify cases where it saved the most time." },
-          { "id": "b", "text": "Survey only staff who volunteered to use the assistant." },
-          { "id": "c", "text": "Remove another clinic's data because it differs from the first clinic." },
-          { "id": "d", "text": "Pre-specify a sample of slow or failed cases and test whether timestamps and observation confirm the claimed saving." }
+          {
+            "id": "a",
+            "text": "Ask the pilot team to identify cases where it saved the most time."
+          },
+          {
+            "id": "b",
+            "text": "Survey only staff who volunteered to use the assistant."
+          },
+          {
+            "id": "c",
+            "text": "Remove another clinic's data because it differs from the first clinic."
+          },
+          {
+            "id": "d",
+            "text": "Pre-specify a sample of slow or failed cases and test whether timestamps and observation confirm the claimed saving."
+          }
         ],
-        "correctOptionIds": ["d"],
+        "correctOptionIds": [
+          "d"
+        ],
         "explanation": "A disconfirming check looks for cases most likely to challenge the claim before the result is known. Sampling slow or failed cases and checking them against independent observations tests whether the saving holds outside favourable examples, unlike selecting supporters or excluding conflicting sites.",
         "difficulty": "intermediate",
         "concept": "disconfirming evidence design"
@@ -257,12 +315,26 @@
         "cognitiveLevel": "application",
         "question": "A pilot evaluation invites only staff volunteers, uses a vendor-run survey, and omits patients, carers, and community partners. Which sampling bias is most direct?",
         "options": [
-          { "id": "a", "text": "Selecting motivated insiders while omitting affected non-users whose experience could reverse the conclusion." },
-          { "id": "b", "text": "Using timestamps instead of self-report whenever staff are comfortable with the dashboard and the pilot period is long enough." },
-          { "id": "c", "text": "Measuring outcomes over a short period." },
-          { "id": "d", "text": "Reporting a confidence interval for the estimate." }
+          {
+            "id": "a",
+            "text": "Selecting motivated insiders while omitting affected non-users whose experience could reverse the conclusion."
+          },
+          {
+            "id": "b",
+            "text": "Using timestamps instead of self-report whenever staff are comfortable with the dashboard and the pilot period is long enough."
+          },
+          {
+            "id": "c",
+            "text": "Measuring outcomes over a short period."
+          },
+          {
+            "id": "d",
+            "text": "Reporting a confidence interval for the estimate."
+          }
         ],
-        "correctOptionIds": ["a"],
+        "correctOptionIds": [
+          "a"
+        ],
         "explanation": "The direct bias is the sampling frame: motivated volunteers and insiders are included while affected non-users are excluded. Measurement method, duration, and interval reporting are separate design choices and do not describe who was selected.",
         "difficulty": "intermediate",
         "concept": "sampling bias"
@@ -273,12 +345,26 @@
         "cognitiveLevel": "analysis",
         "question": "Clinic A reports 35 minutes saved per shift from staff self-report; Clinic B finds a 24-minute task saving offset by 17 minutes of verification work using timestamps and observation. What is the most defensible reconciliation?",
         "options": [
-          { "id": "a", "text": "Clinic B is wrong because timestamps cannot measure coordination time." },
-          { "id": "b", "text": "Both results prove the assistant saves about 30 minutes per shift." },
-          { "id": "c", "text": "The conflict is probably noise, so more self-report data will settle it." },
-          { "id": "d", "text": "The studies likely measure different constructs and work boundaries: self-report misses verification and rework, so the net effect depends on what is counted and how." }
+          {
+            "id": "a",
+            "text": "Clinic B is wrong because timestamps cannot measure coordination time."
+          },
+          {
+            "id": "b",
+            "text": "Both results prove the assistant saves about 30 minutes per shift."
+          },
+          {
+            "id": "c",
+            "text": "The conflict is probably noise, so more self-report data will settle it."
+          },
+          {
+            "id": "d",
+            "text": "The studies likely measure different constructs and work boundaries: self-report misses verification and rework, so the net effect depends on what is counted and how."
+          }
         ],
-        "correctOptionIds": ["d"],
+        "correctOptionIds": [
+          "d"
+        ],
         "explanation": "The findings can both be valid for different constructs and boundaries. Self-report captures perceived task time, while timestamps plus observation include verification work and give a 7-minute net change. Averaging or dismissing one study would ignore the measurement difference.",
         "difficulty": "advanced",
         "concept": "reconciling conflicting evidence"
@@ -289,12 +375,26 @@
         "cognitiveLevel": "failure",
         "question": "Which statement is a causal overclaim or vendor-bias failure?",
         "options": [
-          { "id": "a", "text": "A controlled comparison with matched baselines suggests the assistant may reduce task time under observed conditions." },
-          { "id": "b", "text": "The vendor's pilot summary reports improved satisfaction and concludes the assistant will reduce network costs by 20% for all clinics." },
-          { "id": "c", "text": "Timestamps show shorter task time, while observation reveals additional verification work." },
-          { "id": "d", "text": "A bounded claim notes that results may not generalise beyond the pilot clinics." }
+          {
+            "id": "a",
+            "text": "A controlled comparison with matched baselines suggests the assistant may reduce task time under observed conditions."
+          },
+          {
+            "id": "b",
+            "text": "The vendor's pilot summary reports improved satisfaction and concludes the assistant will reduce network costs by 20% for all clinics."
+          },
+          {
+            "id": "c",
+            "text": "Timestamps show shorter task time, while observation reveals additional verification work."
+          },
+          {
+            "id": "d",
+            "text": "A bounded claim notes that results may not generalise beyond the pilot clinics."
+          }
         ],
-        "correctOptionIds": ["b"],
+        "correctOptionIds": [
+          "b"
+        ],
         "explanation": "The vendor summary generalises a satisfaction result into a network-wide cost claim without a comparison, full cost measure, or sampling basis, and the vendor has an interest in the result. The other options are bounded or report specific observations.",
         "difficulty": "intermediate",
         "concept": "causal overclaim and vendor bias"
@@ -305,12 +405,26 @@
         "cognitiveLevel": "artifact",
         "question": "A study plan lists interview quotes and timestamps but never states who collected the data, permissions and consent for observation, how missing records are handled, or analysis rules. Which critique is most accurate?",
         "options": [
-          { "id": "a", "text": "The plan is complete because it uses both interview quotes and timestamps." },
-          { "id": "b", "text": "The only problem is that the sample is too small for a correlation." },
-          { "id": "c", "text": "Missing provenance, permissions, and analysis rules make the evidence hard to verify and potentially improper, regardless of data volume." },
-          { "id": "d", "text": "Qualitative quotes make timestamps unnecessary, so analysis rules can be omitted." }
+          {
+            "id": "a",
+            "text": "The plan is complete because it uses both interview quotes and timestamps."
+          },
+          {
+            "id": "b",
+            "text": "The only problem is that the sample is too small for a correlation."
+          },
+          {
+            "id": "c",
+            "text": "Missing provenance, permissions, and analysis rules make the evidence hard to verify and potentially improper, regardless of data volume."
+          },
+          {
+            "id": "d",
+            "text": "Qualitative quotes make timestamps unnecessary, so analysis rules can be omitted."
+          }
         ],
-        "correctOptionIds": ["c"],
+        "correctOptionIds": [
+          "c"
+        ],
         "explanation": "A plan without provenance, ethics and permissions, missing-data handling, and analysis rules is not auditable or reproducible, and may collect data improperly. Having two data sources does not repair those gaps, and the critique is not primarily about sample size.",
         "difficulty": "advanced",
         "concept": "provenance and research ethics"
@@ -322,10 +436,22 @@
         "question": "Defend an evidence plan for the claim that the Aster follow-up assistant reduces coordination time. State the inquiry question and construct, methods and sampling, provenance and ethics, disconfirming evidence, and claim limits, and explain how you would revise the plan if Clinic B's findings held.",
         "modelAnswer": "The inquiry question is whether the assistant reduces coordination time per completed follow-up, counting task time plus verification and rework, without reducing safety, for staff and affected patient groups at the pilot clinics. Coordination time is defined as elapsed work recorded by matched timestamp and observation logs, with interviews used to check meaning. The plan uses a matched pre/post baseline, timestamp traces, structured observation of verification work, and interviews with staff and a sample of patients and community partners; sampling includes reluctant adopters and non-users as well as volunteers. Provenance records who collected each source, when, under what permissions and consent, how missing records are handled, and the pre-specified analysis rules; vendor-collected data are treated as interested evidence and independently checked. Disconfirming evidence includes slow or failed follow-ups, cases where rework exceeds task savings, and groups whose experience differs from the volunteer sample. Claims are bounded to the clinics and period studied, and any network-wide claim waits for broader sampling. If Clinic B's findings held, I would narrow the claim from coordination time saved to task time saved offset by verification work, revise the intervention to reduce rework, and report the net bounded result rather than the 35-minute self-report figure.",
         "rubric": [
-          { "criterion": "States an answerable inquiry question with an explicit construct, boundary, and intended decision.", "points": 2 },
-          { "criterion": "Justifies a proportionate mixed-method design and sampling that includes affected groups and plausible disconfirmation.", "points": 2 },
-          { "criterion": "Addresses provenance, permissions and ethics, missingness, and reproducibility or analysis rules.", "points": 2 },
-          { "criterion": "Explains claim limits and how Clinic B's findings would revise the plan and conclusions.", "points": 2 }
+          {
+            "criterion": "States an answerable inquiry question with an explicit construct, boundary, and intended decision.",
+            "points": 2
+          },
+          {
+            "criterion": "Justifies a proportionate mixed-method design and sampling that includes affected groups and plausible disconfirmation.",
+            "points": 2
+          },
+          {
+            "criterion": "Addresses provenance, permissions and ethics, missingness, and reproducibility or analysis rules.",
+            "points": 2
+          },
+          {
+            "criterion": "Explains claim limits and how Clinic B's findings would revise the plan and conclusions.",
+            "points": 2
+          }
         ],
         "explanation": "A strong answer does not defend a single survey or average the studies. It makes the construct and boundary explicit, uses triangulation and negative cases, documents provenance and ethics, and states a revision trigger and bounded claim.",
         "difficulty": "advanced",
@@ -334,9 +460,45 @@
     ]
   },
   "sources": [
-    { "id": "S3", "title": "Peter Checkland, *Systems Thinking, Systems Practice* (Wiley, 1981; 1999 edition with soft systems methodology)" },
-    { "id": "S4", "title": "John D. Sterman, *Business Dynamics: Systems Thinking and Modeling for a Complex World* (Irwin/McGraw-Hill, 2000)" },
-    { "id": "S11", "title": "John W. Creswell and Vicki L. Plano Clark, *Designing and Conducting Mixed Methods Research* (SAGE; edition varies)" }
+    {
+      "id": "S3",
+      "title": "Peter Checkland, Systems Thinking, Systems Practice (Wiley, 1981; 1999 edition with soft systems methodology)"
+    },
+    {
+      "id": "S4",
+      "title": "John D. Sterman, Business Dynamics: Systems Thinking and Modeling for a Complex World (Irwin/McGraw-Hill, 2000)"
+    },
+    {
+      "id": "S11",
+      "title": "John W. Creswell and Vicki L. Plano Clark, Designing and Conducting Mixed Methods Research (SAGE; edition varies)"
+    }
   ],
-  "casePacks": ["northstar", "aster", "meridian"]
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [
+    "401"
+  ],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-PHD-25-Q9"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-PHD-25-Q9"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-PHD-25-Q2"
+      ]
+    }
+  ]
 }

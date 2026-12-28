@@ -38,6 +38,10 @@
     {
       "heading": "Evidence, limitations, and counter-position",
       "body": "<p>A positioning claim is only as strong as its proof. Link each claim to observable evidence such as outcome data, reliability measures, integration evidence, switching experience, or buyer research. State one limitation or counter-position so the claim can be challenged and improved.</p><p>Technical novelty, an internal feature list, or one friendly testimonial does not establish a durable position. Technical claims can also be mistaken for customer value: buyers may care about fewer missed promises or consistent resolution, not the architecture behind it. Avoid category-washing, unsupported superiority, ignoring non-consumption, and excluding affected user segments.</p>"
+    },
+    {
+      "heading": "Using Wardley evidence in positioning",
+      "body": "<p>A positioning claim should trace back to the user-anchored Wardley Map from Lesson 14: visibility and evolution evidence show which capabilities are common, which remain differentiated, and where real alternatives or substitution pressure sit. The map does not choose the category for you; it tests whether claimed differentiation is supported by component evidence rather than marketing language.</p>"
     }
   ],
   "workedExample": {
@@ -514,5 +518,26 @@
     "northstar",
     "aster",
     "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-301-15-Q1"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-301-15-Q5"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-301-15-Q6"
+      ]
+    }
   ]
 }

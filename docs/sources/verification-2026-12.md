@@ -25,4 +25,4 @@ The following remain open and are not claimed complete:
 5. Independent expert review of Wardley/dynamics integrity, negative-outcome effectiveness, economic reasoning, and capstone calibration (G5–G8).
 6. Revalidation of any fast-moving vendor, market, price, standards, or regulatory claim before it is added; current exclusions remain in force.
 
-No current vendor pricing, limit, API, charging, or market-share claim is made in the course.
+No current vendor pricing, product limit, API, licensing/charging-term, or market-share claim is made in the course.

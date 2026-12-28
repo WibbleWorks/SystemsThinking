@@ -21,17 +21,18 @@ export const NANO_REQUIREMENTS = Object.freeze([
   "Simulation/model critique identifies stocks, flows, delays, sensitivity, validation limits, and non-forecast status.",
   "Externality and anticipatory-governance analysis names affected parties, remedy, stop conditions, and residual risk.",
   "Standards/platform analysis includes winners, losers, portability, and a non-commodity counter-scenario.",
+  "Source-quality, provenance, and claim limitations are assessed.",
 ]);
 const NANO_PROJECT_REFERENCES = Object.freeze({
   101: Object.freeze({
     anchorLesson: "ST-101-06",
-    artifacts: Object.freeze(['systemProblemBrief', 'eventPatternStructureTable', 'boundaryPerspectiveRegister', 'stockFlowFeedbackSketch', 'systemicProblemStatement', 'evidenceGapRegister']),
-    checklist: Object.freeze(['purposeBeneficiaries', 'eventPatternStructure', 'twoBoundaries', 'stockFlowFeedback', 'classification', 'openProblem', 'evidenceGaps']),
+    artifacts: Object.freeze(['systemProblemBrief', 'eventPatternStructureTable', 'boundaryPerspectiveRegister', 'stockFlowFeedbackSketch', 'systemicProblemStatement', 'evidenceGapRegister', 'tenFieldCaseCanvas']),
+    checklist: Object.freeze(['purposeBeneficiaries', 'eventPatternStructure', 'twoBoundaries', 'stockFlowFeedback', 'classification', 'openProblem', 'evidenceGaps', 'crossReference']),
   }),
   201: Object.freeze({
     anchorLesson: "ST-201-12",
     artifacts: Object.freeze(['evidenceLinkedCld', 'archetypeLeverageNote', 'richPictureDissentLog', 'connectedRequirementsTrace', 'optionCardSet', 'optionComparisonRationale']),
-    checklist: Object.freeze(['cldEvidence', 'archetypeLeverage', 'richPictureDissent', 'connectedTrace', 'threeGenuineOptions', 'cardCoherence']),
+    checklist: Object.freeze(['cldEvidence', 'archetypeLeverage', 'richPictureDissent', 'connectedTrace', 'threeGenuineOptions', 'cardCoherence', 'negativeOutcomeVisible']),
   }),
   301: Object.freeze({
     anchorLesson: "ST-301-18",
@@ -45,8 +46,8 @@ const NANO_PROJECT_REFERENCES = Object.freeze({
   }),
   PhD: Object.freeze({
     anchorLesson: "ST-PHD-28",
-    artifacts: Object.freeze(['inquiryQuestionEvidencePlan', 'modelValidationNote', 'externalityGovernanceAnalysis', 'standardsPlatformCounterScenario']),
-    checklist: Object.freeze(['inquiryQuestionEvidencePlan', 'modelValidationCritique', 'externalityGovernance', 'standardsPlatformCounterScenario']),
+    artifacts: Object.freeze(['inquiryQuestionEvidencePlan', 'modelValidationNote', 'externalityGovernanceAnalysis', 'standardsPlatformCounterScenario', 'sourceQualityAssessment']),
+    checklist: Object.freeze(['inquiryQuestionEvidencePlan', 'modelValidationCritique', 'externalityGovernance', 'standardsPlatformCounterScenario', 'sourceQualityAssessment']),
   }),
 });
 const MAX_ATTEMPTS = 50;
@@ -140,6 +141,14 @@ function assertChronology(timestamp, prerequisiteTimestamp, label, prerequisite)
 function assertPrerequisiteChronology(timestamp, lesson, progress, label) {
   for (const prerequisite of lesson.prerequisites ?? []) {
     assertChronology(timestamp, completionTimestamp(progress, prerequisite), label, prerequisite);
+  }
+}
+
+function assertArtifactChronology(timestamp, lesson, progress, label) {
+  for (const projectId of lesson.artifactPrerequisites ?? []) {
+    const evidence = progress.nanoProjects?.[projectId];
+    if (!evidence) throw new Error(`${label} requires nano-project ${projectId} evidence.`);
+    assertChronology(timestamp, evidence.completedAt, label, `${projectId} nano-project`);
   }
 }
 
@@ -571,11 +580,17 @@ function validateEvidenceChronology(progress, lessons, nanoSpecs) {
     const timestamp = completionTimestamp(progress, lesson.id);
     if (completed.has(lesson.id) && timestamp) {
       assertPrerequisiteChronology(timestamp, lesson, progress, `${lesson.id} completion`);
+      assertArtifactChronology(timestamp, lesson, progress, `${lesson.id} completion`);
     }
     for (const attempt of progress.quizAttempts[lesson.id] ?? []) {
       for (const prerequisite of lesson.prerequisites ?? []) {
         if (!completed.has(prerequisite)) throw new Error(`Attempt chronology for ${lesson.id} requires prerequisite ${prerequisite}.`);
         assertChronology(attempt.completedAt, completionTimestamp(progress, prerequisite), `${lesson.id} attempt`, prerequisite);
+      }
+      assertArtifactChronology(attempt.completedAt, lesson, progress, `${lesson.id} attempt`);
+      if (lesson.id === 'ST-PHD-30') {
+        if (!progress.proposalReview) throw new Error('Lesson 30 attempt chronology requires proposal review evidence.');
+        assertChronology(attempt.completedAt, progress.proposalReview.reviewedAt, `${lesson.id} attempt`, 'proposal review');
       }
     }
   }
@@ -659,6 +674,7 @@ export function normaliseProgress(input, lessons, { requirePassingAttempts = fal
   }
   const proposalRequired = progress.completedLessons.includes('ST-PHD-30')
     || progress.currentLessonId === 'ST-PHD-30'
+    || (progress.quizAttempts['ST-PHD-30']?.length ?? 0) > 0
     || (input.capstoneResult !== undefined && input.capstoneResult !== null);
   if (proposalRequired && !progress.proposalReview) {
     throw new Error('Approved or revised proposal review evidence is required for Lesson 30 and capstone recording.');
@@ -756,6 +772,11 @@ export function normaliseProgress(input, lessons, { requirePassingAttempts = fal
           throw new Error(`Prerequisite closure is required for ${lesson.id}: missing ${prerequisite}.`);
         }
       }
+      for (const projectId of lesson.artifactPrerequisites ?? []) {
+        if (!progress.nanoProjects[projectId]) {
+          throw new Error(`Prerequisite closure is required for ${lesson.id}: missing ${projectId} nano-project evidence.`);
+        }
+      }
     }
     for (const projectId of Object.keys(progress.nanoProjects)) {
       const anchor = nanoSpecs.get(projectId)?.anchorLesson;
@@ -765,9 +786,6 @@ export function normaliseProgress(input, lessons, { requirePassingAttempts = fal
     }
     if (completed.has('ST-NANO') && !completed.has('ST-PHD-28')) {
       throw new Error('Prerequisite closure is required for ST-NANO: missing ST-PHD-28.');
-    }
-    if (completed.has('ST-PHD-25') && !progress.nanoProjects['401']) {
-      throw new Error('Prerequisite closure is required for ST-PHD-25: missing NP4 (401) nano-project evidence.');
     }
   }
   validateEvidenceChronology(progress, lessons, nanoSpecs);
@@ -792,7 +810,11 @@ export function canAccessLesson(lessonId, lessons, completedIds, progressOrPropo
   const progress = isObject(completedIds) ? completedIds : null;
   const completed = new Set(progress ? progress.completedLessons ?? [] : completedIds);
   if (!(lesson.prerequisites ?? []).every((prerequisite) => completed.has(prerequisite))) return false;
-  if (lessonId === 'ST-PHD-25' && progress && !progress.nanoProjects?.['401']) return false;
+  const artifactPrerequisites = lesson.artifactPrerequisites ?? [];
+  if (artifactPrerequisites.length > 0) {
+    if (!progress) return false;
+    if (artifactPrerequisites.some((projectId) => !progress.nanoProjects?.[projectId])) return false;
+  }
   if (lessonId !== 'ST-PHD-30') return true;
   if (!progress) return false;
   if (!hasValidProposalReview(progress.proposalReview)) return false;
@@ -873,6 +895,10 @@ export function recordQuizAttempt(progress, lessonId, attempt, lesson) {
   const completedAt = attempt.completedAt ?? new Date().toISOString();
   const clean = normaliseAttempt({ ...attempt, completedAt }, lesson);
   assertPrerequisiteChronology(clean.completedAt, lesson, progress, `${lessonId} attempt`);
+  assertArtifactChronology(clean.completedAt, lesson, progress, `${lessonId} attempt`);
+  if (lessonId === 'ST-PHD-30') {
+    assertChronology(clean.completedAt, progress.proposalReview.reviewedAt, `${lessonId} attempt`, 'proposal review');
+  }
   const next = JSON.parse(JSON.stringify(progress));
   if (completionPassed(clean) && lessonId !== 'ST-PHD-30' && !next.completedLessons.includes(lessonId)) {
     next.completedLessons.push(lessonId);
@@ -965,7 +991,12 @@ export function importProgress(text, lessons, capstone = null, nanoProjects = nu
 }
 
 export function loadProgressResult(storage, lessons, capstone = null, nanoProjects = null) {
-  const raw = storage.getItem(STORAGE_KEY);
+  let raw;
+  try {
+    raw = storage.getItem(STORAGE_KEY);
+  } catch (error) {
+    return { progress: createProgress(), error: new Error(`Stored progress could not be read: ${error.message}`), backupError: error };
+  }
   if (!raw) return { progress: createProgress(), error: null };
   try {
     return { progress: normaliseProgress(JSON.parse(raw), lessons, { requirePassingAttempts: true, capstone, nanoProjects }), error: null };

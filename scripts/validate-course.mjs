@@ -84,6 +84,8 @@ const LESSON_FIELDS = [
   'quiz',
   'sources',
   'evidenceOptions',
+  'artifactPrerequisites',
+  'outcomeAssessment',
   'casePacks',
 ];
 const QUESTION_FIELDS = [
@@ -568,6 +570,55 @@ function validateLesson(lesson, lessonIndex, errors, context) {
       for (const field of ['business', 'technical']) {
         if (hasOwn(lesson.evidenceOptions, field)) checkString(lesson.evidenceOptions[field], `${optionsPath}.${field}`, errors);
       }
+    }
+  }
+
+
+  if (hasOwn(lesson, 'artifactPrerequisites')) {
+    const artifactPath = `${path}.artifactPrerequisites`;
+    if (!Array.isArray(lesson.artifactPrerequisites)) {
+      addError(errors, artifactPath, 'expected an array of nano-project IDs.');
+    } else {
+      const seen = new Set();
+      lesson.artifactPrerequisites.forEach((id, index) => {
+        if (!['101', '201', '301', '401', 'PhD'].includes(id)) addError(errors, `${artifactPath}[${index}]`, `unknown nano-project prerequisite "${id}".`);
+        if (seen.has(id)) addError(errors, `${artifactPath}[${index}]`, `duplicate nano-project prerequisite "${id}".`);
+        seen.add(id);
+      });
+    }
+  }
+
+
+  if (hasOwn(lesson, 'outcomeAssessment')) {
+    const assessmentPath = `${path}.outcomeAssessment`;
+    if (!Array.isArray(lesson.outcomeAssessment)) {
+      addError(errors, assessmentPath, 'expected an array of outcome mappings.');
+    } else {
+      const questionIdsInLesson = new Set(
+        (Array.isArray(lesson.quiz?.questions) ? lesson.quiz.questions : [])
+          .filter((question) => isObject(question) && typeof question.id === 'string')
+          .map((question) => question.id),
+      );
+      const outcomeCount = Array.isArray(lesson.outcomes) ? lesson.outcomes.length : 0;
+      const seen = new Set();
+      lesson.outcomeAssessment.forEach((entry, index) => {
+        const entryPath = `${assessmentPath}[${index}]`;
+        if (!isObject(entry)) { addError(errors, entryPath, 'expected an object.'); return; }
+        rejectUnknownFields(entry, ['outcomeIndex', 'questionIds'], entryPath, errors);
+        if (!Number.isInteger(entry.outcomeIndex) || entry.outcomeIndex < 1 || entry.outcomeIndex > outcomeCount) {
+          addError(errors, `${entryPath}.outcomeIndex`, `expected an outcome index from 1 to ${outcomeCount}.`);
+        } else if (seen.has(entry.outcomeIndex)) {
+          addError(errors, `${entryPath}.outcomeIndex`, `duplicate outcome mapping ${entry.outcomeIndex}.`);
+        } else seen.add(entry.outcomeIndex);
+        if (!Array.isArray(entry.questionIds) || entry.questionIds.length === 0) {
+          addError(errors, `${entryPath}.questionIds`, 'expected at least one question ID.');
+        } else {
+          entry.questionIds.forEach((questionId, questionIndex) => {
+            if (!questionIdsInLesson.has(questionId)) addError(errors, `${entryPath}.questionIds[${questionIndex}]`, `unknown question ID "${questionId}" for this lesson.`);
+          });
+        }
+      });
+      if (seen.size !== outcomeCount) addError(errors, assessmentPath, 'every lesson outcome must map to at least one assessment question.');
     }
   }
 

@@ -30,6 +30,8 @@ test('every lesson citation resolves to a registered source', () => {
     for (const source of lesson.sources) {
       assert.ok(registerIds.has(source.id), `${lesson.id} cites unknown source ${source.id}`);
       assert.ok(typeof source.title === 'string' && source.title.trim().length > 5, `${lesson.id} ${source.id} needs title`);
+      const registerTitle = register.match(new RegExp(`^\\|\\s*${source.id}\\s*\\|\\s*(.*?)\\s*\\|`, 'm'))?.[1]?.replace(/\*/g, '');
+      assert.equal(source.title, registerTitle, `${lesson.id} ${source.id} title must match the source register`);
     }
   }
 });

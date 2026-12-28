@@ -420,7 +420,7 @@
         "id": "ST-301-13-Q8",
         "type": "multiple-choice",
         "cognitiveLevel": "artifact",
-        "question": "Critique this options table: 'Build net = −10.0; favourable benefit = 50.0%; probability = 50.0%; no correlation considered.' Which finding is strongest?",
+        "question": "Critique this options table: 'Build net = −10.0; favourable benefit = 50.0 value units; probability = 50.0%; no correlation considered.' Which finding is strongest?",
         "explanation": "The table treats an illustrative probability as precise, omits a sensitivity check, and ignores correlated downside. More decimals would worsen false precision rather than repair the evidence.",
         "difficulty": "medium",
         "concept": "false precision and ignored correlation",
@@ -492,5 +492,26 @@
     "northstar",
     "aster",
     "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-301-13-Q2"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-301-13-Q1"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-301-13-Q9"
+      ]
+    }
   ]
 }

@@ -65,9 +65,9 @@ function fixtureNanoEvidence(spec) {
 function fixtureProposalReview() {
   return {
     status: 'approved',
-    proposalArtifact: 'Fixture proposal artifact/reference (test data)',
-    panelFeedback: 'Fixture panel feedback (test data; not human review)',
-    revisionLog: 'Fixture revision log (test data)',
+    proposalArtifact: 'Fixture proposal artifact with architecture, risk, and evaluation evidence',
+    panelFeedback: 'Fixture panel feedback with architecture, risk, and economic challenges',
+    revisionLog: 'Fixture revision log recording responses, decisions, and unresolved disagreements',
     reviewedAt: FIXTURE_DATE,
     reviewer: { name: 'Fixture Reviewer (test data)', role: 'Automated fixture metadata; not independent human review' },
     localAttestation: true,

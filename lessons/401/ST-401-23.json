@@ -6,7 +6,9 @@
   "subtitle": "Use evolution hypotheses, signposts, and evidence gates to choose among conditional futures",
   "estimatedMinutes": 50,
   "difficulty": "expert",
-  "prerequisites": ["ST-401-22"],
+  "prerequisites": [
+    "ST-401-22"
+  ],
   "outcomes": [
     "Create novel-service, custom-differentiation, productisation, and possible-commodity hypotheses with evidence needs.",
     "Define signposts, decision triggers, and at least two alternative evolution paths.",
@@ -224,12 +226,26 @@
         "difficulty": "easy",
         "concept": "four evolution hypotheses",
         "options": [
-          { "id": "a", "text": "Pilot, launch, scale, and mature" },
-          { "id": "b", "text": "Novel service, custom differentiation, productisation, and possible commodity pressure" },
-          { "id": "c", "text": "Research, build, buy, and sunset" },
-          { "id": "d", "text": "Idea, prototype, product, and platform" }
+          {
+            "id": "a",
+            "text": "Pilot, launch, scale, and mature"
+          },
+          {
+            "id": "b",
+            "text": "Novel service, custom differentiation, productisation, and possible commodity pressure"
+          },
+          {
+            "id": "c",
+            "text": "Research, build, buy, and sunset"
+          },
+          {
+            "id": "d",
+            "text": "Idea, prototype, product, and platform"
+          }
         ],
-        "correctOptionIds": ["b"]
+        "correctOptionIds": [
+          "b"
+        ]
       },
       {
         "id": "ST-401-23-Q2",
@@ -240,12 +256,26 @@
         "difficulty": "easy",
         "concept": "stage hypothesis versus dated promise",
         "options": [
-          { "id": "a", "text": "A stage hypothesis is a forecast with dates; a dated promise is a diagram" },
-          { "id": "b", "text": "They are the same except that a hypothesis uses more slides" },
-          { "id": "c", "text": "A dated promise is always reversible; a stage hypothesis is fixed once approved" },
-          { "id": "d", "text": "A stage hypothesis is a conditional, evidence-dependent view of the offering now; a dated promise asserts a stage will occur by a fixed time regardless of evidence" }
+          {
+            "id": "a",
+            "text": "A stage hypothesis is a forecast with dates; a dated promise is a diagram"
+          },
+          {
+            "id": "b",
+            "text": "They are the same except that a hypothesis uses more slides"
+          },
+          {
+            "id": "c",
+            "text": "A dated promise is always reversible; a stage hypothesis is fixed once approved"
+          },
+          {
+            "id": "d",
+            "text": "A stage hypothesis is a conditional, evidence-dependent view of the offering now; a dated promise asserts a stage will occur by a fixed time regardless of evidence"
+          }
         ],
-        "correctOptionIds": ["d"]
+        "correctOptionIds": [
+          "d"
+        ]
       },
       {
         "id": "ST-401-23-Q3",
@@ -256,12 +286,26 @@
         "difficulty": "medium",
         "concept": "evidence-to-stage attachment",
         "options": [
-          { "id": "a", "text": "Novel service only, because some uncertainty remains" },
-          { "id": "b", "text": "Proven commodity pressure, because any alternative exists" },
-          { "id": "c", "text": "Productisation hypothesis, with evidence gates before any commodity branch" },
-          { "id": "d", "text": "No hypothesis applies until a standard is mandated" }
+          {
+            "id": "a",
+            "text": "Novel service only, because some uncertainty remains"
+          },
+          {
+            "id": "b",
+            "text": "Proven commodity pressure, because any alternative exists"
+          },
+          {
+            "id": "c",
+            "text": "Productisation hypothesis, with evidence gates before any commodity branch"
+          },
+          {
+            "id": "d",
+            "text": "No hypothesis applies until a standard is mandated"
+          }
         ],
-        "correctOptionIds": ["c"]
+        "correctOptionIds": [
+          "c"
+        ]
       },
       {
         "id": "ST-401-23-Q4",
@@ -272,12 +316,26 @@
         "difficulty": "medium",
         "concept": "signpost and trigger",
         "options": [
-          { "id": "a", "text": "Signpost: share of new contracts requesting the same tracking capabilities exceeds 60% and support demand is mostly configurable; trigger: named product owner reviews quarterly and opens a productisation gate" },
-          { "id": "b", "text": "Signpost: the calendar; trigger: productise in the third quarter" },
-          { "id": "c", "text": "Signpost: one competitor announcement; trigger: copy the competitor immediately" },
-          { "id": "d", "text": "Signpost: one customer complaint; trigger: escalate to the executive team" }
+          {
+            "id": "a",
+            "text": "Signpost: share of new contracts requesting the same tracking capabilities exceeds 60% and support demand is mostly configurable; trigger: named product owner reviews quarterly and opens a productisation gate"
+          },
+          {
+            "id": "b",
+            "text": "Signpost: the calendar; trigger: productise in the third quarter"
+          },
+          {
+            "id": "c",
+            "text": "Signpost: one competitor announcement; trigger: copy the competitor immediately"
+          },
+          {
+            "id": "d",
+            "text": "Signpost: one customer complaint; trigger: escalate to the executive team"
+          }
         ],
-        "correctOptionIds": ["a"]
+        "correctOptionIds": [
+          "a"
+        ]
       },
       {
         "id": "ST-401-23-Q5",
@@ -288,12 +346,26 @@
         "difficulty": "medium",
         "concept": "alternative evolution path",
         "options": [
-          { "id": "a", "text": "Commit to commodity efficiency for all customers and stop investing in carrier collaboration" },
-          { "id": "b", "text": "Run two evidence-gated branches: partner or commodity efficiency if alternatives and price convergence appear, and remain differentiated in carrier collaboration and audit handling if trust and integration needs persist" },
-          { "id": "c", "text": "Keep every component bespoke and never review alternatives" },
-          { "id": "d", "text": "Move differentiation only to lower price while dropping service quality" }
+          {
+            "id": "a",
+            "text": "Commit to commodity efficiency for all customers and stop investing in carrier collaboration"
+          },
+          {
+            "id": "b",
+            "text": "Run two evidence-gated branches: partner or commodity efficiency if alternatives and price convergence appear, and remain differentiated in carrier collaboration and audit handling if trust and integration needs persist"
+          },
+          {
+            "id": "c",
+            "text": "Keep every component bespoke and never review alternatives"
+          },
+          {
+            "id": "d",
+            "text": "Move differentiation only to lower price while dropping service quality"
+          }
         ],
-        "correctOptionIds": ["b"]
+        "correctOptionIds": [
+          "b"
+        ]
       },
       {
         "id": "ST-401-23-Q6",
@@ -304,12 +376,26 @@
         "difficulty": "hard",
         "concept": "standardise versus remain differentiated",
         "options": [
-          { "id": "a", "text": "One future is always correct: standardise unless customers complain" },
-          { "id": "b", "text": "Standardisation never creates value; every service should remain bespoke" },
-          { "id": "c", "text": "Remaining differentiated always guarantees higher margin regardless of cost-to-serve" },
-          { "id": "d", "text": "Standardisation can reduce cost and reuse components where demand repeats, while remain-differentiated can preserve value where trust, audit, integration, or niche needs persist; each has risks of premature standardisation or over-customisation and should be compared with evidence" }
+          {
+            "id": "a",
+            "text": "One future is always correct: standardise unless customers complain"
+          },
+          {
+            "id": "b",
+            "text": "Standardisation never creates value; every service should remain bespoke"
+          },
+          {
+            "id": "c",
+            "text": "Remaining differentiated always guarantees higher margin regardless of cost-to-serve"
+          },
+          {
+            "id": "d",
+            "text": "Standardisation can reduce cost and reuse components where demand repeats, while remain-differentiated can preserve value where trust, audit, integration, or niche needs persist; each has risks of premature standardisation or over-customisation and should be compared with evidence"
+          }
         ],
-        "correctOptionIds": ["d"]
+        "correctOptionIds": [
+          "d"
+        ]
       },
       {
         "id": "ST-401-23-Q7",
@@ -320,12 +406,26 @@
         "difficulty": "medium",
         "concept": "inevitable-commoditisation reasoning",
         "options": [
-          { "id": "a", "text": "“The map puts tracking near commodity, so it must commoditise by next year; stop investing in differentiation without testing remain-differentiated evidence.”" },
-          { "id": "b", "text": "“We treat commoditisation as a hypothesis and define evidence that would trigger or reverse the branch.”" },
-          { "id": "c", "text": "“We compare standardise and remain-differentiated futures and keep the valuable capability modular.”" },
-          { "id": "d", "text": "“We set signposts for alternatives, switching costs, and margin with named owners.”" }
+          {
+            "id": "a",
+            "text": "“The map puts tracking near commodity, so it must commoditise by next year; stop investing in differentiation without testing remain-differentiated evidence.”"
+          },
+          {
+            "id": "b",
+            "text": "“We treat commoditisation as a hypothesis and define evidence that would trigger or reverse the branch.”"
+          },
+          {
+            "id": "c",
+            "text": "“We compare standardise and remain-differentiated futures and keep the valuable capability modular.”"
+          },
+          {
+            "id": "d",
+            "text": "“We set signposts for alternatives, switching costs, and margin with named owners.”"
+          }
         ],
-        "correctOptionIds": ["a"]
+        "correctOptionIds": [
+          "a"
+        ]
       },
       {
         "id": "ST-401-23-Q8",
@@ -336,12 +436,27 @@
         "difficulty": "medium",
         "concept": "ungated roadmap critique",
         "options": [
-          { "id": "a", "text": "The fragment includes a post-launch review point" },
-          { "id": "b", "text": "Investment is ungated: no signposts, decision triggers, named owner, or continue/exit condition" },
-          { "id": "c", "text": "The architecture and full commitment foreclose remain-differentiated and alternative futures while bespoke interfaces increase lock-in" },
-          { "id": "d", "text": "The fragment mentions customers" }
+          {
+            "id": "a",
+            "text": "The fragment includes a post-launch review point"
+          },
+          {
+            "id": "b",
+            "text": "Investment is ungated: no signposts, decision triggers, named owner, or continue/exit condition"
+          },
+          {
+            "id": "c",
+            "text": "The architecture and full commitment foreclose remain-differentiated and alternative futures while bespoke interfaces increase lock-in"
+          },
+          {
+            "id": "d",
+            "text": "The fragment mentions customers"
+          }
         ],
-        "correctOptionIds": ["b", "c"]
+        "correctOptionIds": [
+          "b",
+          "c"
+        ]
       },
       {
         "id": "ST-401-23-Q9",
@@ -352,12 +467,26 @@
         "difficulty": "hard",
         "concept": "architecture and investment alignment",
         "options": [
-          { "id": "a", "text": "The architecture and investment are misaligned because any customisation prevents productisation" },
-          { "id": "b", "text": "The roadmap proves commoditisation will occur on schedule" },
-          { "id": "c", "text": "Architecture and investment match the conditional branches: modularity and portability keep options open, differentiation stays isolated, and evidence gates support reversible next decisions" },
-          { "id": "d", "text": "The roadmap fails because it includes a remain-differentiated branch alongside a standardise branch" }
+          {
+            "id": "a",
+            "text": "The architecture and investment are misaligned because any customisation prevents productisation"
+          },
+          {
+            "id": "b",
+            "text": "The roadmap proves commoditisation will occur on schedule"
+          },
+          {
+            "id": "c",
+            "text": "Architecture and investment match the conditional branches: modularity and portability keep options open, differentiation stays isolated, and evidence gates support reversible next decisions"
+          },
+          {
+            "id": "d",
+            "text": "The roadmap fails because it includes a remain-differentiated branch alongside a standardise branch"
+          }
         ],
-        "correctOptionIds": ["c"]
+        "correctOptionIds": [
+          "c"
+        ]
       }
     ]
   },
@@ -368,12 +497,37 @@
     },
     {
       "id": "S6",
-      "title": "Richard P. Rumelt, *Good Strategy Bad Strategy: The Difference and Why It Matters* (Crown Business, 2011)"
+      "title": "Richard P. Rumelt, Good Strategy Bad Strategy: The Difference and Why It Matters (Crown Business, 2011)"
     }
   ],
   "evidenceOptions": {
     "business": "Scenario roadmap with market signposts, evidence gates, investment branches, alternative futures, and margin evidence.",
     "technical": "Evolution and dependency roadmap with modularity, open interfaces, portability, standards assumptions, and migration or exit triggers."
   },
-  "casePacks": ["northstar", "aster", "meridian"]
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-401-23-Q1"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-401-23-Q9"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-401-23-Q9"
+      ]
+    }
+  ]
 }

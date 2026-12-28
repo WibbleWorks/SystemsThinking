@@ -14,6 +14,7 @@ import {
   recordCapstoneResult,
   recordCaseSelection,
   recordProposalReview,
+  recordNanoProject,
   loadProgressResult,
 } from '../js/progress.js';
 import { certificateEligible } from '../js/study-tools.js';
@@ -47,8 +48,8 @@ const validNanoEvidence = (spec, overrides = {}) => ({
 const validProposal = () => ({
   status: 'approved',
   proposalArtifact: 'Proposal dossier with architecture options, evaluation plan, and risk appendix',
-  panelFeedback: 'Fixture panel feedback (test data)',
-  revisionLog: 'Fixture revision log (test data)',
+  panelFeedback: 'Fixture panel feedback with architecture, risk, and economic challenges',
+  revisionLog: 'Fixture revision log recording responses, decisions, and unresolved disagreements',
   reviewedAt: '2026-12-27T00:00:00Z',
   reviewer: { name: 'Fixture Reviewer (test data)', role: 'Not independent human review' },
   localAttestation: true,
@@ -212,6 +213,58 @@ test('downstream evidence locks case, proposal, and nano evidence against invali
     /already recorded|cannot be overwritten/i,
   );
   assert.doesNotThrow(() => completeMilestone(nanoProgress, 'ST-NANO', validNanoEvidence(phdNanoSpec), phdNanoSpec));
+});
+
+test('Lesson 30 ordinary attempts cannot predate recorded proposal evidence', () => {
+  const base = capstoneBaseProgress();
+  assert.throws(
+    () => recordQuizAttempt(base, 'ST-PHD-30', { passed: true, score: 100, completedAt: '2026-12-26T00:00:00Z' }, capstoneCourse.levels[0].lessons),
+    /chronolog|before|proposal/i,
+  );
+});
+
+test('ST-201-07 requires NP1 case-canvas evidence in addition to ST-101-06', () => {
+  const partialLessons = [
+    { id: 'ST-101-06', number: 6, prerequisites: [], quiz: { passingScore: 60 } },
+    { id: 'ST-201-07', number: 7, prerequisites: ['ST-101-06'], artifactPrerequisites: ['101'], quiz: { passingScore: 70 } },
+  ];
+  const spec = nanoProjects.find((item) => item.id === '101');
+  let progress = recordQuizAttempt(createProgress(), 'ST-101-06', { passed: true, score: 100, earned: 1, possible: 1, completedAt: '2026-12-27T00:00:00Z' }, partialLessons);
+  assert.equal(canAccessLesson('ST-201-07', partialLessons, progress), false, 'ST-201-07 must wait for NP1 case-canvas evidence');
+  assert.throws(
+    () => recordQuizAttempt(progress, 'ST-201-07', { passed: true, score: 100, earned: 1, possible: 1, completedAt: '2026-12-27T00:01:00Z' }, partialLessons),
+    /NP1|101|nano-project/i,
+  );
+  progress = recordNanoProject(progress, '101', validNanoEvidence(spec), spec);
+  assert.equal(canAccessLesson('ST-201-07', partialLessons, progress), true);
+});
+
+test('ST-PHD-25 requires NP4 nano-project evidence in addition to ST-401-24', () => {
+  const partialLessons = [
+    { id: 'ST-401-24', number: 24, prerequisites: [], quiz: { passingScore: 80 } },
+    { id: 'ST-PHD-25', number: 25, prerequisites: ['ST-401-24'], artifactPrerequisites: ['401'], quiz: { passingScore: 80 } },
+  ];
+  const spec = nanoProjects.find((item) => item.id === '401');
+  let progress = recordQuizAttempt(createProgress(), 'ST-401-24', { passed: true, score: 100, earned: 1, possible: 1, completedAt: '2026-12-27T00:00:00Z' }, partialLessons);
+  assert.equal(canAccessLesson('ST-PHD-25', partialLessons, progress), false, 'ST-PHD-25 must wait for NP4 evidence');
+  progress = recordNanoProject(progress, '401', validNanoEvidence(spec), spec);
+  assert.equal(canAccessLesson('ST-PHD-25', partialLessons, progress), true);
+  const baseOnly = recordQuizAttempt(createProgress(), 'ST-401-24', { passed: true, score: 100, earned: 1, possible: 1, completedAt: '2026-12-27T00:00:00Z' }, partialLessons);
+  assert.throws(
+    () => recordQuizAttempt(baseOnly, 'ST-PHD-25', { passed: true, score: 100, earned: 1, possible: 1, completedAt: '2026-12-27T00:01:00Z' }, partialLessons),
+    /NP4|ST-PHD-25|nano-project 401/i,
+    'Direct recording must require NP4 evidence',
+  );
+  const lateNano = recordQuizAttempt(createProgress(), 'ST-401-24', { passed: true, score: 100, earned: 1, possible: 1, completedAt: '2026-12-27T00:00:00Z' }, partialLessons);
+  const lateNanoProgress = recordNanoProject(lateNano, '401', validNanoEvidence(spec, { completedAt: '2026-12-27T00:05:00Z' }), spec);
+  assert.throws(
+    () => recordQuizAttempt(lateNanoProgress, 'ST-PHD-25', { passed: true, score: 100, earned: 1, possible: 1, completedAt: '2026-12-27T00:01:00Z' }, partialLessons),
+    /chronolog|before|nano-project 401/i,
+    'ST-PHD-25 attempt cannot predate NP4 evidence',
+  );
+  const withNano = recordQuizAttempt(progress, 'ST-PHD-25', { passed: true, score: 100, earned: 1, possible: 1, completedAt: '2026-12-27T00:01:00Z' }, partialLessons);
+  withNano.nanoProjects = {};
+  assert.throws(() => exportProgress(withNano, partialLessons, '2026-12-27T00:02:00Z', null, [spec]), /NP4|ST-PHD-25|401|nano-project/i);
 });
 
 test('nested concept score objects round-trip without export or reload loss', () => {

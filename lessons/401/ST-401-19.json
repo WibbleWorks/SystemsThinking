@@ -6,11 +6,13 @@
   "subtitle": "Argue safety claims, design layered controls, and keep essential service accountable when systems degrade",
   "estimatedMinutes": 45,
   "difficulty": "expert",
-  "prerequisites": ["ST-301-18"],
+  "prerequisites": [
+    "ST-301-18"
+  ],
   "outcomes": [
     "Define a critical failure claim and link it to controls and operating evidence in a simple safety case.",
     "Design a degraded mode that preserves essential service and accountability.",
-    "Test one control bypass or common-mode failure and specify recovery ownership."
+    "Test one control bypass or common-mode failure and specify recovery."
   ],
   "concepts": [
     "safety-case argument",
@@ -222,12 +224,26 @@
         "difficulty": "easy",
         "concept": "safety-case elements",
         "options": [
-          { "id": "a", "text": "A budget, a schedule, a vendor list, and a sign-off form" },
-          { "id": "b", "text": "A claim, supporting evidence, assumptions, an accountable owner, and residual risk" },
-          { "id": "c", "text": "A risk score, a colour rating, a dashboard, and a steering committee" },
-          { "id": "d", "text": "A policy document, a training register, an incident count, and an audit date" }
+          {
+            "id": "a",
+            "text": "A budget, a schedule, a vendor list, and a sign-off form"
+          },
+          {
+            "id": "b",
+            "text": "A claim, supporting evidence, assumptions, an accountable owner, and residual risk"
+          },
+          {
+            "id": "c",
+            "text": "A risk score, a colour rating, a dashboard, and a steering committee"
+          },
+          {
+            "id": "d",
+            "text": "A policy document, a training register, an incident count, and an audit date"
+          }
         ],
-        "correctOptionIds": ["b"]
+        "correctOptionIds": [
+          "b"
+        ]
       },
       {
         "id": "ST-401-19-Q2",
@@ -238,12 +254,26 @@
         "difficulty": "easy",
         "concept": "control layers",
         "options": [
-          { "id": "a", "text": "Preventive detects harm, detective stops harm before it occurs, and corrective assigns blame" },
-          { "id": "b", "text": "Preventive documents incidents, detective recovers service, and corrective approves exceptions" },
-          { "id": "c", "text": "Preventive reduces the chance of harm, detective finds harm or control failure, and corrective restores safe operation after failure" },
-          { "id": "d", "text": "All three are interchangeable labels for monitoring alerts" }
+          {
+            "id": "a",
+            "text": "Preventive detects harm, detective stops harm before it occurs, and corrective assigns blame"
+          },
+          {
+            "id": "b",
+            "text": "Preventive documents incidents, detective recovers service, and corrective approves exceptions"
+          },
+          {
+            "id": "c",
+            "text": "Preventive reduces the chance of harm, detective finds harm or control failure, and corrective restores safe operation after failure"
+          },
+          {
+            "id": "d",
+            "text": "All three are interchangeable labels for monitoring alerts"
+          }
         ],
-        "correctOptionIds": ["c"]
+        "correctOptionIds": [
+          "c"
+        ]
       },
       {
         "id": "ST-401-19-Q3",
@@ -254,12 +284,26 @@
         "difficulty": "medium",
         "concept": "claim–evidence linkage",
         "options": [
-          { "id": "a", "text": "Permission enforcement blocks final submission without approval, the audit log records draft source and approver, and scenario tests show unreviewed drafts cannot be sent" },
-          { "id": "b", "text": "Clinicians completed annual documentation training and signed an attestation" },
-          { "id": "c", "text": "The assistant vendor reports high accuracy on a benchmark" },
-          { "id": "d", "text": "A monthly dashboard shows that most drafts are edited before use" }
+          {
+            "id": "a",
+            "text": "Permission enforcement blocks final submission without approval, the audit log records draft source and approver, and scenario tests show unreviewed drafts cannot be sent"
+          },
+          {
+            "id": "b",
+            "text": "Clinicians completed annual documentation training and signed an attestation"
+          },
+          {
+            "id": "c",
+            "text": "The assistant vendor reports high accuracy on a benchmark"
+          },
+          {
+            "id": "d",
+            "text": "A monthly dashboard shows that most drafts are edited before use"
+          }
         ],
-        "correctOptionIds": ["a"]
+        "correctOptionIds": [
+          "a"
+        ]
       },
       {
         "id": "ST-401-19-Q4",
@@ -270,13 +314,34 @@
         "difficulty": "medium",
         "concept": "degraded-mode design",
         "options": [
-          { "id": "detect", "text": "Detect unavailable or uncertain output and stop automatic final actions" },
-          { "id": "route", "text": "Route urgent and unresolved follow-ups to the standard manual queue with priority" },
-          { "id": "own", "text": "Assign visible backlog ownership and an escalation contact" },
-          { "id": "audit", "text": "Record fallback actions in the audit log and reconcile the backlog before recovery" },
-          { "id": "recover", "text": "Restore automation only after the recovery owner verifies reconciliation and safe tests" }
+          {
+            "id": "detect",
+            "text": "Detect unavailable or uncertain output and stop automatic final actions"
+          },
+          {
+            "id": "route",
+            "text": "Route urgent and unresolved follow-ups to the standard manual queue with priority"
+          },
+          {
+            "id": "own",
+            "text": "Assign visible backlog ownership and an escalation contact"
+          },
+          {
+            "id": "audit",
+            "text": "Record fallback actions in the audit log and reconcile the backlog before recovery"
+          },
+          {
+            "id": "recover",
+            "text": "Restore automation only after the recovery owner verifies reconciliation and safe tests"
+          }
         ],
-        "correctOrder": ["detect", "route", "own", "audit", "recover"]
+        "correctOrder": [
+          "detect",
+          "route",
+          "own",
+          "audit",
+          "recover"
+        ]
       },
       {
         "id": "ST-401-19-Q5",
@@ -287,12 +352,26 @@
         "difficulty": "medium",
         "concept": "recovery ownership",
         "options": [
-          { "id": "a", "text": "Any clinician may restore the assistant as soon as the outage dashboard turns green" },
-          { "id": "b", "text": "The technology vendor restores service and owns all patient follow-up decisions" },
-          { "id": "c", "text": "Recovery happens automatically when the service responds again, and ownership is reviewed later" },
-          { "id": "d", "text": "A named operations owner has authority to restore service only after backlog reconciliation, fallback audit review, and safe recovery tests" }
+          {
+            "id": "a",
+            "text": "Any clinician may restore the assistant as soon as the outage dashboard turns green"
+          },
+          {
+            "id": "b",
+            "text": "The technology vendor restores service and owns all patient follow-up decisions"
+          },
+          {
+            "id": "c",
+            "text": "Recovery happens automatically when the service responds again, and ownership is reviewed later"
+          },
+          {
+            "id": "d",
+            "text": "A named operations owner has authority to restore service only after backlog reconciliation, fallback audit review, and safe recovery tests"
+          }
         ],
-        "correctOptionIds": ["d"]
+        "correctOptionIds": [
+          "d"
+        ]
       },
       {
         "id": "ST-401-19-Q6",
@@ -303,12 +382,26 @@
         "difficulty": "hard",
         "concept": "common-mode failure",
         "options": [
-          { "id": "a", "text": "The controls are independent because they have different names and owners" },
-          { "id": "b", "text": "This is a common-mode dependency; add an independent control path and test the shared dependency failure rather than adding another control that depends on it" },
-          { "id": "c", "text": "The risk is acceptable because identity outages are rare and alerts are configured" },
-          { "id": "d", "text": "Removing the audit writer will simplify recovery and reduce coupling" }
+          {
+            "id": "a",
+            "text": "The controls are independent because they have different names and owners"
+          },
+          {
+            "id": "b",
+            "text": "This is a common-mode dependency; add an independent control path and test the shared dependency failure rather than adding another control that depends on it"
+          },
+          {
+            "id": "c",
+            "text": "The risk is acceptable because identity outages are rare and alerts are configured"
+          },
+          {
+            "id": "d",
+            "text": "Removing the audit writer will simplify recovery and reduce coupling"
+          }
         ],
-        "correctOptionIds": ["b"]
+        "correctOptionIds": [
+          "b"
+        ]
       },
       {
         "id": "ST-401-19-Q7",
@@ -319,12 +412,26 @@
         "difficulty": "medium",
         "concept": "compliance theatre",
         "options": [
-          { "id": "a", "text": "Controls have named owners and are retested after changes" },
-          { "id": "b", "text": "Residual risk is recorded and accepted by an accountable role" },
-          { "id": "c", "text": "The safety case is updated when a scenario test finds a gap" },
-          { "id": "d", "text": "The control checklist is signed quarterly, bypasses are never tested, audit gaps are closed without review, and the safety case is written only for an inspection" }
+          {
+            "id": "a",
+            "text": "Controls have named owners and are retested after changes"
+          },
+          {
+            "id": "b",
+            "text": "Residual risk is recorded and accepted by an accountable role"
+          },
+          {
+            "id": "c",
+            "text": "The safety case is updated when a scenario test finds a gap"
+          },
+          {
+            "id": "d",
+            "text": "The control checklist is signed quarterly, bypasses are never tested, audit gaps are closed without review, and the safety case is written only for an inspection"
+          }
         ],
-        "correctOptionIds": ["d"]
+        "correctOptionIds": [
+          "d"
+        ]
       },
       {
         "id": "ST-401-19-Q8",
@@ -335,12 +442,27 @@
         "difficulty": "medium",
         "concept": "audited fallback critique",
         "options": [
-          { "id": "a", "text": "Final follow-ups can bypass the required human approval gate" },
-          { "id": "b", "text": "Fallback actions sit in an unlinked spreadsheet outside the audited record" },
-          { "id": "c", "text": "The fragment defines a reconciliation schedule" },
-          { "id": "d", "text": "Coordinators are involved in routing follow-ups" }
+          {
+            "id": "a",
+            "text": "Final follow-ups can bypass the required human approval gate"
+          },
+          {
+            "id": "b",
+            "text": "Fallback actions sit in an unlinked spreadsheet outside the audited record"
+          },
+          {
+            "id": "c",
+            "text": "The fragment defines a reconciliation schedule"
+          },
+          {
+            "id": "d",
+            "text": "Coordinators are involved in routing follow-ups"
+          }
         ],
-        "correctOptionIds": ["a", "b"]
+        "correctOptionIds": [
+          "a",
+          "b"
+        ]
       },
       {
         "id": "ST-401-19-Q9",
@@ -351,28 +473,67 @@
         "difficulty": "hard",
         "concept": "graceful degradation assessment",
         "options": [
-          { "id": "a", "text": "Essential service and accountability survive in degraded mode, although capacity and backlog risk must still be monitored" },
-          { "id": "b", "text": "The service is fully equivalent to normal operation, so no monitoring is needed" },
-          { "id": "c", "text": "The degraded mode fails because it does not preserve every assistant feature" },
-          { "id": "d", "text": "Accountability is preserved only if the assistant is restored automatically without review" }
+          {
+            "id": "a",
+            "text": "Essential service and accountability survive in degraded mode, although capacity and backlog risk must still be monitored"
+          },
+          {
+            "id": "b",
+            "text": "The service is fully equivalent to normal operation, so no monitoring is needed"
+          },
+          {
+            "id": "c",
+            "text": "The degraded mode fails because it does not preserve every assistant feature"
+          },
+          {
+            "id": "d",
+            "text": "Accountability is preserved only if the assistant is restored automatically without review"
+          }
         ],
-        "correctOptionIds": ["a"]
+        "correctOptionIds": [
+          "a"
+        ]
       }
     ]
   },
   "sources": [
     {
       "id": "S8",
-      "title": "Nancy G. Leveson, *Engineering a Safer World: Systems Thinking Applied to Safety* (MIT Press, 2011)"
+      "title": "Nancy G. Leveson, Engineering a Safer World: Systems Thinking Applied to Safety (MIT Press, 2011)"
     },
     {
       "id": "S7",
-      "title": "Gary Klein, “Performing a Project Premortem,” *Harvard Business Review* (September 2007)"
+      "title": "Gary Klein, “Performing a Project Premortem,” Harvard Business Review (September 2007)"
     }
   ],
   "evidenceOptions": {
     "business": "Safety argument, ownership, residual-risk acceptance, operational runbook, and degraded-mode capacity plan.",
     "technical": "Control architecture, failure-injection and bypass-test results, audit design, and recovery test evidence."
   },
-  "casePacks": ["northstar", "aster", "meridian"]
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-401-19-Q1"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-401-19-Q9"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-401-19-Q6"
+      ]
+    }
+  ]
 }

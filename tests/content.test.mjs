@@ -8,6 +8,7 @@ import { NANO_REQUIREMENTS } from '../js/progress.js';
 import { loadCourse } from '../scripts/build-course-data.mjs';
 
 const root = resolve(import.meta.dirname, '..');
+const blueprintText = readFileSync(resolve(root, 'docs/curriculum/systems-thinking-and-design-blueprint.md'), 'utf8');
 const course = loadCourse(root);
 const lessons = flattenLessons(course);
 const nanoProjects = JSON.parse(readFileSync(resolve(root, 'nano-projects.json'), 'utf8'));
@@ -81,6 +82,34 @@ test('every lesson has the full substantive contract', () => {
     assert.equal(lesson.lab.type, lesson.lab.type.trim(), lesson.id);
     assert.ok(lesson.lab.title.length > 4 && lesson.lab.description.length > 20, lesson.id);
   }
+});
+
+test('lesson outcomes match the approved blueprint text and map to assessment questions', () => {
+  const blueprintOutcomes = new Map();
+  for (const part of blueprintText.split(/\n### /).slice(1)) {
+    const match = part.match(/^(ST-(?:101|201|301|401|PHD)-\d{2})/);
+    if (!match) continue;
+    const block = part.match(/\*\*Outcomes:\*\* Learners can:\n((?:\d+\. .+\n?)+)/);
+    if (!block) continue;
+    blueprintOutcomes.set(match[1], block[1].trim().split('\n').map((line) => line.replace(/^\d+\.\s*/, '').trim()));
+  }
+  for (const lesson of lessons) {
+    assert.deepEqual(lesson.outcomes, blueprintOutcomes.get(lesson.id), lesson.id);
+    assert.ok(Array.isArray(lesson.outcomeAssessment), `${lesson.id} outcomeAssessment`);
+    assert.equal(lesson.outcomeAssessment.length, lesson.outcomes.length, `${lesson.id} maps every outcome`);
+    const questionIds = new Set(lesson.quiz.questions.map((question) => question.id));
+    lesson.outcomeAssessment.forEach((entry, index) => {
+      assert.equal(entry.outcomeIndex, index + 1, `${lesson.id} ordered outcome indices`);
+      assert.ok(entry.questionIds.length >= 1, `${lesson.id} outcome ${index + 1}`);
+      for (const id of entry.questionIds) assert.ok(questionIds.has(id), `${lesson.id} outcome ${index + 1} references ${id}`);
+    });
+  }
+});
+
+test('artifact prerequisites encode the blueprint case-canvas and NP4 gates', () => {
+  assert.deepEqual(lessons.find((lesson) => lesson.id === 'ST-201-07').artifactPrerequisites, ['101']);
+  assert.deepEqual(lessons.find((lesson) => lesson.id === 'ST-PHD-25').artifactPrerequisites, ['401']);
+  assert.deepEqual(lessons.find((lesson) => lesson.id === 'ST-PHD-29').prerequisites, ['ST-PHD-28', 'ST-NANO']);
 });
 
 test('question banks have stable IDs, valid types, explanations, and required cognitive mix', () => {
@@ -213,7 +242,15 @@ test('labs have observable artifact checks, protected data is redacted, and defa
     assert.ok(!alternative.includes('&quot;expected&quot;') && !alternative.includes('&quot;answer&quot;'), `${lesson.id} alternative must redact expected/answer fields`);
     assert.ok(!alternative.includes('&quot;feedback&quot;') && !alternative.includes('&quot;explanation&quot;'), `${lesson.id} alternative must redact answer explanations`);
     assert.ok(!alternative.includes('&quot;tolerance&quot;'), `${lesson.id} alternative must redact numeric tolerance`);
+    assert.ok(!alternative.includes('&quot;formula&quot;'), `${lesson.id} alternative must redact calculation formulas`);
   }
+  const simulationAlternative = labTextAlternative(lessons.find((lesson) => lesson.id === 'ST-PHD-26').lab.data, 'model-simulation');
+  assert.ok(!simulationAlternative.includes('backlogAfterOnePeriod'), 'ST-PHD-26 must not expose derived backlog answers');
+  for (const derived of ['52', '49', '53', '62']) assert.ok(!simulationAlternative.includes(derived), `simulation alternative leaked ${derived}`);
+  const adoptionAlternative = labTextAlternative(lessons.find((lesson) => lesson.id === 'ST-401-22').lab.data, 'adoption-plan');
+  assert.ok(!adoptionAlternative.includes('40 minutes per day saved') && !adoptionAlternative.includes('(30 × 8) − (40 × 5)'), 'adoption alternative must not give the net-time answer');
+  const portfolioAlternative = labTextAlternative(lessons.find((lesson) => lesson.id === 'ST-401-24').lab.data, 'portfolio-decision');
+  assert.ok(!portfolioAlternative.includes('(310)') && !portfolioAlternative.includes('(395)'), 'portfolio alternative must not reveal precomputed option costs');
 });
 
 test('capstone specification encodes all twelve dossier dimensions, six criteria and risk rule', () => {
@@ -230,6 +267,9 @@ test('capstone specification encodes all twelve dossier dimensions, six criteria
   assert.equal(capstone.rubric.passRule.minimumRiskScore, 2);
   assert.equal(capstone.rubric.passRule.criticalRevisionRequired, true);
   assert.equal(capstone.rubric.criteria.find((criterion) => criterion.id === 'C6').risk, true);
+  for (const criterion of capstone.rubric.criteria) {
+    assert.deepEqual(Object.keys(criterion.descriptors ?? {}), ['0', '1', '2', '3', '4'], `${criterion.id} descriptors`);
+  }
   assert.equal(capstone.autoPassAllowed, false);
   assert.equal(capstone.assessmentMode, 'independent-human-review-required');
   assert.ok(capstone.defenceChecklist.length >= 6);

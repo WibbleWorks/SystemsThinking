@@ -37,7 +37,9 @@ function validValues(lesson) {
   for (const calculation of data.calculations ?? []) values[calculation.id] = calculation.answer;
   for (const field of data.fields ?? []) {
     const words = ['Detailed', 'case', 'artifact', 'evidence', 'stakeholders', 'mechanism', 'accountable', 'owner', 'review', 'traceability', 'tradeoffs', 'safeguards', 'feedback', 'triggers', 'revision'];
-    while (words.length < (field.minWords ?? 3) || words.join(' ').length < (field.minLength ?? 20)) words.push('evidence');
+    while (words.length < (field.minWords ?? 3) || words.join(' ').length < (field.minLength ?? 20)) {
+      words.push(`detail${words.length + 1}`);
+    }
     values[field.id] = `${words.join(' ')}.`;
   }
   return values;
@@ -108,11 +110,11 @@ test('representative labs reject wrong decisions and wrong calculations', () => 
   assert.equal(wrongResult.warning, true);
 });
 
-test('artifact labs reject placeholder filler in required fields', () => {
+test('artifact labs reject placeholder and repeated filler in required fields', () => {
   const lesson = lessons.find((item) => item.id === 'ST-101-06');
   const valid = validValues(lesson);
   const field = lesson.lab.data.fields[0].id;
-  for (const placeholder of ['', 'x', 'placeholder placeholder placeholder']) {
+  for (const placeholder of ['', 'x', 'placeholder placeholder placeholder', 'alpha beta gamma '.repeat(12), 'evidence '.repeat(15)]) {
     const result = evaluateLab(lesson.lab.type, { ...valid, [field]: placeholder }, lesson.lab.data, { course });
     assert.equal(result.warning, true, `${lesson.id} placeholder ${JSON.stringify(placeholder)}`);
   }

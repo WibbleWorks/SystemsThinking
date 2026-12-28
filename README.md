@@ -27,9 +27,9 @@ A self-contained curriculum and static interactive course for **30 lessons acros
 
 - **30 lessons** in five levels of six, **1,430 estimated minutes**.
 - **272 authored quiz questions** (9 per lesson; 10 in ST-301-14 and ST-PHD-30), five sampled per attempt, with explanatory feedback and a spaced review queue.
-- **30 observable-artifact labs** covering system mapping, causal loops, Wardley Mapping, positioning, unit economics, service blueprints, pre-mortems, safety cases, metrics governance, adoption, evolution roadmaps, portfolio choices, research evidence, simulation limits, governance, and capstone studio work.
+- **30 formative observable-artifact labs** covering system mapping, causal loops, Wardley Mapping, positioning, unit economics, service blueprints, pre-mortems, safety cases, metrics governance, adoption, evolution roadmaps, portfolio choices, research evidence, simulation limits, governance, and capstone studio work. Lab feedback is checked in the browser but is not persisted or required for lesson completion.
 - **Five artifact-earned nano-projects** at level anchors; the PhD nano-project (`NP5`) records the `ST-NANO` milestone required for Lesson 29.
-- **Independent System Strategy and Design Dossier** with twelve dossier dimensions, six 0–4 rubric criteria (risk criterion C6), 18/24 pass rule, no-zero rule, C6 ≥ 2, and mandatory critical-revision rule. Local review evidence is unverified and never marks the capstone complete; independent assessment remains external.
+- **Independent System Strategy and Design Dossier** with twelve dossier dimensions, six 0–4 rubric criteria (risk criterion C6), 18/24 pass rule, no-zero rule, C6 ≥ 2, and mandatory critical-revision rule. Case selection is required before recording capstone local evidence. Local review evidence is unverified and never marks the capstone complete; independent assessment remains external.
 - Private notes, glossary, light/dark themes, JSON progress export/import, printable local coursework record, offline PWA, and direct `file://` support without a runtime CDN or account.
 
 ## Run and verify

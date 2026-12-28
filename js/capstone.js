@@ -85,7 +85,14 @@ export function renderCapstoneAssessment(container, capstone, api) {
     help.id = `capstone-${criterion.id}-help`;
     help.className = 'helper-text';
     help.textContent = criterion.description;
-    field.append(label, input, help);
+    const descriptorList = document.createElement('ul');
+    descriptorList.className = 'helper-text';
+    for (const [score, meaning] of Object.entries(criterion.descriptors ?? {})) {
+      const item = document.createElement('li');
+      item.textContent = `${score}: ${meaning}`;
+      descriptorList.append(item);
+    }
+    field.append(label, input, help, descriptorList);
     form.append(field);
     inputs.set(criterion.id, input);
   }
@@ -184,7 +191,12 @@ export function renderCapstoneAssessment(container, capstone, api) {
   form.append(submit, recordReview, output);
 
   const calculate = () => {
-    const scores = Object.fromEntries([...inputs].map(([id, input]) => [id, Number(input.value)]));
+    const scores = {};
+    for (const [id, input] of inputs) {
+      const raw = String(input.value).trim();
+      if (raw === '' || !Number.isInteger(Number(raw))) throw new Error(`${id} score is required as an integer from 0 to 4.`);
+      scores[id] = Number(raw);
+    }
     const result = evaluateCapstone(capstone, scores, { criticalIssue: critical.checked });
     return { scores, result };
   };

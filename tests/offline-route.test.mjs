@@ -128,6 +128,17 @@ test('204 and 206 responses are returned without replacing or erasing the cached
   }
 });
 
+test('non-navigation HTML requests to the app-shell URL cannot overwrite the cached shell', async () => {
+  const url = `${origin}/index.html`;
+  const cachedIndex = mockResponse('<html>cached course</html>');
+  const html = mockResponse('<html>poisoned shell</html>', { url, contentType: 'text/html' });
+  const harness = createWorkerHarness(async () => html, { './index.html': cachedIndex });
+  const response = await harness.request(url, 'cors');
+  assert.equal(response, html);
+  assert.equal(harness.entries.get('./index.html'), cachedIndex);
+  assert.equal(harness.puts.length, 0);
+});
+
 test('app-shell cache replacement rejects a non-HTML response', async () => {
   const url = `${origin}/index.html`;
   const cachedIndex = mockResponse('<html>cached course</html>');

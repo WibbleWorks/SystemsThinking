@@ -32,8 +32,16 @@ function substantiveText(value, { minLength = 20, minWords = 3 } = {}) {
   if (words.length < minWords) return false;
   const substantiveWords = words.filter((word) => word.length > 1 && !PLACEHOLDER_WORDS.has(word));
   const requiredSubstantive = Math.max(1, Math.min(2, minWords));
-  if (new Set(substantiveWords).size < requiredSubstantive) return false;
+  const uniqueSubstantive = new Set(substantiveWords);
+  if (uniqueSubstantive.size < requiredSubstantive) return false;
   if (words.length >= 4 && new Set(words).size <= 2) return false;
+  const requiredDiversity = Math.min(6, Math.max(requiredSubstantive, Math.ceil(words.length / 2)));
+  if (uniqueSubstantive.size < requiredDiversity) return false;
+  if (substantiveWords.length >= 6) {
+    const counts = new Map();
+    for (const word of substantiveWords) counts.set(word, (counts.get(word) ?? 0) + 1);
+    if (Math.max(...counts.values()) > substantiveWords.length * 0.5) return false;
+  }
   if (new Set(textValue.toLowerCase().replace(/[^a-z0-9]/g, '')).size < 3) return false;
   return true;
 }
@@ -106,7 +114,7 @@ function evaluateGeneric(data, values) {
     }
   }
   if (decisions.length === 0 && calculations.length === 0 && fields.length === 0) issues.push('lab definition has no observable artifact checks');
-  const summary = `Artifact: ${data.artifact ?? 'case artifact'}. ${notes.length > 0 ? `Recorded: ${notes.join('; ')}.` : ''} Issues: ${issues.join('; ') || 'none'}.`;
+  const summary = `Artifact: ${data.artifact ?? 'case artifact'}. ${notes.length > 0 ? `Checked: ${notes.join('; ')}.` : ''} Issues: ${issues.join('; ') || 'none'}.`;
   return result(summary, issues.length > 0);
 }
 
@@ -321,6 +329,7 @@ export function renderLab(container, lesson, api) {
     return;
   }
   container.append(element('p', '', lesson.lab.description));
+  container.append(element('p', 'helper-text', 'Formative artifact lab · feedback is not saved and does not gate lesson completion or the coursework record.'));
   const fields = config.fields(lesson.lab.data, api);
   const form = element('form', 'lab-form');
   form.setAttribute('aria-label', lesson.lab.title);

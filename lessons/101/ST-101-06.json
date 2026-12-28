@@ -191,9 +191,9 @@
         },
         {
           "id": "canvas-fields",
-          "label": "Complete at least the beneficiary, boundary, pattern, candidate structure, evidence, uncertainty, negative-outcome, and disconfirming-evidence fields of the shared learner case canvas.",
-          "minLength": 120,
-          "minWords": 18
+          "label": "Complete all ten shared learner case-canvas fields: (1) purpose and beneficiaries; (2) events, patterns, and possible structures; (3) boundary and excluded perspectives; (4) stakeholders, incentives, and power; (5) evidence and unknowns; (6) business and technical constraints; (7) candidate options including do-nothing/defer; (8) negative outcomes and affected parties; (9) context sources, owners, freshness, permissions, and provenance; (10) evidence that would change the design.",
+          "minLength": 180,
+          "minWords": 28
         },
         {
           "id": "disconfirming-evidence-field",
@@ -372,7 +372,7 @@
         "options": [
           {
             "id": "a",
-            "text": "Frame 1 is better because it names a specific tool to purchase, is easier to measure, and can be implemented by the IT team without involving clinics or patients."
+            "text": "Frame 1 is better because it names a specific tool to purchase, is easier to measure, and can be implemented by the IT team without involving compliance teams or business customers."
           },
           {
             "id": "b",
@@ -504,5 +504,26 @@
     "northstar",
     "aster",
     "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-101-06-Q3"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-101-06-Q1"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-101-06-Q8"
+      ]
+    }
   ]
 }

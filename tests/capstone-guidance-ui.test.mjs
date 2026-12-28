@@ -17,7 +17,7 @@ try {
     renderCapstoneAssessment(root, window.SystemsCourse.course.capstone, window.SystemsCourse);
   });
   const text = await page.locator('#capstone-root').textContent();
-  for (const expected of ['Insuffici', 'major gaps', 'System problem brief', 'Context/dependency model', 'Both routes answer', 'Northstar', 'Aster', 'Meridian', 'Fictional data only', 'own-organisation case']) {
+  for (const expected of ['Insuffici', 'major gaps', 'System problem brief', 'Context/dependency model', 'Both routes answer', 'Northstar', 'Aster', 'Meridian', 'Fictional data only', 'own-organisation case', 'Event/solution-led', 'stop/remedy conditions are robust']) {
     assert.ok(text.toLowerCase().includes(expected.toLowerCase()), `Missing capstone guidance: ${expected}`);
   }
   console.log('Capstone guidance UI smoke passed: scale, artifact routes, case safety, and data rule render.');

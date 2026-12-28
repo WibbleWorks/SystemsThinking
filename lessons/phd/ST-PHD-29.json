@@ -476,15 +476,15 @@
   "sources": [
     {
       "id": "S6",
-      "title": "Richard P. Rumelt, *Good Strategy Bad Strategy: The Difference and Why It Matters* (Crown Business, 2011)"
+      "title": "Richard P. Rumelt, Good Strategy Bad Strategy: The Difference and Why It Matters (Crown Business, 2011)"
     },
     {
       "id": "S7",
-      "title": "Gary Klein, “Performing a Project Premortem,” *Harvard Business Review* (September 2007)"
+      "title": "Gary Klein, “Performing a Project Premortem,” Harvard Business Review (September 2007)"
     },
     {
       "id": "S3",
-      "title": "Peter Checkland, *Systems Thinking, Systems Practice* (Wiley, 1981; 1999 edition with soft systems methodology)"
+      "title": "Peter Checkland, Systems Thinking, Systems Practice (Wiley, 1981; 1999 edition with soft systems methodology)"
     },
     {
       "id": "S5",
@@ -495,5 +495,26 @@
     "northstar",
     "aster",
     "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-PHD-29-Q2"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-PHD-29-Q9"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-PHD-29-Q6"
+      ]
+    }
   ]
 }

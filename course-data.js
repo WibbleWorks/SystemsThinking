@@ -487,6 +487,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-101-01-Q3"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-101-01-Q7"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-101-01-Q5"
+              ]
+            }
           ]
         },
         {
@@ -971,6 +992,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-101-02-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-101-02-Q2"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-101-02-Q4"
+              ]
+            }
           ]
         },
         {
@@ -1455,6 +1497,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-101-03-Q6"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-101-03-Q2"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-101-03-Q5"
+              ]
+            }
           ]
         },
         {
@@ -1937,6 +2000,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-101-04-Q3"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-101-04-Q4"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-101-04-Q2"
+              ]
+            }
           ]
         },
         {
@@ -2438,6 +2522,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-101-05-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-101-05-Q3"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-101-05-Q2"
+              ]
+            }
           ]
         },
         {
@@ -2633,9 +2738,9 @@ globalThis.SYSTEMS_COURSE = {
                 },
                 {
                   "id": "canvas-fields",
-                  "label": "Complete at least the beneficiary, boundary, pattern, candidate structure, evidence, uncertainty, negative-outcome, and disconfirming-evidence fields of the shared learner case canvas.",
-                  "minLength": 120,
-                  "minWords": 18
+                  "label": "Complete all ten shared learner case-canvas fields: (1) purpose and beneficiaries; (2) events, patterns, and possible structures; (3) boundary and excluded perspectives; (4) stakeholders, incentives, and power; (5) evidence and unknowns; (6) business and technical constraints; (7) candidate options including do-nothing/defer; (8) negative outcomes and affected parties; (9) context sources, owners, freshness, permissions, and provenance; (10) evidence that would change the design.",
+                  "minLength": 180,
+                  "minWords": 28
                 },
                 {
                   "id": "disconfirming-evidence-field",
@@ -2814,7 +2919,7 @@ globalThis.SYSTEMS_COURSE = {
                 "options": [
                   {
                     "id": "a",
-                    "text": "Frame 1 is better because it names a specific tool to purchase, is easier to measure, and can be implemented by the IT team without involving clinics or patients."
+                    "text": "Frame 1 is better because it names a specific tool to purchase, is easier to measure, and can be implemented by the IT team without involving compliance teams or business customers."
                   },
                   {
                     "id": "b",
@@ -2946,6 +3051,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-101-06-Q3"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-101-06-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-101-06-Q8"
+              ]
+            }
           ]
         }
       ]
@@ -3005,9 +3131,9 @@ globalThis.SYSTEMS_COURSE = {
             "scenario": "Northstar’s operations lead asks why late deliveries remain high despite regular expediting. The team has weekly counts of customer orders, depot backlog, expediting shifts, cost pressure, and preventive maintenance deferrals.",
             "steps": [
               "Define the variables: customer orders per week, backlog of late parcels at the depot, expediting shifts per week, cost pressure index reviewed monthly, and deferred preventive maintenance tasks per month.",
-              "Sign the operational loop: customer orders up → backlog up (s); backlog up → expediting shifts up (s); expediting shifts up → backlog down (o). One o link makes this a balancing loop labelled B1.",
+              "Treat customer orders per week as an exogenous demand input. Sign the closed relief loop: backlog up → expediting shifts up (s); expediting shifts up → backlog down (o). One o link makes this a balancing loop labelled B1.",
               "Sign the cost loop: sustained expediting up → cost pressure up (s); cost pressure up → deferred maintenance up (s); deferred maintenance up → vehicle breakdowns and delivery delays up (s); delays up → cost pressure up (s). Four s links make this a reinforcing loop labelled R1.",
-              "Add a material delay on the link from backlog to planning capacity: depot rosters respond to sustained backlog after roughly two weeks. Mark the delay and attach a note that roster records and telemetry support the estimate.",
+              "Add the capacity/completions loop and a material delay: planning capacity responds to sustained backlog after roughly two weeks, and capacity up → completions up (s) → backlog down (o). Mark the 14-day delay on capacity response and attach a note that roster records and telemetry support the estimate.",
               "Attach evidence notes: link B1 backlog → expediting is supported by controller shift logs; link R1 cost pressure → deferred maintenance is a contextual judgement from manager interviews; the claim that breakdowns cause delays remains an open question pending maintenance records."
             ],
             "result": "The diagram contains a balancing loop B1 that provides short-term relief, a reinforcing loop R1 that erodes capability under sustained cost pressure, and a marked delay in the planning response. The evidence notes show which link to investigate first: whether deferred maintenance actually drives the delay pattern, and how long roster changes take."
@@ -3112,7 +3238,7 @@ globalThis.SYSTEMS_COURSE = {
                 },
                 {
                   "id": "reliefLoopType",
-                  "prompt": "How should the loop arrivals → backlog → expediting → backlog be classified?",
+                  "prompt": "How should the closed relief loop backlog → expediting shifts → backlog be classified when customer orders are an external input?",
                   "options": [
                     "Reinforcing loop R1 because the loop contains two s links and one o link",
                     "No loop because arrivals are outside the boundary",
@@ -3120,8 +3246,8 @@ globalThis.SYSTEMS_COURSE = {
                     "Balancing loop B1 because it contains exactly one o link"
                   ],
                   "expected": "Balancing loop B1 because it contains exactly one o link",
-                  "feedback": "Count only o links along the complete loop. Two s links and one o link gives an odd number of opposite links, which is balancing. Cost is a separate link, and arrivals can be part of a loop.",
-                  "explanation": "The closed path has one o link, so the loop counteracts the initial change and is balancing, labelled B1."
+                  "feedback": "Count only o links along the complete closed loop. Expediting raises when backlog rises (s), while more expediting lowers backlog (o); one o link makes the loop balancing. Cost is separate, and external arrivals are not a loop link.",
+                  "explanation": "The closed path contains one o link, so the loop counteracts the initial change and is balancing, labelled B1."
                 },
                 {
                   "id": "delayPlacement",
@@ -3488,7 +3614,30 @@ globalThis.SYSTEMS_COURSE = {
           "evidenceOptions": {
             "business": "Signed CLD with an incentive narrative and an evidence log recording each contested link, its status, and the observation that would revise it.",
             "technical": "CLD cross-referenced to queue telemetry, interface behaviour, and measured delay sources, with variable definitions and units shown beside each node."
-          }
+          },
+          "artifactPrerequisites": [
+            "101"
+          ],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-201-07-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-201-07-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-201-07-Q2"
+              ]
+            }
+          ]
         },
         {
           "id": "ST-201-08",
@@ -4021,6 +4170,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-201-08-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-201-08-Q4"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-201-08-Q1"
+              ]
+            }
           ]
         },
         {
@@ -4555,6 +4725,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-201-09-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-201-09-Q2"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-201-09-Q5"
+              ]
+            }
           ]
         },
         {
@@ -5094,6 +5285,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-201-10-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-201-10-Q4"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-201-10-Q5"
+              ]
+            }
           ]
         },
         {
@@ -5642,6 +5854,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-201-11-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-201-11-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-201-11-Q5"
+              ]
+            }
           ]
         },
         {
@@ -6191,6 +6424,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-201-12-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-201-12-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-201-12-Q6"
+              ]
+            }
           ]
         }
       ]
@@ -6622,7 +6876,7 @@ globalThis.SYSTEMS_COURSE = {
                 "id": "ST-301-13-Q8",
                 "type": "multiple-choice",
                 "cognitiveLevel": "artifact",
-                "question": "Critique this options table: 'Build net = −10.0; favourable benefit = 50.0%; probability = 50.0%; no correlation considered.' Which finding is strongest?",
+                "question": "Critique this options table: 'Build net = −10.0; favourable benefit = 50.0 value units; probability = 50.0%; no correlation considered.' Which finding is strongest?",
                 "explanation": "The table treats an illustrative probability as precise, omits a sensitivity check, and ignores correlated downside. More decimals would worsen false precision rather than repair the evidence.",
                 "difficulty": "medium",
                 "concept": "false precision and ignored correlation",
@@ -6694,6 +6948,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-301-13-Q2"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-301-13-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-301-13-Q9"
+              ]
+            }
           ]
         },
         {
@@ -7286,6 +7561,33 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-301-14-Q3"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-301-14-Q5"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-301-14-Q6"
+              ]
+            },
+            {
+              "outcomeIndex": 4,
+              "questionIds": [
+                "ST-301-14-Q8"
+              ]
+            }
           ]
         },
         {
@@ -7328,6 +7630,10 @@ globalThis.SYSTEMS_COURSE = {
             {
               "heading": "Evidence, limitations, and counter-position",
               "body": "<p>A positioning claim is only as strong as its proof. Link each claim to observable evidence such as outcome data, reliability measures, integration evidence, switching experience, or buyer research. State one limitation or counter-position so the claim can be challenged and improved.</p><p>Technical novelty, an internal feature list, or one friendly testimonial does not establish a durable position. Technical claims can also be mistaken for customer value: buyers may care about fewer missed promises or consistent resolution, not the architecture behind it. Avoid category-washing, unsupported superiority, ignoring non-consumption, and excluding affected user segments.</p>"
+            },
+            {
+              "heading": "Using Wardley evidence in positioning",
+              "body": "<p>A positioning claim should trace back to the user-anchored Wardley Map from Lesson 14: visibility and evolution evidence show which capabilities are common, which remain differentiated, and where real alternatives or substitution pressure sit. The map does not choose the category for you; it tests whether claimed differentiation is supported by component evidence rather than marketing language.</p>"
             }
           ],
           "workedExample": {
@@ -7804,6 +8110,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-301-15-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-301-15-Q5"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-301-15-Q6"
+              ]
+            }
           ]
         },
         {
@@ -8278,6 +8605,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-301-16-Q6"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-301-16-Q2"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-301-16-Q5"
+              ]
+            }
           ]
         },
         {
@@ -8800,6 +9148,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-301-17-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-301-17-Q2"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-301-17-Q9"
+              ]
+            }
           ]
         },
         {
@@ -9317,6 +9686,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-301-18-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-301-18-Q2"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-301-18-Q7"
+              ]
+            }
           ]
         }
       ]
@@ -9340,7 +9730,7 @@ globalThis.SYSTEMS_COURSE = {
           "outcomes": [
             "Define a critical failure claim and link it to controls and operating evidence in a simple safety case.",
             "Design a degraded mode that preserves essential service and accountability.",
-            "Test one control bypass or common-mode failure and specify recovery ownership."
+            "Test one control bypass or common-mode failure and specify recovery."
           ],
           "concepts": [
             "safety-case argument",
@@ -9827,11 +10217,11 @@ globalThis.SYSTEMS_COURSE = {
           "sources": [
             {
               "id": "S8",
-              "title": "Nancy G. Leveson, *Engineering a Safer World: Systems Thinking Applied to Safety* (MIT Press, 2011)"
+              "title": "Nancy G. Leveson, Engineering a Safer World: Systems Thinking Applied to Safety (MIT Press, 2011)"
             },
             {
               "id": "S7",
-              "title": "Gary Klein, “Performing a Project Premortem,” *Harvard Business Review* (September 2007)"
+              "title": "Gary Klein, “Performing a Project Premortem,” Harvard Business Review (September 2007)"
             }
           ],
           "evidenceOptions": {
@@ -9842,6 +10232,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-401-19-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-401-19-Q9"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-401-19-Q6"
+              ]
+            }
           ]
         },
         {
@@ -10345,15 +10756,15 @@ globalThis.SYSTEMS_COURSE = {
           "sources": [
             {
               "id": "S1",
-              "title": "Donella H. Meadows, *Thinking in Systems: A Primer* (Chelsea Green, 2008)"
+              "title": "Donella H. Meadows, Thinking in Systems: A Primer (Chelsea Green, 2008)"
             },
             {
               "id": "S8",
-              "title": "Nancy G. Leveson, *Engineering a Safer World: Systems Thinking Applied to Safety* (MIT Press, 2011)"
+              "title": "Nancy G. Leveson, Engineering a Safer World: Systems Thinking Applied to Safety (MIT Press, 2011)"
             },
             {
               "id": "S13",
-              "title": "Andy Neely, “The Evolution of Performance Measurement Research,” *International Journal of Operations & Production Management* 25(12) (2005)"
+              "title": "Andy Neely, “The Evolution of Performance Measurement Research,” International Journal of Operations & Production Management 25(12) (2005)"
             }
           ],
           "evidenceOptions": {
@@ -10364,6 +10775,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-401-20-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-401-20-Q8"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-401-20-Q1"
+              ]
+            }
           ]
         },
         {
@@ -10380,7 +10812,7 @@ globalThis.SYSTEMS_COURSE = {
           "outcomes": [
             "Map decision rights, incentives, information flows, and team dependencies for a service.",
             "Diagnose at least one local-optimisation or accountability failure.",
-            "Propose a team or operating change with measures, escalation, and a review trigger."
+            "Propose a team/operating change with measures, escalation, and a review trigger."
           ],
           "concepts": [
             "decision rights",
@@ -10868,19 +11300,19 @@ globalThis.SYSTEMS_COURSE = {
           "sources": [
             {
               "id": "S2",
-              "title": "Peter M. Senge, *The Fifth Discipline: The Art and Practice of the Learning Organization* (rev. ed., Doubleday, 2006)"
+              "title": "Peter M. Senge, The Fifth Discipline: The Art and Practice of the Learning Organization (rev. ed., Doubleday, 2006)"
             },
             {
               "id": "S3",
-              "title": "Peter Checkland, *Systems Thinking, Systems Practice* (Wiley, 1981; 1999 edition with soft systems methodology)"
+              "title": "Peter Checkland, Systems Thinking, Systems Practice (Wiley, 1981; 1999 edition with soft systems methodology)"
             },
             {
               "id": "S1",
-              "title": "Donella H. Meadows, *Thinking in Systems: A Primer* (Chelsea Green, 2008)"
+              "title": "Donella H. Meadows, Thinking in Systems: A Primer (Chelsea Green, 2008)"
             },
             {
               "id": "S12",
-              "title": "Jay R. Galbraith, *Designing Organizations: Strategy, Structure, and Process at the Business Unit and Enterprise Levels* (Jossey-Bass; edition varies)"
+              "title": "Jay R. Galbraith, Designing Organizations: Strategy, Structure, and Process at the Business Unit and Enterprise Levels (Jossey-Bass; edition varies)"
             }
           ],
           "evidenceOptions": {
@@ -10891,6 +11323,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-401-21-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-401-21-Q3"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-401-21-Q1"
+              ]
+            }
           ]
         },
         {
@@ -11009,7 +11462,7 @@ globalThis.SYSTEMS_COURSE = {
                 "Policy still requires dual documentation for referrals; the summary tool does not write back to the main record.",
                 "Adoption dashboard tracks logins only.",
                 "Screen-magnification users report lost section headings and navigation cues in the summary view.",
-                "Illustrative net across both clinics: (30 × 8) − (40 × 5) = 40 minutes per day saved, masking Clinic B’s burden."
+                "Clinic workloads differ; calculate any illustrative net only from the stated inputs rather than using an average as the decision measure."
               ],
               "decisions": [
                 {
@@ -11396,19 +11849,19 @@ globalThis.SYSTEMS_COURSE = {
           "sources": [
             {
               "id": "S3",
-              "title": "Peter Checkland, *Systems Thinking, Systems Practice* (Wiley, 1981; 1999 edition with soft systems methodology)"
+              "title": "Peter Checkland, Systems Thinking, Systems Practice (Wiley, 1981; 1999 edition with soft systems methodology)"
             },
             {
               "id": "S2",
-              "title": "Peter M. Senge, *The Fifth Discipline: The Art and Practice of the Learning Organization* (rev. ed., Doubleday, 2006)"
+              "title": "Peter M. Senge, The Fifth Discipline: The Art and Practice of the Learning Organization (rev. ed., Doubleday, 2006)"
             },
             {
               "id": "S19",
-              "title": "John P. Kotter, *Leading Change* (Harvard Business Review Press; edition varies)"
+              "title": "John P. Kotter, Leading Change (Harvard Business Review Press; edition varies)"
             },
             {
               "id": "S17",
-              "title": "Eric L. Trist and Kenneth W. Bamforth, “Some Social and Psychological Consequences of the Longwall Method of Coal-Getting,” *Human Relations* 4(1) (1951)"
+              "title": "Eric L. Trist and Kenneth W. Bamforth, “Some Social and Psychological Consequences of the Longwall Method of Coal-Getting,” Human Relations 4(1) (1951)"
             }
           ],
           "evidenceOptions": {
@@ -11419,6 +11872,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-401-22-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-401-22-Q4"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-401-22-Q9"
+              ]
+            }
           ]
         },
         {
@@ -11920,7 +12394,7 @@ globalThis.SYSTEMS_COURSE = {
             },
             {
               "id": "S6",
-              "title": "Richard P. Rumelt, *Good Strategy Bad Strategy: The Difference and Why It Matters* (Crown Business, 2011)"
+              "title": "Richard P. Rumelt, Good Strategy Bad Strategy: The Difference and Why It Matters (Crown Business, 2011)"
             }
           ],
           "evidenceOptions": {
@@ -11931,6 +12405,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-401-23-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-401-23-Q9"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-401-23-Q9"
+              ]
+            }
           ]
         },
         {
@@ -11947,7 +12442,7 @@ globalThis.SYSTEMS_COURSE = {
           "outcomes": [
             "Evaluate build, buy, partner, and sunset choices using strategic value, economics, risk, and reversibility.",
             "Assess dependencies, concentration, lock-in, and exit requirements.",
-            "Produce a decision record with an owner and review or exit trigger."
+            "Produce a decision record with an owner and review/exit trigger."
           ],
           "concepts": [
             "build, buy, partner, and sunset",
@@ -12056,11 +12551,11 @@ globalThis.SYSTEMS_COURSE = {
                   "prompt": "Which portfolio choice and rationale best fits document assembly?",
                   "options": [
                     "Build internally because every component should be controlled, regardless of whole-life cost or differentiation.",
-                    "Buy a configurable commodity capability with portable data and exit terms: document assembly is common, switching is manageable, and illustrative whole-life buy cost (310) is lower than build (395).",
+                    "Buy a configurable commodity capability with portable data and exit terms: document assembly is common, switching is manageable, and illustrative whole-life buy cost calculated from the stated inputs is lower than building internally.",
                     "Partner for document assembly with no exit plan or data portability terms because integration is convenient.",
                     "Sunset document assembly immediately because it is not differentiating."
                   ],
-                  "expected": "Buy a configurable commodity capability with portable data and exit terms: document assembly is common, switching is manageable, and illustrative whole-life buy cost (310) is lower than build (395).",
+                  "expected": "Buy a configurable commodity capability with portable data and exit terms: document assembly is common, switching is manageable, and illustrative whole-life buy cost calculated from the stated inputs is lower than building internally.",
                   "feedback": "Building everything ignores differentiation and cost; unmanaged partnering creates lock-in; sunsetting a needed capability strands the service.",
                   "explanation": "Buying fit here because the capability is common, switching can be made manageable with portability and exit terms, and whole-life economics favour buy under the stated illustrative assumptions."
                 },
@@ -12439,11 +12934,11 @@ globalThis.SYSTEMS_COURSE = {
             },
             {
               "id": "S6",
-              "title": "Richard P. Rumelt, *Good Strategy Bad Strategy: The Difference and Why It Matters* (Crown Business, 2011)"
+              "title": "Richard P. Rumelt, Good Strategy Bad Strategy: The Difference and Why It Matters (Crown Business, 2011)"
             },
             {
               "id": "S16",
-              "title": "Joseph Farrell and Garth Saloner, “Standardization, Compatibility, and Innovation,” *RAND Journal of Economics* 16(1) (1985)"
+              "title": "Joseph Farrell and Garth Saloner, “Standardization, Compatibility, and Innovation,” RAND Journal of Economics 16(1) (1985)"
             }
           ],
           "evidenceOptions": {
@@ -12454,6 +12949,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-401-24-Q6"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-401-24-Q4"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-401-24-Q8"
+              ]
+            }
           ]
         }
       ]
@@ -12927,21 +13443,44 @@ globalThis.SYSTEMS_COURSE = {
           "sources": [
             {
               "id": "S3",
-              "title": "Peter Checkland, *Systems Thinking, Systems Practice* (Wiley, 1981; 1999 edition with soft systems methodology)"
+              "title": "Peter Checkland, Systems Thinking, Systems Practice (Wiley, 1981; 1999 edition with soft systems methodology)"
             },
             {
               "id": "S4",
-              "title": "John D. Sterman, *Business Dynamics: Systems Thinking and Modeling for a Complex World* (Irwin/McGraw-Hill, 2000)"
+              "title": "John D. Sterman, Business Dynamics: Systems Thinking and Modeling for a Complex World (Irwin/McGraw-Hill, 2000)"
             },
             {
               "id": "S11",
-              "title": "John W. Creswell and Vicki L. Plano Clark, *Designing and Conducting Mixed Methods Research* (SAGE; edition varies)"
+              "title": "John W. Creswell and Vicki L. Plano Clark, Designing and Conducting Mixed Methods Research (SAGE; edition varies)"
             }
           ],
           "casePacks": [
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [
+            "401"
+          ],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-PHD-25-Q9"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-PHD-25-Q9"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-PHD-25-Q2"
+              ]
+            }
           ]
         },
         {
@@ -13129,28 +13668,24 @@ globalThis.SYSTEMS_COURSE = {
                   "id": "baseline",
                   "arrivals": 12,
                   "completions": 10,
-                  "backlogAfterOnePeriod": 52,
                   "note": "Baseline assumption set."
                 },
                 {
                   "id": "intervention",
                   "arrivals": 12,
                   "completions": 13,
-                  "backlogAfterOnePeriod": 49,
                   "note": "Fixed-demand intervention run."
                 },
                 {
                   "id": "induced-demand-delay",
                   "arrivals": 14,
                   "completions": 11,
-                  "backlogAfterOnePeriod": 53,
                   "note": "Sensitivity run with induced arrivals and delayed capacity."
                 },
                 {
                   "id": "extreme-zero-completions",
                   "arrivals": 12,
                   "completions": 0,
-                  "backlogAfterOnePeriod": 62,
                   "note": "Extreme-condition check that stock grows when completions stop."
                 }
               ],
@@ -13173,7 +13708,8 @@ globalThis.SYSTEMS_COURSE = {
                   "minLength": 60,
                   "minWords": 8
                 }
-              ]
+              ],
+              "sensitivityNote": "Derive the backlog after one period from the initial stock and stated flows; derived results are not pre-filled."
             }
           },
           "quiz": {
@@ -13435,17 +13971,38 @@ globalThis.SYSTEMS_COURSE = {
           "sources": [
             {
               "id": "S4",
-              "title": "John D. Sterman, *Business Dynamics: Systems Thinking and Modeling for a Complex World* (Irwin/McGraw-Hill, 2000)"
+              "title": "John D. Sterman, Business Dynamics: Systems Thinking and Modeling for a Complex World (Irwin/McGraw-Hill, 2000)"
             },
             {
               "id": "S1",
-              "title": "Donella H. Meadows, *Thinking in Systems: A Primer* (Chelsea Green, 2008)"
+              "title": "Donella H. Meadows, Thinking in Systems: A Primer (Chelsea Green, 2008)"
             }
           ],
           "casePacks": [
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-PHD-26-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-PHD-26-Q5"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-PHD-26-Q9"
+              ]
+            }
           ]
         },
         {
@@ -13924,21 +14481,42 @@ globalThis.SYSTEMS_COURSE = {
           "sources": [
             {
               "id": "S8",
-              "title": "Nancy G. Leveson, *Engineering a Safer World: Systems Thinking Applied to Safety* (MIT Press, 2011)"
+              "title": "Nancy G. Leveson, Engineering a Safer World: Systems Thinking Applied to Safety (MIT Press, 2011)"
             },
             {
               "id": "S7",
-              "title": "Gary Klein, “Performing a Project Premortem,” *Harvard Business Review* (September 2007)"
+              "title": "Gary Klein, “Performing a Project Premortem,” Harvard Business Review (September 2007)"
             },
             {
               "id": "S14",
-              "title": "Jack Stilgoe, Richard Owen, and Phil Macnaghten, “Developing a Framework for Responsible Innovation,” *Research Policy* 42(9) (2013)"
+              "title": "Jack Stilgoe, Richard Owen, and Phil Macnaghten, “Developing a Framework for Responsible Innovation,” Research Policy 42(9) (2013)"
             }
           ],
           "casePacks": [
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-PHD-27-Q2"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-PHD-27-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-PHD-27-Q9"
+              ]
+            }
           ]
         },
         {
@@ -14422,17 +15000,38 @@ globalThis.SYSTEMS_COURSE = {
             },
             {
               "id": "S16",
-              "title": "Joseph Farrell and Garth Saloner, “Standardization, Compatibility, and Innovation,” *RAND Journal of Economics* 16(1) (1985)"
+              "title": "Joseph Farrell and Garth Saloner, “Standardization, Compatibility, and Innovation,” RAND Journal of Economics 16(1) (1985)"
             },
             {
               "id": "S15",
-              "title": "Geoffrey G. Parker, Marshall W. Van Alstyne, and Sangeet Paul Choudary, *Platform Revolution* (W. W. Norton, 2016)"
+              "title": "Geoffrey G. Parker, Marshall W. Van Alstyne, and Sangeet Paul Choudary, Platform Revolution (W. W. Norton, 2016)"
             }
           ],
           "casePacks": [
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-PHD-28-Q3"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-PHD-28-Q3"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-PHD-28-Q9"
+              ]
+            }
           ]
         },
         {
@@ -14913,15 +15512,15 @@ globalThis.SYSTEMS_COURSE = {
           "sources": [
             {
               "id": "S6",
-              "title": "Richard P. Rumelt, *Good Strategy Bad Strategy: The Difference and Why It Matters* (Crown Business, 2011)"
+              "title": "Richard P. Rumelt, Good Strategy Bad Strategy: The Difference and Why It Matters (Crown Business, 2011)"
             },
             {
               "id": "S7",
-              "title": "Gary Klein, “Performing a Project Premortem,” *Harvard Business Review* (September 2007)"
+              "title": "Gary Klein, “Performing a Project Premortem,” Harvard Business Review (September 2007)"
             },
             {
               "id": "S3",
-              "title": "Peter Checkland, *Systems Thinking, Systems Practice* (Wiley, 1981; 1999 edition with soft systems methodology)"
+              "title": "Peter Checkland, Systems Thinking, Systems Practice (Wiley, 1981; 1999 edition with soft systems methodology)"
             },
             {
               "id": "S5",
@@ -14932,6 +15531,27 @@ globalThis.SYSTEMS_COURSE = {
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-PHD-29-Q2"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-PHD-29-Q9"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-PHD-29-Q6"
+              ]
+            }
           ]
         },
         {
@@ -15356,19 +15976,19 @@ globalThis.SYSTEMS_COURSE = {
           "sources": [
             {
               "id": "S1",
-              "title": "Donella H. Meadows, *Thinking in Systems: A Primer* (Chelsea Green, 2008)"
+              "title": "Donella H. Meadows, Thinking in Systems: A Primer (Chelsea Green, 2008)"
             },
             {
               "id": "S2",
-              "title": "Peter M. Senge, *The Fifth Discipline: The Art and Practice of the Learning Organization* (rev. ed., Doubleday, 2006)"
+              "title": "Peter M. Senge, The Fifth Discipline: The Art and Practice of the Learning Organization (rev. ed., Doubleday, 2006)"
             },
             {
               "id": "S3",
-              "title": "Peter Checkland, *Systems Thinking, Systems Practice* (Wiley, 1981; 1999 edition with soft systems methodology)"
+              "title": "Peter Checkland, Systems Thinking, Systems Practice (Wiley, 1981; 1999 edition with soft systems methodology)"
             },
             {
               "id": "S4",
-              "title": "John D. Sterman, *Business Dynamics: Systems Thinking and Modeling for a Complex World* (Irwin/McGraw-Hill, 2000)"
+              "title": "John D. Sterman, Business Dynamics: Systems Thinking and Modeling for a Complex World (Irwin/McGraw-Hill, 2000)"
             },
             {
               "id": "S5",
@@ -15376,29 +15996,56 @@ globalThis.SYSTEMS_COURSE = {
             },
             {
               "id": "S6",
-              "title": "Richard P. Rumelt, *Good Strategy Bad Strategy: The Difference and Why It Matters* (Crown Business, 2011)"
+              "title": "Richard P. Rumelt, Good Strategy Bad Strategy: The Difference and Why It Matters (Crown Business, 2011)"
             },
             {
               "id": "S7",
-              "title": "Gary Klein, “Performing a Project Premortem,” *Harvard Business Review* (September 2007)"
+              "title": "Gary Klein, “Performing a Project Premortem,” Harvard Business Review (September 2007)"
             },
             {
               "id": "S8",
-              "title": "Nancy G. Leveson, *Engineering a Safer World: Systems Thinking Applied to Safety* (MIT Press, 2011)"
+              "title": "Nancy G. Leveson, Engineering a Safer World: Systems Thinking Applied to Safety (MIT Press, 2011)"
             },
             {
               "id": "S11",
-              "title": "John W. Creswell and Vicki L. Plano Clark, *Designing and Conducting Mixed Methods Research* (SAGE; edition varies)"
+              "title": "John W. Creswell and Vicki L. Plano Clark, Designing and Conducting Mixed Methods Research (SAGE; edition varies)"
             },
             {
               "id": "S18",
-              "title": "Alexander Osterwalder and Yves Pigneur, *Business Model Generation* (Wiley, 2010)"
+              "title": "Alexander Osterwalder and Yves Pigneur, Business Model Generation (Wiley, 2010)"
             }
           ],
           "casePacks": [
             "northstar",
             "aster",
             "meridian"
+          ],
+          "artifactPrerequisites": [],
+          "outcomeAssessment": [
+            {
+              "outcomeIndex": 1,
+              "questionIds": [
+                "ST-PHD-30-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 2,
+              "questionIds": [
+                "ST-PHD-30-Q4"
+              ]
+            },
+            {
+              "outcomeIndex": 3,
+              "questionIds": [
+                "ST-PHD-30-Q1"
+              ]
+            },
+            {
+              "outcomeIndex": 4,
+              "questionIds": [
+                "ST-PHD-30-Q9"
+              ]
+            }
           ]
         }
       ]
@@ -15491,37 +16138,79 @@ globalThis.SYSTEMS_COURSE = {
           "id": "C1",
           "title": "Problem-system and stakeholder/boundary framing",
           "risk": false,
-          "description": "Clear evidence-linked problem system; justified boundary; material perspectives, exclusions, and uncertainties critically examined."
+          "description": "Clear evidence-linked problem system; justified boundary; material perspectives, exclusions, and uncertainties critically examined.",
+          "descriptors": {
+            "0": "Missing or not assessable",
+            "1": "Event/solution-led; major stakeholder or boundary omissions",
+            "2": "Some systemic structure and perspectives, but important gaps or weak evidence",
+            "3": "Clear, evidence-linked problem system; justified boundary and material perspectives",
+            "4": "Insightful multi-perspective framing; alternatives, exclusions, and uncertainties are critically examined"
+          }
         },
         {
           "id": "C2",
           "title": "Evidence and inquiry quality",
           "risk": false,
-          "description": "Proportionate traceable methods; provenance, ethics, triangulation, limitations, uncertainty, and disconfirming evidence shape conclusions."
+          "description": "Proportionate traceable methods; provenance, ethics, triangulation, limitations, uncertainty, and disconfirming evidence shape conclusions.",
+          "descriptors": {
+            "0": "Missing or not assessable",
+            "1": "Unsupported claims; no viable method or provenance",
+            "2": "Partial evidence plan; limited triangulation, ethics, or disconfirmation",
+            "3": "Proportionate, traceable methods; sources, limits, and uncertainties are explicit",
+            "4": "Robust triangulation and reproducibility; disconfirming evidence and claim boundaries materially shape conclusions"
+          }
         },
         {
           "id": "C3",
           "title": "Genuine options and evaluation under uncertainty",
           "risk": false,
-          "description": "At least three mechanism-different options compared transparently with scenarios, sensitivity, downside, reversibility, and decision triggers."
+          "description": "At least three mechanism-different options compared transparently with scenarios, sensitivity, downside, reversibility, and decision triggers.",
+          "descriptors": {
+            "0": "Missing or not assessable",
+            "1": "Fewer than three options or only superficial variants; no evaluation",
+            "2": "Three options but limited differentiation, scenarios, sensitivity, or reversibility",
+            "3": "At least three genuine options compared transparently with downside and decision triggers",
+            "4": "Options explore fundamentally different mechanisms; evaluation reveals trade-offs and changes the commitment path"
+          }
         },
         {
           "id": "C4",
           "title": "Wardley, positioning, and evolution reasoning",
           "risk": false,
-          "description": "User-anchored evidence-based map and position; constraints, perspectives, limitations, causal complement, and conditional paths including persistent differentiation."
+          "description": "User-anchored evidence-based map and position; constraints, perspectives, limitations, causal complement, and conditional paths including persistent differentiation.",
+          "descriptors": {
+            "0": "Missing or not assessable",
+            "1": "Technology-first map; positioning or roadmap absent/unsupported",
+            "2": "Map or positioning partially complete; single perspective or deterministic evolution",
+            "3": "User-anchored, evidence-based map and position; constraints, perspectives, limits, and conditional paths included",
+            "4": "Map complements causal modelling and materially informs positioning/portfolio choices; strong counter-scenarios and evidence gates"
+          }
         },
         {
           "id": "C5",
           "title": "Service/socio-technical design, metrics, and feasibility",
           "risk": false,
-          "description": "Coherent feasible blueprint with human work, responsibilities, degraded operation, outcomes, guardrails, and testable governance."
+          "description": "Coherent feasible blueprint with human work, responsibilities, degraded operation, outcomes, guardrails, and testable governance.",
+          "descriptors": {
+            "0": "Missing or not assessable",
+            "1": "Artifacts disconnected; human work, ownership, or feasibility largely absent",
+            "2": "Partial blueprint and metrics; important ownership, failure-path, or feasibility gaps",
+            "3": "Coherent feasible blueprint with responsibilities, degraded operation, outcomes/guardrails, and governance",
+            "4": "Elegant cross-layer coherence; invisible work and failure paths are addressed; measures and operations are testable"
+          }
         },
         {
           "id": "C6",
           "title": "Negative-outcome/risk reasoning and governance",
           "risk": true,
-          "description": "Specific pre-mortem and anticipatory governance with controls, owners, triggers, remedies, residual-risk decisions, design changes, and stop conditions."
+          "description": "Specific pre-mortem and anticipatory governance with controls, owners, triggers, remedies, residual-risk decisions, design changes, and stop conditions.",
+          "descriptors": {
+            "0": "Missing or not assessable",
+            "1": "Generic risks; no usable controls, owners, or triggers",
+            "2": "Some specific harms and controls, but residual risk, remedy, or decision changes are incomplete",
+            "3": "Specific pre-mortem leads to controls, owners, triggers, residual-risk decisions, and design changes",
+            "4": "Anticipatory, participation-aware governance addresses externalities and common-mode failures; stop/remedy conditions are robust"
+          }
         }
       ],
       "passRule": {
@@ -15631,6 +16320,10 @@ globalThis.SYSTEMS_COURSE = {
         {
           "id": "evidenceGaps",
           "label": "Evidence gaps and a disconfirming observation are named."
+        },
+        {
+          "id": "crossReference",
+          "label": "Business and technical claims cross-reference the same facts."
         }
       ],
       "failureSignatures": [
@@ -15673,6 +16366,10 @@ globalThis.SYSTEMS_COURSE = {
         {
           "id": "evidenceGapRegister",
           "label": "Evidence gaps and disconfirming observation"
+        },
+        {
+          "id": "tenFieldCaseCanvas",
+          "label": "Completed ten-field learner case canvas"
         }
       ]
     },
@@ -15707,6 +16404,10 @@ globalThis.SYSTEMS_COURSE = {
         {
           "id": "cardCoherence",
           "label": "Strategy, service, and architecture cards align IDs, assumptions, measures, and controls."
+        },
+        {
+          "id": "negativeOutcomeVisible",
+          "label": "At least one negative outcome and affected party remain visible."
         }
       ],
       "failureSignatures": [
@@ -15935,6 +16636,10 @@ globalThis.SYSTEMS_COURSE = {
         {
           "id": "standardsPlatformCounterScenario",
           "label": "Standards/platform analysis includes winners, losers, portability, and a non-commodity counter-scenario."
+        },
+        {
+          "id": "sourceQualityAssessment",
+          "label": "Source-quality, provenance, and claim limitations are assessed."
         }
       ],
       "failureSignatures": [
@@ -15969,6 +16674,10 @@ globalThis.SYSTEMS_COURSE = {
         {
           "id": "standardsPlatformCounterScenario",
           "label": "Standards/platform analysis and counter-scenario"
+        },
+        {
+          "id": "sourceQualityAssessment",
+          "label": "Two-page memo source-quality, provenance, and limitations assessment"
         }
       ]
     }

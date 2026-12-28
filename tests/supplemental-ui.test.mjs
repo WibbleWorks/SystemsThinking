@@ -107,6 +107,28 @@ test('malformed and empty lesson fragments preserve unsaved work', async () => {
   }
 });
 
+test('passing a lesson unlocks next pagination without reload', async () => {
+  const { context, page } = await openPage();
+  try {
+    assert.equal(await page.locator('#next-lesson').isDisabled(), true);
+    await page.evaluate(() => {
+      const api = window.SystemsCourse;
+      const lesson = api.lessons.find((item) => item.id === 'ST-101-01');
+      const questions = lesson.quiz.questions.slice(0, lesson.quiz.sampleSize);
+      const possible = questions.reduce((total, question) => total + (question.type === 'constructed-response' ? question.rubric.reduce((sum, criterion) => sum + criterion.points, 0) : 1), 0);
+      api.recordAttempt(lesson.id, {
+        passed: true, score: 100, earned: possible, possible,
+        completedAt: new Date().toISOString(),
+        questionIds: questions.map((question) => question.id), conceptScores: {},
+      });
+    });
+    assert.equal(await page.locator('#next-lesson').isDisabled(), false, 'Passing a lesson must unlock next-lesson pagination immediately');
+    assert.match(await page.locator('#next-lesson').textContent(), /What Counts as Context|Elements, Interconnections, and Purposes/);
+  } finally {
+    await context.close();
+  }
+});
+
 test('default first lesson reflows at 320px including the case selector', async () => {
   const { context, page } = await openPage({ width: 320 });
   try {

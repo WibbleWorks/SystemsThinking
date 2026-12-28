@@ -74,7 +74,7 @@ async function networkFirst(request, cacheKey, shellRoute, navigation) {
     return Response.error();
   }
   if (response.ok) {
-    if (response.status === 200 && (!shellRoute || isAppShellResponse(response))) {
+    if (response.status === 200 && (!shellRoute || (navigation && isAppShellResponse(response)))) {
       try {
         const cache = await caches.open(CACHE);
         await cache.put(cacheKey, response.clone());

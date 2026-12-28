@@ -206,7 +206,7 @@ try {
   assert.equal(await page.locator('#nano-project-panel').count(), 1);
   assert.equal(await page.locator('#nano-complete').isDisabled(), true);
   await completeQuiz(nanoLesson);
-  await page.locator('#nano-project-panel textarea').evaluateAll((inputs) => inputs.forEach((input) => { input.value = `Fixture ${input.dataset.artifactField} artifact (test data)`; input.dispatchEvent(new Event('input', { bubbles: true })); }));
+  await page.locator('#nano-project-panel textarea').evaluateAll((inputs) => inputs.forEach((input) => { input.value = `Fixture ${input.dataset.artifactField} includes evidence, provenance, limitations, and traceable reasoning`; input.dispatchEvent(new Event('input', { bubbles: true })); }));
   await page.locator('#nano-project-panel input[type="checkbox"]').evaluateAll((inputs) => inputs.forEach((input) => { input.checked = true; input.dispatchEvent(new Event('change', { bubbles: true })); }));
   assert.equal(await page.locator('#nano-complete').isEnabled(), true);
   await page.locator('#nano-complete').click();
@@ -219,9 +219,9 @@ try {
   assert.equal(await page.locator('#proposal-review-panel').count(), 1);
   await completeQuiz(proposal);
   assert.equal(await page.evaluate(() => window.SystemsCourse.canAccess('ST-PHD-30')), false, 'Lesson 29 completion without proposal evidence must not unlock Lesson 30');
-  await page.locator('#proposal-artifact').fill('Fixture proposal artifact (test data)');
-  await page.locator('#proposal-panel-feedback').fill('Fixture panel feedback (test data; not human review)');
-  await page.locator('#proposal-revision-log').fill('Fixture revision log (test data)');
+  await page.locator('#proposal-artifact').fill('Fixture proposal artifact with architecture, risk, and evaluation evidence');
+  await page.locator('#proposal-panel-feedback').fill('Fixture panel feedback with architecture, risk, and economic challenges');
+  await page.locator('#proposal-revision-log').fill('Fixture revision log recording responses, decisions, and unresolved disagreements');
   await page.locator('#proposal-reviewer-name').fill('Fixture Reviewer (test data)');
   await page.locator('#proposal-reviewer-role').fill('Automated fixture metadata; not independent human review');
   await page.locator('#proposal-reviewed-at').evaluate((input) => { input.value = new Date().toISOString(); });

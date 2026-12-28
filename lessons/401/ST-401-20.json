@@ -6,7 +6,9 @@
   "subtitle": "Design outcome, leading, and guardrail measures with named owners, limits, and trigger-linked action",
   "estimatedMinutes": 40,
   "difficulty": "expert",
-  "prerequisites": ["ST-401-19"],
+  "prerequisites": [
+    "ST-401-19"
+  ],
   "outcomes": [
     "Define an outcome metric, leading indicator, and guardrail for one design.",
     "Specify source, owner, frequency, limitations, and a trigger-linked action for each.",
@@ -230,12 +232,26 @@
         "difficulty": "easy",
         "concept": "metric types",
         "options": [
-          { "id": "a", "text": "Leading indicators report final outcomes after the quarter, lagging metrics predict them, and guardrails are bonus targets" },
-          { "id": "b", "text": "All three are synonyms for key performance indicators and differ only in how they are displayed" },
-          { "id": "c", "text": "Lagging outcomes show results after the fact, leading indicators may provide earlier warning as testable hypotheses, and guardrails constrain harm or displacement" },
-          { "id": "d", "text": "Guardrails are chosen because they always improve fastest, and leading indicators prove causation immediately" }
+          {
+            "id": "a",
+            "text": "Leading indicators report final outcomes after the quarter, lagging metrics predict them, and guardrails are bonus targets"
+          },
+          {
+            "id": "b",
+            "text": "All three are synonyms for key performance indicators and differ only in how they are displayed"
+          },
+          {
+            "id": "c",
+            "text": "Lagging outcomes show results after the fact, leading indicators may provide earlier warning as testable hypotheses, and guardrails constrain harm or displacement"
+          },
+          {
+            "id": "d",
+            "text": "Guardrails are chosen because they always improve fastest, and leading indicators prove causation immediately"
+          }
         ],
-        "correctOptionIds": ["c"]
+        "correctOptionIds": [
+          "c"
+        ]
       },
       {
         "id": "ST-401-20-Q2",
@@ -246,12 +262,26 @@
         "difficulty": "easy",
         "concept": "governance owner",
         "options": [
-          { "id": "a", "text": "A shared inbox that receives all metric alerts so anyone can look at them" },
-          { "id": "b", "text": "A named role with authority to interpret the signal and change policy or workflow when a trigger fires" },
-          { "id": "c", "text": "The team that built the dashboard, regardless of which decisions the metric affects" },
-          { "id": "d", "text": "A committee that meets annually to approve the dashboard layout" }
+          {
+            "id": "a",
+            "text": "A shared inbox that receives all metric alerts so anyone can look at them"
+          },
+          {
+            "id": "b",
+            "text": "A named role with authority to interpret the signal and change policy or workflow when a trigger fires"
+          },
+          {
+            "id": "c",
+            "text": "The team that built the dashboard, regardless of which decisions the metric affects"
+          },
+          {
+            "id": "d",
+            "text": "A committee that meets annually to approve the dashboard layout"
+          }
         ],
-        "correctOptionIds": ["b"]
+        "correctOptionIds": [
+          "b"
+        ]
       },
       {
         "id": "ST-401-20-Q3",
@@ -262,12 +292,26 @@
         "difficulty": "medium",
         "concept": "balanced metric set",
         "options": [
-          { "id": "a", "text": "Average resolution time as the sole target, with a monthly dashboard screenshot" },
-          { "id": "b", "text": "Number of alerts and dashboard views as the outcome, with staff logins as the guardrail" },
-          { "id": "c", "text": "Exception volume only, because exceptions are easy to count" },
-          { "id": "d", "text": "Requests resolved correctly within policy as the outcome, evidence completeness at first review as a candidate leading indicator, and speed, rework, and fairness gap as guardrails" }
+          {
+            "id": "a",
+            "text": "Average resolution time as the sole target, with a monthly dashboard screenshot"
+          },
+          {
+            "id": "b",
+            "text": "Number of alerts and dashboard views as the outcome, with staff logins as the guardrail"
+          },
+          {
+            "id": "c",
+            "text": "Exception volume only, because exceptions are easy to count"
+          },
+          {
+            "id": "d",
+            "text": "Requests resolved correctly within policy as the outcome, evidence completeness at first review as a candidate leading indicator, and speed, rework, and fairness gap as guardrails"
+          }
         ],
-        "correctOptionIds": ["d"]
+        "correctOptionIds": [
+          "d"
+        ]
       },
       {
         "id": "ST-401-20-Q4",
@@ -278,12 +322,26 @@
         "difficulty": "medium",
         "concept": "trigger and action",
         "options": [
-          { "id": "a", "text": "If rework exceeds 12% for two consecutive weeks, the named operations owner pauses the speed target, audits a sample, and documents a policy or workflow change within five business days" },
-          { "id": "b", "text": "If rework rises at all, send the dashboard to all managers with a note to monitor it" },
-          { "id": "c", "text": "If rework rises, automatically close open exceptions so the queue looks smaller" },
-          { "id": "d", "text": "If rework is discussed in the quarterly review, form a working group to consider a future threshold" }
+          {
+            "id": "a",
+            "text": "If rework exceeds 12% for two consecutive weeks, the named operations owner pauses the speed target, audits a sample, and documents a policy or workflow change within five business days"
+          },
+          {
+            "id": "b",
+            "text": "If rework rises at all, send the dashboard to all managers with a note to monitor it"
+          },
+          {
+            "id": "c",
+            "text": "If rework rises, automatically close open exceptions so the queue looks smaller"
+          },
+          {
+            "id": "d",
+            "text": "If rework is discussed in the quarterly review, form a working group to consider a future threshold"
+          }
         ],
-        "correctOptionIds": ["a"]
+        "correctOptionIds": [
+          "a"
+        ]
       },
       {
         "id": "ST-401-20-Q5",
@@ -294,12 +352,26 @@
         "difficulty": "medium",
         "concept": "data-quality limitation",
         "options": [
-          { "id": "a", "text": "The metric is valid because dashboards are automated and therefore objective" },
-          { "id": "b", "text": "Event identity, linkage, and freshness are compromised, so rework is likely understated; reconcile definitions and linkage, report missingness, and add a data-quality owner before acting on the trend" },
-          { "id": "c", "text": "The solution is to collect more telemetry from every staff device to increase sample size" },
-          { "id": "d", "text": "Rework should be removed from the metric set because it is hard to measure" }
+          {
+            "id": "a",
+            "text": "The metric is valid because dashboards are automated and therefore objective"
+          },
+          {
+            "id": "b",
+            "text": "Event identity, linkage, and freshness are compromised, so rework is likely understated; reconcile definitions and linkage, report missingness, and add a data-quality owner before acting on the trend"
+          },
+          {
+            "id": "c",
+            "text": "The solution is to collect more telemetry from every staff device to increase sample size"
+          },
+          {
+            "id": "d",
+            "text": "Rework should be removed from the metric set because it is hard to measure"
+          }
         ],
-        "correctOptionIds": ["b"]
+        "correctOptionIds": [
+          "b"
+        ]
       },
       {
         "id": "ST-401-20-Q6",
@@ -310,12 +382,26 @@
         "difficulty": "hard",
         "concept": "metric-induced behaviour",
         "options": [
-          { "id": "a", "text": "The trend proves agents are faster, so the target should be tightened further" },
-          { "id": "b", "text": "The trend is random variation and does not require a governance response" },
-          { "id": "c", "text": "The metric is rewarding premature closure and displaced rework; link reopened work to the original request, add a correct-outcome measure and rework guardrail, and review the incentive with the owner" },
-          { "id": "d", "text": "The correct response is to hide the rework queue from agents so they focus on speed" }
+          {
+            "id": "a",
+            "text": "The trend proves agents are faster, so the target should be tightened further"
+          },
+          {
+            "id": "b",
+            "text": "The trend is random variation and does not require a governance response"
+          },
+          {
+            "id": "c",
+            "text": "The metric is rewarding premature closure and displaced rework; link reopened work to the original request, add a correct-outcome measure and rework guardrail, and review the incentive with the owner"
+          },
+          {
+            "id": "d",
+            "text": "The correct response is to hide the rework queue from agents so they focus on speed"
+          }
         ],
-        "correctOptionIds": ["c"]
+        "correctOptionIds": [
+          "c"
+        ]
       },
       {
         "id": "ST-401-20-Q7",
@@ -326,12 +412,26 @@
         "difficulty": "medium",
         "concept": "Goodhart-style gaming",
         "options": [
-          { "id": "a", "text": "A team reviews a data-quality limitation and reports missing cases alongside the metric" },
-          { "id": "b", "text": "An owner pauses a target after a guardrail breach and audits a sample" },
-          { "id": "c", "text": "A leading indicator is tested against later outcomes across cohorts before use" },
-          { "id": "d", "text": "Staff close requests without resolving them or deny difficult exceptions to meet a target while the underlying outcome worsens" }
+          {
+            "id": "a",
+            "text": "A team reviews a data-quality limitation and reports missing cases alongside the metric"
+          },
+          {
+            "id": "b",
+            "text": "An owner pauses a target after a guardrail breach and audits a sample"
+          },
+          {
+            "id": "c",
+            "text": "A leading indicator is tested against later outcomes across cohorts before use"
+          },
+          {
+            "id": "d",
+            "text": "Staff close requests without resolving them or deny difficult exceptions to meet a target while the underlying outcome worsens"
+          }
         ],
-        "correctOptionIds": ["d"]
+        "correctOptionIds": [
+          "d"
+        ]
       },
       {
         "id": "ST-401-20-Q8",
@@ -342,12 +442,27 @@
         "difficulty": "medium",
         "concept": "alert governance critique",
         "options": [
-          { "id": "a", "text": "The rework alert has no named owner and no concrete action" },
-          { "id": "b", "text": "The fairness alert has no trigger-linked action or authority to respond" },
-          { "id": "c", "text": "The rework alert records its event definition and data owner" },
-          { "id": "d", "text": "The fairness alert appears in a weekly review calendar" }
+          {
+            "id": "a",
+            "text": "The rework alert has no named owner and no concrete action"
+          },
+          {
+            "id": "b",
+            "text": "The fairness alert has no trigger-linked action or authority to respond"
+          },
+          {
+            "id": "c",
+            "text": "The rework alert records its event definition and data owner"
+          },
+          {
+            "id": "d",
+            "text": "The fairness alert appears in a weekly review calendar"
+          }
         ],
-        "correctOptionIds": ["a", "b"]
+        "correctOptionIds": [
+          "a",
+          "b"
+        ]
       },
       {
         "id": "ST-401-20-Q9",
@@ -358,32 +473,71 @@
         "difficulty": "hard",
         "concept": "leading-indicator evidence",
         "options": [
-          { "id": "a", "text": "Track completeness and later correct resolution prospectively across cohorts, examine lag, confounders, missingness, and disconfirming cases before treating the relationship as causal" },
-          { "id": "b", "text": "Observe that completeness and resolution both rose in one month and conclude the leading indicator is proven" },
-          { "id": "c", "text": "Ask managers whether completeness feels like a good early warning and adopt it if they agree" },
-          { "id": "d", "text": "Replace the outcome metric with completeness so the dashboard has fewer columns" }
+          {
+            "id": "a",
+            "text": "Track completeness and later correct resolution prospectively across cohorts, examine lag, confounders, missingness, and disconfirming cases before treating the relationship as causal"
+          },
+          {
+            "id": "b",
+            "text": "Observe that completeness and resolution both rose in one month and conclude the leading indicator is proven"
+          },
+          {
+            "id": "c",
+            "text": "Ask managers whether completeness feels like a good early warning and adopt it if they agree"
+          },
+          {
+            "id": "d",
+            "text": "Replace the outcome metric with completeness so the dashboard has fewer columns"
+          }
         ],
-        "correctOptionIds": ["a"]
+        "correctOptionIds": [
+          "a"
+        ]
       }
     ]
   },
   "sources": [
     {
       "id": "S1",
-      "title": "Donella H. Meadows, *Thinking in Systems: A Primer* (Chelsea Green, 2008)"
+      "title": "Donella H. Meadows, Thinking in Systems: A Primer (Chelsea Green, 2008)"
     },
     {
       "id": "S8",
-      "title": "Nancy G. Leveson, *Engineering a Safer World: Systems Thinking Applied to Safety* (MIT Press, 2011)"
+      "title": "Nancy G. Leveson, Engineering a Safer World: Systems Thinking Applied to Safety (MIT Press, 2011)"
     },
     {
       "id": "S13",
-      "title": "Andy Neely, “The Evolution of Performance Measurement Research,” *International Journal of Operations & Production Management* 25(12) (2005)"
+      "title": "Andy Neely, “The Evolution of Performance Measurement Research,” International Journal of Operations & Production Management 25(12) (2005)"
     }
   ],
   "evidenceOptions": {
     "business": "Metric tree, incentive and behavioural risk analysis, governance charter, and trigger-linked action register.",
     "technical": "Dashboard and telemetry specification with event definitions, data-quality tests, guardrails, provenance, and alert-runbook links."
   },
-  "casePacks": ["northstar", "aster", "meridian"]
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-401-20-Q1"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-401-20-Q8"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-401-20-Q1"
+      ]
+    }
+  ]
 }

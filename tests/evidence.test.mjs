@@ -266,7 +266,7 @@ test('evidence quality rejects repeated characters, placeholder text, and forged
   const original = validProgress();
   original.proposalReview = null;
   original.capstoneResult = null;
-  for (const placeholder of ['xxxxxxxxxxxxxxxxxxxx', 'test data test data test data', 'placeholder placeholder placeholder', 'asdf asdf asdf asdf asdf']) {
+  for (const placeholder of ['xxxxxxxxxxxxxxxxxxxx', 'test data test data test data', 'placeholder placeholder placeholder', 'asdf asdf asdf asdf asdf', 'alpha beta gamma alpha beta gamma alpha', 'evidence evidence evidence evidence evidence evidence']) {
     assert.throws(
       () => progressApi.recordProposalReview(original, validProposal({ proposalArtifact: placeholder }), lessons),
       /meaningful|placeholder|artifact/i,

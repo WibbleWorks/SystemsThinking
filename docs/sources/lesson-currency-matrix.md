@@ -35,4 +35,4 @@ Every lesson uses foundational concepts and fictional case data. Fast-moving mar
 | ST-PHD-29 | S6, S7, S3, S5 | Foundational proposal/defence; case-specific market/vendor/standards/regulatory refresh OPEN. |
 | ST-PHD-30 | S1, S2, S3, S4, S5, S6, S7, S8, S11, S18 | Foundational synthesis; every fast-moving claim and source revalidated at submission. OPEN human gates. |
 
-**Currency rule:** Do not add current vendor prices, context/model limits, API features, cache/tool charging rules, adoption claims, legal conclusions, or market facts without dated primary-source evidence and appropriate qualified review.
+**Currency rule:** Do not add current vendor prices, product limits, API features, licensing/charging terms, adoption claims, legal conclusions, or market facts without dated primary-source evidence and appropriate qualified review.

@@ -48,9 +48,9 @@
     "scenario": "Northstar’s operations lead asks why late deliveries remain high despite regular expediting. The team has weekly counts of customer orders, depot backlog, expediting shifts, cost pressure, and preventive maintenance deferrals.",
     "steps": [
       "Define the variables: customer orders per week, backlog of late parcels at the depot, expediting shifts per week, cost pressure index reviewed monthly, and deferred preventive maintenance tasks per month.",
-      "Sign the operational loop: customer orders up → backlog up (s); backlog up → expediting shifts up (s); expediting shifts up → backlog down (o). One o link makes this a balancing loop labelled B1.",
+      "Treat customer orders per week as an exogenous demand input. Sign the closed relief loop: backlog up → expediting shifts up (s); expediting shifts up → backlog down (o). One o link makes this a balancing loop labelled B1.",
       "Sign the cost loop: sustained expediting up → cost pressure up (s); cost pressure up → deferred maintenance up (s); deferred maintenance up → vehicle breakdowns and delivery delays up (s); delays up → cost pressure up (s). Four s links make this a reinforcing loop labelled R1.",
-      "Add a material delay on the link from backlog to planning capacity: depot rosters respond to sustained backlog after roughly two weeks. Mark the delay and attach a note that roster records and telemetry support the estimate.",
+      "Add the capacity/completions loop and a material delay: planning capacity responds to sustained backlog after roughly two weeks, and capacity up → completions up (s) → backlog down (o). Mark the 14-day delay on capacity response and attach a note that roster records and telemetry support the estimate.",
       "Attach evidence notes: link B1 backlog → expediting is supported by controller shift logs; link R1 cost pressure → deferred maintenance is a contextual judgement from manager interviews; the claim that breakdowns cause delays remains an open question pending maintenance records."
     ],
     "result": "The diagram contains a balancing loop B1 that provides short-term relief, a reinforcing loop R1 that erodes capability under sustained cost pressure, and a marked delay in the planning response. The evidence notes show which link to investigate first: whether deferred maintenance actually drives the delay pattern, and how long roster changes take."
@@ -155,7 +155,7 @@
         },
         {
           "id": "reliefLoopType",
-          "prompt": "How should the loop arrivals → backlog → expediting → backlog be classified?",
+          "prompt": "How should the closed relief loop backlog → expediting shifts → backlog be classified when customer orders are an external input?",
           "options": [
             "Reinforcing loop R1 because the loop contains two s links and one o link",
             "No loop because arrivals are outside the boundary",
@@ -163,8 +163,8 @@
             "Balancing loop B1 because it contains exactly one o link"
           ],
           "expected": "Balancing loop B1 because it contains exactly one o link",
-          "feedback": "Count only o links along the complete loop. Two s links and one o link gives an odd number of opposite links, which is balancing. Cost is a separate link, and arrivals can be part of a loop.",
-          "explanation": "The closed path has one o link, so the loop counteracts the initial change and is balancing, labelled B1."
+          "feedback": "Count only o links along the complete closed loop. Expediting raises when backlog rises (s), while more expediting lowers backlog (o); one o link makes the loop balancing. Cost is separate, and external arrivals are not a loop link.",
+          "explanation": "The closed path contains one o link, so the loop counteracts the initial change and is balancing, labelled B1."
         },
         {
           "id": "delayPlacement",
@@ -531,5 +531,28 @@
   "evidenceOptions": {
     "business": "Signed CLD with an incentive narrative and an evidence log recording each contested link, its status, and the observation that would revise it.",
     "technical": "CLD cross-referenced to queue telemetry, interface behaviour, and measured delay sources, with variable definitions and units shown beside each node."
-  }
+  },
+  "artifactPrerequisites": [
+    "101"
+  ],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-201-07-Q1"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-201-07-Q1"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-201-07-Q2"
+      ]
+    }
+  ]
 }

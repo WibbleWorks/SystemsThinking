@@ -6,11 +6,13 @@
   "subtitle": "Map decision rights, information flows, and incentives, then redesign teams around observed behaviour",
   "estimatedMinutes": 45,
   "difficulty": "expert",
-  "prerequisites": ["ST-401-20"],
+  "prerequisites": [
+    "ST-401-20"
+  ],
   "outcomes": [
     "Map decision rights, incentives, information flows, and team dependencies for a service.",
     "Diagnose at least one local-optimisation or accountability failure.",
-    "Propose a team or operating change with measures, escalation, and a review trigger."
+    "Propose a team/operating change with measures, escalation, and a review trigger."
   ],
   "concepts": [
     "decision rights",
@@ -231,12 +233,26 @@
         "difficulty": "easy",
         "concept": "team-design dimensions",
         "options": [
-          { "id": "a", "text": "Office layout, job titles, meeting cadence, and headcount" },
-          { "id": "b", "text": "Decision rights, incentives, information flows, team dependencies and interfaces, measures, and escalation or review triggers" },
-          { "id": "c", "text": "Budget codes, reporting lines, performance ratings, and annual goals" },
-          { "id": "d", "text": "Technical architecture, vendor contracts, support tickets, and release dates" }
+          {
+            "id": "a",
+            "text": "Office layout, job titles, meeting cadence, and headcount"
+          },
+          {
+            "id": "b",
+            "text": "Decision rights, incentives, information flows, team dependencies and interfaces, measures, and escalation or review triggers"
+          },
+          {
+            "id": "c",
+            "text": "Budget codes, reporting lines, performance ratings, and annual goals"
+          },
+          {
+            "id": "d",
+            "text": "Technical architecture, vendor contracts, support tickets, and release dates"
+          }
         ],
-        "correctOptionIds": ["b"]
+        "correctOptionIds": [
+          "b"
+        ]
       },
       {
         "id": "ST-401-21-Q2",
@@ -247,12 +263,26 @@
         "difficulty": "easy",
         "concept": "authority versus responsibility",
         "options": [
-          { "id": "a", "text": "Authority is the right to decide or act; responsibility is the obligation to perform work and answer for outcomes" },
-          { "id": "b", "text": "Authority is the obligation to attend meetings; responsibility is the right to approve budgets" },
-          { "id": "c", "text": "Authority belongs to the org chart; responsibility belongs only to the finance team" },
-          { "id": "d", "text": "They are interchangeable terms for any person who is consulted on a decision" }
+          {
+            "id": "a",
+            "text": "Authority is the right to decide or act; responsibility is the obligation to perform work and answer for outcomes"
+          },
+          {
+            "id": "b",
+            "text": "Authority is the obligation to attend meetings; responsibility is the right to approve budgets"
+          },
+          {
+            "id": "c",
+            "text": "Authority belongs to the org chart; responsibility belongs only to the finance team"
+          },
+          {
+            "id": "d",
+            "text": "They are interchangeable terms for any person who is consulted on a decision"
+          }
         ],
-        "correctOptionIds": ["a"]
+        "correctOptionIds": [
+          "a"
+        ]
       },
       {
         "id": "ST-401-21-Q3",
@@ -263,12 +293,26 @@
         "difficulty": "medium",
         "concept": "incentive conflict mapping",
         "options": [
-          { "id": "a", "text": "Depot managers are rewarded for customer reliability and therefore refuse to share data" },
-          { "id": "b", "text": "Carriers are rewarded for network reliability and therefore delay handoffs to depots" },
-          { "id": "c", "text": "Customers are rewarded for depot utilisation and therefore order more late in the day" },
-          { "id": "d", "text": "Depots are rewarded for local utilisation, while delay and cost are shifted to carriers and the network with little or no penalty in the depot score" }
+          {
+            "id": "a",
+            "text": "Depot managers are rewarded for customer reliability and therefore refuse to share data"
+          },
+          {
+            "id": "b",
+            "text": "Carriers are rewarded for network reliability and therefore delay handoffs to depots"
+          },
+          {
+            "id": "c",
+            "text": "Customers are rewarded for depot utilisation and therefore order more late in the day"
+          },
+          {
+            "id": "d",
+            "text": "Depots are rewarded for local utilisation, while delay and cost are shifted to carriers and the network with little or no penalty in the depot score"
+          }
         ],
-        "correctOptionIds": ["d"]
+        "correctOptionIds": [
+          "d"
+        ]
       },
       {
         "id": "ST-401-21-Q4",
@@ -279,12 +323,26 @@
         "difficulty": "medium",
         "concept": "local optimisation",
         "options": [
-          { "id": "a", "text": "A minor scheduling error with no structural cause" },
-          { "id": "b", "text": "A clear alignment of local and network incentives" },
-          { "id": "c", "text": "Local optimisation: the depot improves its local score by shifting delay and cost outside its measure" },
-          { "id": "d", "text": "A privacy violation caused by sharing carrier data" }
+          {
+            "id": "a",
+            "text": "A minor scheduling error with no structural cause"
+          },
+          {
+            "id": "b",
+            "text": "A clear alignment of local and network incentives"
+          },
+          {
+            "id": "c",
+            "text": "Local optimisation: the depot improves its local score by shifting delay and cost outside its measure"
+          },
+          {
+            "id": "d",
+            "text": "A privacy violation caused by sharing carrier data"
+          }
         ],
-        "correctOptionIds": ["c"]
+        "correctOptionIds": [
+          "c"
+        ]
       },
       {
         "id": "ST-401-21-Q5",
@@ -295,12 +353,26 @@
         "difficulty": "medium",
         "concept": "decision-right redesign",
         "options": [
-          { "id": "a", "text": "Keep authority with regional managers and add a monthly report showing delays" },
-          { "id": "b", "text": "Give a named network operations owner authority to rebalance loads and decide cross-depot exceptions, with depots retained for local execution and safety" },
-          { "id": "c", "text": "Ask depot managers to coordinate informally without changing measures or data access" },
-          { "id": "d", "text": "Remove all depot performance measures and let each depot set its own goals" }
+          {
+            "id": "a",
+            "text": "Keep authority with regional managers and add a monthly report showing delays"
+          },
+          {
+            "id": "b",
+            "text": "Give a named network operations owner authority to rebalance loads and decide cross-depot exceptions, with depots retained for local execution and safety"
+          },
+          {
+            "id": "c",
+            "text": "Ask depot managers to coordinate informally without changing measures or data access"
+          },
+          {
+            "id": "d",
+            "text": "Remove all depot performance measures and let each depot set its own goals"
+          }
         ],
-        "correctOptionIds": ["b"]
+        "correctOptionIds": [
+          "b"
+        ]
       },
       {
         "id": "ST-401-21-Q6",
@@ -311,12 +383,26 @@
         "difficulty": "hard",
         "concept": "org-chart versus incentive intervention",
         "options": [
-          { "id": "a", "text": "The reorganisation is sufficient because reporting lines determine all behaviour" },
-          { "id": "b", "text": "Only bonus amounts matter; information flows and decision rights are irrelevant once pay changes" },
-          { "id": "c", "text": "The org chart should be ignored entirely because structure never affects interfaces or ownership" },
-          { "id": "d", "text": "Reorganising without changing information, measures, and decision rights can recreate local optimisation under new boundaries and add integration toil; combine shared outcomes, timely data, and explicit exception rights" }
+          {
+            "id": "a",
+            "text": "The reorganisation is sufficient because reporting lines determine all behaviour"
+          },
+          {
+            "id": "b",
+            "text": "Only bonus amounts matter; information flows and decision rights are irrelevant once pay changes"
+          },
+          {
+            "id": "c",
+            "text": "The org chart should be ignored entirely because structure never affects interfaces or ownership"
+          },
+          {
+            "id": "d",
+            "text": "Reorganising without changing information, measures, and decision rights can recreate local optimisation under new boundaries and add integration toil; combine shared outcomes, timely data, and explicit exception rights"
+          }
         ],
-        "correctOptionIds": ["d"]
+        "correctOptionIds": [
+          "d"
+        ]
       },
       {
         "id": "ST-401-21-Q7",
@@ -327,12 +413,26 @@
         "difficulty": "medium",
         "concept": "blame shifting",
         "options": [
-          { "id": "a", "text": "Handoff failures recur, each team blames the other, no one owns the interface, and escalation timing is described as “as soon as possible”" },
-          { "id": "b", "text": "An interface owner records delays and escalates within a named time threshold" },
-          { "id": "c", "text": "Teams review shared reliability data together and agree a corrective action" },
-          { "id": "d", "text": "A decision right is documented and tested against observed behaviour" }
+          {
+            "id": "a",
+            "text": "Handoff failures recur, each team blames the other, no one owns the interface, and escalation timing is described as “as soon as possible”"
+          },
+          {
+            "id": "b",
+            "text": "An interface owner records delays and escalates within a named time threshold"
+          },
+          {
+            "id": "c",
+            "text": "Teams review shared reliability data together and agree a corrective action"
+          },
+          {
+            "id": "d",
+            "text": "A decision right is documented and tested against observed behaviour"
+          }
         ],
-        "correctOptionIds": ["a"]
+        "correctOptionIds": [
+          "a"
+        ]
       },
       {
         "id": "ST-401-21-Q8",
@@ -343,12 +443,27 @@
         "difficulty": "medium",
         "concept": "interface ownership critique",
         "options": [
-          { "id": "a", "text": "The depot cost guardrail has a named monthly review owner" },
-          { "id": "b", "text": "The carrier handoff interface has no named accountable owner" },
-          { "id": "c", "text": "Escalation is described as “as soon as possible” with no time threshold or trigger" },
-          { "id": "d", "text": "Cross-depot exception decisions name the network operations lead" }
+          {
+            "id": "a",
+            "text": "The depot cost guardrail has a named monthly review owner"
+          },
+          {
+            "id": "b",
+            "text": "The carrier handoff interface has no named accountable owner"
+          },
+          {
+            "id": "c",
+            "text": "Escalation is described as “as soon as possible” with no time threshold or trigger"
+          },
+          {
+            "id": "d",
+            "text": "Cross-depot exception decisions name the network operations lead"
+          }
         ],
-        "correctOptionIds": ["b", "c"]
+        "correctOptionIds": [
+          "b",
+          "c"
+        ]
       },
       {
         "id": "ST-401-21-Q9",
@@ -359,36 +474,75 @@
         "difficulty": "hard",
         "concept": "charter evaluation against behaviour",
         "options": [
-          { "id": "a", "text": "The charter is working because collaboration is written in the purpose statement" },
-          { "id": "b", "text": "The charter is irrelevant because only individual attitudes matter" },
-          { "id": "c", "text": "The charter is not aligned with observed decision rights, information flow, and incentives; redesign authority, data timing, and measures before expecting collaborative behaviour" },
-          { "id": "d", "text": "The charter is working because network reliability is mentioned in monthly reports" }
+          {
+            "id": "a",
+            "text": "The charter is working because collaboration is written in the purpose statement"
+          },
+          {
+            "id": "b",
+            "text": "The charter is irrelevant because only individual attitudes matter"
+          },
+          {
+            "id": "c",
+            "text": "The charter is not aligned with observed decision rights, information flow, and incentives; redesign authority, data timing, and measures before expecting collaborative behaviour"
+          },
+          {
+            "id": "d",
+            "text": "The charter is working because network reliability is mentioned in monthly reports"
+          }
         ],
-        "correctOptionIds": ["c"]
+        "correctOptionIds": [
+          "c"
+        ]
       }
     ]
   },
   "sources": [
     {
       "id": "S2",
-      "title": "Peter M. Senge, *The Fifth Discipline: The Art and Practice of the Learning Organization* (rev. ed., Doubleday, 2006)"
+      "title": "Peter M. Senge, The Fifth Discipline: The Art and Practice of the Learning Organization (rev. ed., Doubleday, 2006)"
     },
     {
       "id": "S3",
-      "title": "Peter Checkland, *Systems Thinking, Systems Practice* (Wiley, 1981; 1999 edition with soft systems methodology)"
+      "title": "Peter Checkland, Systems Thinking, Systems Practice (Wiley, 1981; 1999 edition with soft systems methodology)"
     },
     {
       "id": "S1",
-      "title": "Donella H. Meadows, *Thinking in Systems: A Primer* (Chelsea Green, 2008)"
+      "title": "Donella H. Meadows, Thinking in Systems: A Primer (Chelsea Green, 2008)"
     },
     {
       "id": "S12",
-      "title": "Jay R. Galbraith, *Designing Organizations: Strategy, Structure, and Process at the Business Unit and Enterprise Levels* (Jossey-Bass; edition varies)"
+      "title": "Jay R. Galbraith, Designing Organizations: Strategy, Structure, and Process at the Business Unit and Enterprise Levels (Jossey-Bass; edition varies)"
     }
   ],
   "evidenceOptions": {
     "business": "Incentive and decision-rights map, team charter with measures and escalation, and change-risk review.",
     "technical": "Ownership and interface map with operational escalation paths, data ownership, and dependency measures."
   },
-  "casePacks": ["northstar", "aster", "meridian"]
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-401-21-Q1"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-401-21-Q3"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-401-21-Q1"
+      ]
+    }
+  ]
 }

@@ -29,4 +29,4 @@ This register records foundational references used by the course. It separates d
 
 ## Exclusions
 
-Current vendor prices, product capabilities, context or model limits, API details, charging semantics, standards-adoption status, live market shares, legal/regulatory conclusions, and tool-specific versions are not asserted in lessons. Any such claim requires fresh bounded primary-source verification and qualified review before use.
+Current vendor prices, product capabilities, product limits, API details, licensing/charging terms, standards-adoption status, live market shares, legal/regulatory conclusions, and tool-specific versions are not asserted in lessons. Any such claim requires fresh bounded primary-source verification and qualified review before use.

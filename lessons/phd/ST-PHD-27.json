@@ -6,7 +6,9 @@
   "subtitle": "Design participation, controls, remedy, and stop conditions before harm locks in",
   "estimatedMinutes": 40,
   "difficulty": "PhD research",
-  "prerequisites": ["ST-PHD-26"],
+  "prerequisites": [
+    "ST-PHD-26"
+  ],
   "outcomes": [
     "Identify negative externalities and affected parties, including non-users and future stakeholders.",
     "Design anticipatory governance with participation, controls, owners, triggers, and appeal/remedy.",
@@ -205,12 +207,26 @@
         "cognitiveLevel": "recall",
         "question": "Which option best defines a negative externality and anticipatory governance?",
         "options": [
-          { "id": "a", "text": "Externality: a cost imposed on others without their choosing it; anticipatory governance: building voice, controls, and remedy in before harm locks in." },
-          { "id": "b", "text": "Externality: a cost the firm records internally; anticipatory governance: reviewing compliance after launch." },
-          { "id": "c", "text": "Externality: any customer complaint; anticipatory governance: adding a liability disclaimer to the service." },
-          { "id": "d", "text": "Externality: a benefit shared by all parties; anticipatory governance: publishing annual accounts." }
+          {
+            "id": "a",
+            "text": "Externality: a cost imposed on others without their choosing it; anticipatory governance: building voice, controls, and remedy in before harm locks in."
+          },
+          {
+            "id": "b",
+            "text": "Externality: a cost the firm records internally; anticipatory governance: reviewing compliance after launch."
+          },
+          {
+            "id": "c",
+            "text": "Externality: any customer complaint; anticipatory governance: adding a liability disclaimer to the service."
+          },
+          {
+            "id": "d",
+            "text": "Externality: a benefit shared by all parties; anticipatory governance: publishing annual accounts."
+          }
         ],
-        "correctOptionIds": ["a"],
+        "correctOptionIds": [
+          "a"
+        ],
         "explanation": "A negative externality is a cost borne by others, often without their consent or equivalent benefit. Anticipatory governance designs participation, controls, accountability, and remedy before lock-in rather than relying on after-the-fact compliance or disclaimers.",
         "difficulty": "foundational",
         "concept": "externality and anticipatory governance"
@@ -221,12 +237,26 @@
         "cognitiveLevel": "recall",
         "question": "Which statement best distinguishes legal compliance from ethical acceptability?",
         "options": [
-          { "id": "a", "text": "Compliance and ethics are identical whenever a regulator has approved the service, because legal approval guarantees affected parties have voice and remedy." },
-          { "id": "b", "text": "Compliance asks whether stated rules are met, while ethical acceptability also asks who bears harm and whether they have voice and remedy." },
-          { "id": "c", "text": "Ethics is only a matter of individual staff belief and cannot be examined in governance." },
-          { "id": "d", "text": "Compliance is stricter than ethics because laws never lag behind harm." }
+          {
+            "id": "a",
+            "text": "Compliance and ethics are identical whenever a regulator has approved the service, because legal approval guarantees affected parties have voice and remedy."
+          },
+          {
+            "id": "b",
+            "text": "Compliance asks whether stated rules are met, while ethical acceptability also asks who bears harm and whether they have voice and remedy."
+          },
+          {
+            "id": "c",
+            "text": "Ethics is only a matter of individual staff belief and cannot be examined in governance."
+          },
+          {
+            "id": "d",
+            "text": "Compliance is stricter than ethics because laws never lag behind harm."
+          }
         ],
-        "correctOptionIds": ["b"],
+        "correctOptionIds": [
+          "b"
+        ],
         "explanation": "Legal compliance is a floor: a service can satisfy rules yet still impose unjustified harm on groups with little voice or remedy. Ethical acceptability requires examining affected parties, power, and contestability, not merely rule adherence.",
         "difficulty": "foundational",
         "concept": "compliance versus ethical acceptability"
@@ -237,12 +267,26 @@
         "cognitiveLevel": "application",
         "question": "A clinic follow-up assistant improves coordination for clinics that use it, but patients without digital access and community services receive fewer updates. Who is the affected non-user most relevant to the governance analysis?",
         "options": [
-          { "id": "a", "text": "Patients without digital access and community services bearing the coordination gap without being included in the pilot." },
-          { "id": "b", "text": "The software vendor's sales team tracking adoption because it needs to show that clinics are satisfied with the new workflow." },
-          { "id": "c", "text": "Clinic managers who received the pilot dashboard." },
-          { "id": "d", "text": "Only the clinicians who volunteered for the pilot." }
+          {
+            "id": "a",
+            "text": "Patients without digital access and community services bearing the coordination gap without being included in the pilot."
+          },
+          {
+            "id": "b",
+            "text": "The software vendor's sales team tracking adoption because it needs to show that clinics are satisfied with the new workflow."
+          },
+          {
+            "id": "c",
+            "text": "Clinic managers who received the pilot dashboard."
+          },
+          {
+            "id": "d",
+            "text": "Only the clinicians who volunteered for the pilot."
+          }
         ],
-        "correctOptionIds": ["a"],
+        "correctOptionIds": [
+          "a"
+        ],
         "explanation": "Affected non-users are people who bear consequences but are outside the pilot sample. Patients without digital access and community services experience the gap while the vendor, pilot managers, and volunteers are users or beneficiaries.",
         "difficulty": "intermediate",
         "concept": "affected non-users"
@@ -253,12 +297,26 @@
         "cognitiveLevel": "application",
         "question": "Which appeal and remedy path is most credible for a carrier that loses load allocation after ranking?",
         "options": [
-          { "id": "a", "text": "A generic complaints inbox with no response target or authority to change ranking." },
-          { "id": "b", "text": "A notice that ranking decisions are final because the algorithm is objective." },
-          { "id": "c", "text": "An accessible, time-bound review by someone independent of the ranking owner, with access to evidence, interim protection, recorded reasons, and authority to correct allocation." },
-          { "id": "d", "text": "A route that requires the carrier to buy the same dashboard data it cannot afford." }
+          {
+            "id": "a",
+            "text": "A generic complaints inbox with no response target or authority to change ranking."
+          },
+          {
+            "id": "b",
+            "text": "A notice that ranking decisions are final because the algorithm is objective."
+          },
+          {
+            "id": "c",
+            "text": "An accessible, time-bound review by someone independent of the ranking owner, with access to evidence, interim protection, recorded reasons, and authority to correct allocation."
+          },
+          {
+            "id": "d",
+            "text": "A route that requires the carrier to buy the same dashboard data it cannot afford."
+          }
         ],
-        "correctOptionIds": ["c"],
+        "correctOptionIds": [
+          "c"
+        ],
         "explanation": "A credible remedy is accessible and time-bound, uses an independent reviewer, gives the appellant evidence and reasons, offers interim protection, and can actually change the outcome. An inbox, finality claim, or pay-to-appeal route cannot remedy the harm.",
         "difficulty": "intermediate",
         "concept": "appeal and remedy design"
@@ -269,12 +327,26 @@
         "cognitiveLevel": "application",
         "question": "Which owner and trigger design would make disparity monitoring actionable?",
         "options": [
-          { "id": "a", "text": "A dashboard view with no assigned owner and a note to review findings at the next annual planning cycle when staff have time to consider whether any follow-up action might be useful." },
-          { "id": "b", "text": "A named governance owner with a pre-registered disparity threshold, a pause-and-escalate action, and a documented decision deadline." },
-          { "id": "c", "text": "An analyst who emails a monthly chart to all staff without a decision rule." },
-          { "id": "d", "text": "A vendor alert that automatically adjusts scores whenever complaints rise." }
+          {
+            "id": "a",
+            "text": "A dashboard view with no assigned owner and a note to review findings at the next annual planning cycle when staff have time to consider whether any follow-up action might be useful."
+          },
+          {
+            "id": "b",
+            "text": "A named governance owner with a pre-registered disparity threshold, a pause-and-escalate action, and a documented decision deadline."
+          },
+          {
+            "id": "c",
+            "text": "An analyst who emails a monthly chart to all staff without a decision rule."
+          },
+          {
+            "id": "d",
+            "text": "A vendor alert that automatically adjusts scores whenever complaints rise."
+          }
         ],
-        "correctOptionIds": ["b"],
+        "correctOptionIds": [
+          "b"
+        ],
         "explanation": "Actionable governance connects a signal to an accountable person, a threshold, a specific action, and a deadline. A dashboard or email without a rule is telemetry, while automatic vendor adjustment hides accountability.",
         "difficulty": "intermediate",
         "concept": "owner and trigger design"
@@ -285,12 +357,26 @@
         "cognitiveLevel": "analysis",
         "question": "Meridian speeds request resolution by requiring customers to enter more information, shifting effort to customers. Which analysis best identifies harm displacement?",
         "options": [
-          { "id": "a", "text": "Customer effort is fine because the service-level target improved." },
-          { "id": "b", "text": "The only issue is whether the new form renders correctly." },
-          { "id": "c", "text": "Because the firm benefits, the change has no externality to assess." },
-          { "id": "d", "text": "The efficiency gain may depend on moving documentation cost onto customers, including those with lower capacity, so burden and access must be measured before calling the result an improvement." }
+          {
+            "id": "a",
+            "text": "Customer effort is fine because the service-level target improved."
+          },
+          {
+            "id": "b",
+            "text": "The only issue is whether the new form renders correctly."
+          },
+          {
+            "id": "c",
+            "text": "Because the firm benefits, the change has no externality to assess."
+          },
+          {
+            "id": "d",
+            "text": "The efficiency gain may depend on moving documentation cost onto customers, including those with lower capacity, so burden and access must be measured before calling the result an improvement."
+          }
         ],
-        "correctOptionIds": ["d"],
+        "correctOptionIds": [
+          "d"
+        ],
         "explanation": "Harm displacement occurs when an internal metric improves by transferring cost to another party. Here customer effort and unequal capacity to complete forms are externalities that the resolution-time metric omits, so the benefit claim is incomplete.",
         "difficulty": "advanced",
         "concept": "harm displacement"
@@ -301,12 +387,26 @@
         "cognitiveLevel": "failure",
         "question": "Which pattern is a failure of token participation?",
         "options": [
-          { "id": "a", "text": "Affected parties receive evidence, funded time to review it, and a documented route to challenge decisions before launch." },
-          { "id": "b", "text": "Governance records reasons for choices and commits to respond to challenges within a set time." },
-          { "id": "c", "text": "A representative from an affected group reviews options early and can escalate concerns to an accountable owner." },
-          { "id": "d", "text": "An affected group is invited to a launch session after decisions are fixed, without access to evidence or ability to change the outcome." }
+          {
+            "id": "a",
+            "text": "Affected parties receive evidence, funded time to review it, and a documented route to challenge decisions before launch."
+          },
+          {
+            "id": "b",
+            "text": "Governance records reasons for choices and commits to respond to challenges within a set time."
+          },
+          {
+            "id": "c",
+            "text": "A representative from an affected group reviews options early and can escalate concerns to an accountable owner."
+          },
+          {
+            "id": "d",
+            "text": "An affected group is invited to a launch session after decisions are fixed, without access to evidence or ability to change the outcome."
+          }
         ],
-        "correctOptionIds": ["d"],
+        "correctOptionIds": [
+          "d"
+        ],
         "explanation": "Token participation gives the appearance of voice without power: it happens after choices are set and provides no resources, evidence, or route to influence. The other options describe substantive participation.",
         "difficulty": "intermediate",
         "concept": "token participation"
@@ -317,12 +417,26 @@
         "cognitiveLevel": "artifact",
         "question": "A governance plan lists a disparity monitor and an appeal inbox, but leaves out owners, thresholds, remedies, residual harm, and stop conditions. Which critique is most accurate?",
         "options": [
-          { "id": "a", "text": "The plan is sufficient because monitoring and an appeal channel already exist." },
-          { "id": "b", "text": "The plan is incomplete: monitoring and a complaint channel have no trigger, accountable owner, remedy authority, or stop condition to change design." },
-          { "id": "c", "text": "The only gap is adding more technical logs to the disparity monitor." },
-          { "id": "d", "text": "The plan should remove the appeal channel to avoid raising expectations." }
+          {
+            "id": "a",
+            "text": "The plan is sufficient because monitoring and an appeal channel already exist."
+          },
+          {
+            "id": "b",
+            "text": "The plan is incomplete: monitoring and a complaint channel have no trigger, accountable owner, remedy authority, or stop condition to change design."
+          },
+          {
+            "id": "c",
+            "text": "The only gap is adding more technical logs to the disparity monitor."
+          },
+          {
+            "id": "d",
+            "text": "The plan should remove the appeal channel to avoid raising expectations."
+          }
         ],
-        "correctOptionIds": ["b"],
+        "correctOptionIds": [
+          "b"
+        ],
         "explanation": "A monitor and inbox do not constitute governance unless they connect to thresholds, accountable owners, remedy authority, residual-risk judgement, and stop conditions. More logs do not fix missing decision rights and accountability.",
         "difficulty": "advanced",
         "concept": "residual harm and stop conditions"
@@ -334,10 +448,22 @@
         "question": "Defend a governance trade-off for the Northstar carrier-ranking pilot. Identify an affected party, explain how you would redesign participation and remedy, name an owner and trigger, and justify the residual risk and when the design should stop or change.",
         "modelAnswer": "The main affected parties are smaller independent carriers without dashboard access and their customers, who lose load allocation and options while large carriers and Northstar benefit. Because voluntary consultation after launch would be token participation, I would fund a small-carrier representative to access disparity evidence, require reason-giving before ranking changes, and give the role a documented challenge route. The appeal path would be accessible, time-bound, reviewed independently of the ranking owner, provide interim protection where allocation falls, and have authority to correct allocation. Governance ownership sits with a named accountable lead who monitors smaller-carrier allocation share against a pre-registered threshold; if the share falls by more than the agreed margin without a documented benefit, expansion pauses and the ranking policy is reviewed. Residual risk remains that data access improves only slowly and some carriers still face disadvantage; I would record this, publish the remedy performance, and test whether the trigger actually changes decisions. The design should stop or change if disparity persists after adjustment, if appeals show unremedied harm, or if the benefit depends on shifting cost to parties without voice. Compliance approval alone would not justify continuing.",
         "rubric": [
-          { "criterion": "Identifies affected parties including non-users and explains the externality or harm mechanism.", "points": 2 },
-          { "criterion": "Designs substantive participation and an accessible appeal/remedy path with authority to change outcomes.", "points": 2 },
-          { "criterion": "Names an accountable owner, pre-registered trigger, and action or escalation rule.", "points": 2 },
-          { "criterion": "Evaluates residual harm and states justified stop or change conditions.", "points": 2 }
+          {
+            "criterion": "Identifies affected parties including non-users and explains the externality or harm mechanism.",
+            "points": 2
+          },
+          {
+            "criterion": "Designs substantive participation and an accessible appeal/remedy path with authority to change outcomes.",
+            "points": 2
+          },
+          {
+            "criterion": "Names an accountable owner, pre-registered trigger, and action or escalation rule.",
+            "points": 2
+          },
+          {
+            "criterion": "Evaluates residual harm and states justified stop or change conditions.",
+            "points": 2
+          }
         ],
         "explanation": "A strong defence connects affected parties to substantive voice and remedy, makes monitoring actionable through owners and triggers, and names residual harm and stop conditions rather than treating compliance as sufficient.",
         "difficulty": "advanced",
@@ -346,9 +472,43 @@
     ]
   },
   "sources": [
-    { "id": "S8", "title": "Nancy G. Leveson, *Engineering a Safer World: Systems Thinking Applied to Safety* (MIT Press, 2011)" },
-    { "id": "S7", "title": "Gary Klein, “Performing a Project Premortem,” *Harvard Business Review* (September 2007)" },
-    { "id": "S14", "title": "Jack Stilgoe, Richard Owen, and Phil Macnaghten, “Developing a Framework for Responsible Innovation,” *Research Policy* 42(9) (2013)" }
+    {
+      "id": "S8",
+      "title": "Nancy G. Leveson, Engineering a Safer World: Systems Thinking Applied to Safety (MIT Press, 2011)"
+    },
+    {
+      "id": "S7",
+      "title": "Gary Klein, “Performing a Project Premortem,” Harvard Business Review (September 2007)"
+    },
+    {
+      "id": "S14",
+      "title": "Jack Stilgoe, Richard Owen, and Phil Macnaghten, “Developing a Framework for Responsible Innovation,” Research Policy 42(9) (2013)"
+    }
   ],
-  "casePacks": ["northstar", "aster", "meridian"]
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "artifactPrerequisites": [],
+  "outcomeAssessment": [
+    {
+      "outcomeIndex": 1,
+      "questionIds": [
+        "ST-PHD-27-Q2"
+      ]
+    },
+    {
+      "outcomeIndex": 2,
+      "questionIds": [
+        "ST-PHD-27-Q1"
+      ]
+    },
+    {
+      "outcomeIndex": 3,
+      "questionIds": [
+        "ST-PHD-27-Q9"
+      ]
+    }
+  ]
 }
