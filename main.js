@@ -174,7 +174,10 @@ function syncFromStorage() {
   updateProgress();
   if (currentLessonId) {
     const lesson = getLesson(lessons, currentLessonId);
-    if (lesson) renderPagination(lesson);
+    if (lesson) {
+      renderPagination(lesson);
+      syncCaseDependentUI(lesson);
+    }
     if (!canAccess(currentLessonId)) {
       const fallback = lessons[0];
       if (fallback && canAccess(fallback.id)) {
@@ -231,6 +234,57 @@ function renderSidebar() {
     elements.nav.append(group);
   }
   if (elements.nav.children.length === 0) elements.nav.append(makeElement('p', 'helper-text', 'No lessons match this search.'));
+}
+
+function selectedCaseSignature(selected) {
+  return selected ? `${selected.source}:${selected.id}:${selected.label}:${selected.authorisedSanitised === true}:${selected.equivalentProtections === true}` : '';
+}
+
+function snapshotForm(container) {
+  const snapshot = new Map();
+  for (const field of container.querySelectorAll('input[id], textarea[id], select[id]')) {
+    snapshot.set(field.id, {
+      value: field.type === 'checkbox' ? undefined : field.value,
+      checked: field.type === 'checkbox' ? field.checked : undefined,
+    });
+  }
+  return snapshot;
+}
+
+function restoreForm(container, snapshot) {
+  for (const [id, state] of snapshot) {
+    const field = document.getElementById(id);
+    if (!field) continue;
+    if (field.type === 'checkbox') field.checked = state.checked;
+    else field.value = state.value;
+  }
+}
+
+function syncCaseDependentUI(lesson) {
+  if (!Array.isArray(lesson.casePacks) || lesson.casePacks.length === 0) return;
+  const panel = byId('case-selection-panel');
+  if (!panel) return;
+  const selected = progress.selectedCase;
+  if (panel.dataset.caseSignature === selectedCaseSignature(selected)) return;
+  const selector = byId('case-selector');
+  if (selector) selector.value = selected?.source === 'own-organisation' ? 'own-organisation' : selected?.id ?? '';
+  const ownFields = byId('own-case-fields');
+  if (ownFields) ownFields.hidden = selected?.source !== 'own-organisation';
+  if (selected?.source === 'own-organisation') {
+    const ownLabel = byId('own-case-label');
+    if (ownLabel) ownLabel.value = selected.label ?? '';
+    const ownAuthorised = byId('own-case-authorised');
+    if (ownAuthorised) ownAuthorised.checked = selected.authorisedSanitised === true;
+    const ownProtections = byId('own-case-protections');
+    if (ownProtections) ownProtections.checked = selected.equivalentProtections === true;
+  }
+  panel.dataset.caseSignature = selectedCaseSignature(selected);
+  renderExercise(lesson);
+  if (currentLessonId === 'ST-PHD-30') {
+    const snapshot = snapshotForm(elements.capstone);
+    renderCapstone();
+    restoreForm(elements.capstone, snapshot);
+  }
 }
 
 function renderExercise(lesson) {
@@ -537,6 +591,7 @@ function renderCaseSelector(lesson) {
   panel.append(ownFields);
   panel.append(makeElement('p', 'helper-text', 'The selector does not verify authorisation, sanitisation, equivalent protections, or current vendor claims.'));
   const showSelectedGuidance = () => {
+    panel.dataset.caseSignature = selectedCaseSignature(progress.selectedCase);
     renderExercise(lesson);
     if (currentLessonId === 'ST-PHD-30') renderCapstone();
   };
@@ -583,6 +638,7 @@ function renderCaseSelector(lesson) {
       setStatus(`Own-case selection rejected: ${error.message}`, true);
     }
   });
+  panel.dataset.caseSignature = selectedCaseSignature(selected);
   elements.content.append(panel);
 }
 
@@ -901,6 +957,10 @@ const api = {
   recordCapstoneResult(_capstone, scores, options) {
     if (progressReadOnly) throw new Error('Progress is read-only until a valid backup is imported.');
     if (!canAccess('ST-PHD-30')) throw new Error('Lesson 30 is locked until its prerequisites and proposal review are complete.');
+    const casePanel = byId('case-selection-panel');
+    if (casePanel && casePanel.dataset.caseSignature !== selectedCaseSignature(progress.selectedCase)) {
+      throw new Error('Selected case changed in another tab; reopen Lesson 30 before recording capstone evidence.');
+    }
     const next = recordIndependentCapstone(progress, course.capstone, scores, options);
     if (!persist(next)) throw lastPersistError;
     renderSidebar();

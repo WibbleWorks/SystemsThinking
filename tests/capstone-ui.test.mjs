@@ -41,6 +41,22 @@ try {
   progress = await page.evaluate(() => JSON.parse(localStorage.getItem('systemsThinkingCourseProgress')));
   assert.equal(progress.completedLessons.includes('ST-PHD-30'), false);
 
+  await page.locator('#capstone-dossier-D1').fill('Unsaved Meridian dossier draft awaiting case reconciliation (test data)');
+  const secondTab = await context.newPage();
+  await secondTab.goto(`${server.origin}/index.html`, { waitUntil: 'networkidle' });
+  await secondTab.evaluate(({ base, lessonsCount }) => {
+    const stored = JSON.parse(localStorage.getItem('systemsThinkingCourseProgress'));
+    stored.selectedCase = { id: 'meridian', label: 'Meridian Financial', source: 'course-pack' };
+    localStorage.setItem('systemsThinkingCourseProgress', JSON.stringify(stored));
+  }, { base: fixture, lessonsCount: lessons.length });
+  await page.waitForFunction(() => document.querySelector('#case-selector').value === 'meridian');
+  assert.match(await page.locator('#selected-case-guidance').textContent(), /Meridian Financial/);
+  assert.match(await page.locator('#capstone-case-selection').textContent(), /Meridian Financial/);
+  assert.match(await page.locator('#capstone-root').textContent(), /Meridian Financial/);
+  assert.equal(await page.locator('#capstone-C1').inputValue(), '4', 'External case sync must preserve capstone score drafts');
+  assert.equal(await page.locator('#capstone-dossier-D1').inputValue(), 'Unsaved Meridian dossier draft awaiting case reconciliation (test data)', 'External case sync must preserve capstone dossier drafts');
+  await secondTab.close();
+
   for (const requirement of course.capstone.dossierRequirements) {
     await page.locator(`#capstone-dossier-${requirement.id}`).fill(`Fixture ${requirement.id} dossier artifact/reference with inspectable evidence (test data)`);
   }
