@@ -1,0 +1,501 @@
+{
+  "id": "ST-101-05",
+  "number": 5,
+  "level": "101",
+  "title": "Complicated vs Complex Problems",
+  "subtitle": "Match the method to the predictability of the problem, separate predictable parts from adaptive ones, and define when to reclassify",
+  "estimatedMinutes": 35,
+  "difficulty": "Developing",
+  "prerequisites": [
+    "ST-101-04"
+  ],
+  "outcomes": [
+    "Classify issues as predominantly complicated, complex, or hybrid using stated evidence.",
+    "Match each class to an appropriate analysis or experiment approach.",
+    "State what new evidence would justify reclassifying an issue."
+  ],
+  "concepts": [
+    "complicated problems",
+    "complex adaptive problems",
+    "hybrid problems",
+    "safe reversible probes",
+    "reclassification triggers"
+  ],
+  "openingExample": "Meridian can forecast and staff a stable, rules-based request queue using expert analysis. When customers, staff, and policy exceptions adapt to each new control, the same backlog becomes a complex socio-technical problem. The backlog looks similar, but the method that fits it changes with the evidence about predictability and adaptation.",
+  "businessLens": "Complicated problems may yield to specialist analysis and good practice; complex problems require probing, sensing, and adaptation because relationships and responses change. Leaders should fund the method that fits the evidence rather than treating importance or difficulty as a reason to choose a familiar plan.",
+  "technicalLens": "A distributed system can have many parts yet understood failure modes. A socio-technical service can adapt around controls, making apparently simple changes produce emergent behaviour. 'Technical' does not automatically mean complicated, and automation can create new feedback as people change how they work around it.",
+  "content": [
+    {
+      "heading": "Complicated is not the same as complex",
+      "body": "<p>A <strong>complicated problem</strong> has many parts, but the relationships between them are stable enough to be analysed by experts, modelled, and tested. A stable request queue with deterministic eligibility rules and consistent processing times is complicated: it may be hard to forecast well, but the relationships do not continuously change in response to the analysis. Expert analysis, forecasting, and controlled changes fit this kind of problem.</p><p>A <strong>complex problem</strong> involves adaptive interactions among people, groups, rules, and technology. Actors respond to each other and to interventions, so outcomes emerge and relationships shift. A backlog where agents create shadow spreadsheets, customers change how they submit requests after each policy update, and outcomes vary by team is complex. Probing, sensing, and adapting fit better than a fixed detailed plan.</p><p>Classification is a hypothesis based on stated evidence, not a precise measuring instrument. Difficulty alone is not the criterion, and 'complicated' does not mean important while 'complex' means difficult. Ask whether the parts interact adaptively and whether outcomes remain predictable.</p>"
+    },
+    {
+      "heading": "Hybrid problems need more than one treatment",
+      "body": "<p>Many real problems are <strong>hybrid</strong>: they combine predictable complicated components with adaptive complex interactions. At Meridian, checking whether a document set is complete can follow fixed rules and be analysed as a complicated step, while customers' responses to document requests and agents' workarounds around new controls behave adaptively. At Aster, clinic scheduling rules may be predictable while patient, carer, and community-partner responses are not. At Northstar, route constraints may be modelled while carriers and drivers adapt to new incentives.</p><p>Ignoring hybrid issues leads to two common errors: treating the whole system as predictable and issuing a fixed plan, or treating the whole system as unknowable and abandoning useful analysis of the predictable parts. A better approach separates the parts, names which evidence supports each classification, and chooses a method for each side.</p>"
+    },
+    {
+      "heading": "Match the approach to predictability",
+      "body": "<p>Choose the approach from the evidence about predictability and adaptation:</p><ul><li><strong>Complicated:</strong> use specialist analysis, forecasting, modelling, and tested or reversible operational changes. Avoid overengineering with elaborate control layers the evidence does not justify.</li><li><strong>Complex:</strong> use small, bounded probes; monitor outcomes; adapt as feedback arrives. Avoid excessive fixed planning under uncertainty and avoid experiments that expose people to avoidable harm.</li><li><strong>Hybrid:</strong> apply expert analysis to the predictable components and a monitored, reversible probe to the adaptive interactions, then join the evidence.</li></ul><p>A method is not a label to defend. It is a choice about how much to analyse before acting, how reversible the action should be, and what feedback will show whether the classification still fits.</p>"
+    },
+    {
+      "heading": "Reclassification triggers and safe probes",
+      "body": "<p>State in advance what new evidence would justify reclassifying an issue. A rules-based queue classified as complicated should be reclassified as complex or hybrid if a new control causes staff and customers to change behaviour, outcomes diverge across groups in ways the model did not predict, or workarounds spread faster than rules can be updated. Conversely, a complex issue may contain a stable component that can be analysed once adaptation around it settles.</p><p>A safe probe has clear boundaries and safeguards:</p><ol><li>It is small enough to limit exposure and affects a defined group or process.</li><li>It is reversible, with a fallback path if outcomes worsen.</li><li>It has a baseline, monitoring, and explicit stop criteria.</li><li>It protects people from avoidable harm and records who is accountable.</li><li>It names the evidence that would change the approach or trigger reclassification.</li></ol><p>'Complex' is never an excuse for inaction. It is a reason to learn through bounded, monitored action rather than pretend that a fixed plan can predict adaptive behaviour.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Meridian Financial has two backlog problems: a stable, rules-based request queue with consistent processing times, and a socio-technical backlog where agents and customers adapt to each new control.",
+    "steps": [
+      "Classify the stable queue as predominantly complicated: the inflow, rules, and processing times are stable enough to forecast and analyse from historical data.",
+      "Classify the adaptive backlog as complex: agents route exceptions through informal spreadsheets, customers change submission behaviour, and outcomes diverge across teams.",
+      "Choose approaches: use expert analysis and tested capacity changes for the stable queue, and a small monitored pilot with stop criteria for the adaptive backlog.",
+      "Name a reclassification trigger: if the stable queue develops workarounds and diverging team outcomes after a new rule, reclassify it as hybrid or complex and move to probing.",
+      "Check safeguards: the pilot is bounded, reversible, monitored, and does not expose vulnerable customers to avoidable harm."
+    ],
+    "result": "The method follows predictability and adaptation evidence rather than issue importance. The same backlog receives a different treatment once adaptive behaviour appears."
+  },
+  "exercise": {
+    "guided": [
+      "Classify four supplied issues as predominantly complicated, complex, or hybrid, and cite the evidence used for each classification."
+    ],
+    "variation": [
+      "Reclassify one issue after scale, connectivity, or adaptation changes, and explain which evidence changed."
+    ],
+    "transfer": [
+      "Choose analysis, experiment, or hybrid treatment for one selected-case problem, name a safe reversible probe, and state a reclassification trigger."
+    ]
+  },
+  "misconception": {
+    "claim": "Complex means difficult, and complicated means unimportant.",
+    "selfCheck": "Check whether parts interact adaptively and whether outcomes remain predictable; difficulty and importance alone are not the criteria for classification."
+  },
+  "failureModes": [
+    {
+      "mode": "Overengineering a predictable problem",
+      "signal": "A stable, rules-based process receives elaborate new control layers or avoidable complexity without evidence that simple analysis and a tested change would fail.",
+      "response": "Test the simpler explanation first, reduce the change to the smallest useful control, and keep the method matched to the evidence of predictability."
+    },
+    {
+      "mode": "Excessive planning under uncertainty",
+      "signal": "A problem with adaptive actors receives a detailed fixed plan with no monitoring, adaptation, or stop criteria.",
+      "response": "Replace the fixed plan with bounded probes, feedback measures, and decision points that allow the approach to adapt."
+    },
+    {
+      "mode": "Ignoring hybrid issues",
+      "signal": "The entire problem is treated as either fully predictable or fully unknowable, leaving one side unanalysed.",
+      "response": "Separate predictable components from adaptive interactions, apply the appropriate method to each part, and connect the evidence."
+    },
+    {
+      "mode": "Experiments that expose people to avoidable harm",
+      "signal": "A pilot tests changes on vulnerable people without a baseline, monitoring, stop criteria, or a reversal path.",
+      "response": "Redesign the probe to be small, reversible, monitored, and protective of affected people, with explicit accountability and stop criteria."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "A problem-classification canvas with evidence for each issue, an experiment or analysis rationale, and a named reclassification trigger.",
+    "technical": "A failure-mode and uncertainty assessment with a reversible test plan, baseline measures, monitoring, and stop criteria."
+  },
+  "lab": {
+    "type": "complexity-probe",
+    "title": "Meridian Complexity Classification and Safe Probe",
+    "description": "Classify three Meridian issues using the evidence, match each to an analysis or probe approach, and define a safe reversible probe with a reclassification trigger.",
+    "data": {
+      "scenario": "Meridian Financial has three issues. Issue A is a stable, rules-based request queue: weekly inflow is stable, eligibility rules are deterministic, and processing times have been consistent across 18 months of records. Issue B is an exception backlog after a new control: agents route exceptions through informal spreadsheets, customers change how they submit requests, and outcomes vary across teams in ways the forecast did not predict. Issue C combines a fixed document-completeness check with adaptive customer responses to document requests.",
+      "artifact": "A problem-classification canvas with evidence for issues A, B, and C, an appropriate approach, one safe reversible probe, and one reclassification trigger.",
+      "evidence": [
+        "Issue A: stable weekly request inflow, deterministic eligibility rules, and consistent processing times across 18 months.",
+        "Issue B: agents use informal spreadsheets for exceptions, customers change submission behaviour after each rule change, and outcomes differ across teams.",
+        "Issue C: the document-completeness check follows fixed rules, while customer responses to document requests adapt and vary.",
+        "A proposal for Issue B suggests switching all urgent customers to a new rule for six months with no baseline, monitoring, stop criteria, or reversal path.",
+        "The new rule was followed by agents inventing workarounds and customers changing how they submit documents."
+      ],
+      "decisions": [
+        {
+          "id": "classify-a",
+          "prompt": "How should Issue A be classified based on the evidence?",
+          "options": [
+            "Complex, because the queue has many customers and therefore cannot be forecast.",
+            "Complicated, because the relationships are stable and expert analysis and forecasting fit the evidence.",
+            "Chaotic, because no pattern can be found in request inflow.",
+            "Unknowable, because human requests are always unpredictable."
+          ],
+          "expected": "Complicated, because the relationships are stable and expert analysis and forecasting fit the evidence.",
+          "feedback": "The evidence shows stable inflow, deterministic rules, and consistent processing times. Many parts or human customers do not automatically make a problem complex.",
+          "explanation": "Stable relationships and consistent processing times make Issue A a complicated problem that can be analysed and forecast with specialist methods."
+        },
+        {
+          "id": "classify-b",
+          "prompt": "How should Issue B be classified based on the evidence?",
+          "options": [
+            "Complicated, because the backlog can be handled by adding more review staff.",
+            "Simple, because the new control has only one rule.",
+            "Complex, because agents and customers adapt to controls and outcomes emerge in ways the forecast did not predict.",
+            "Purely technical, because the backlog sits in the case-management system."
+          ],
+          "expected": "Complex, because agents and customers adapt to controls and outcomes emerge in ways the forecast did not predict.",
+          "feedback": "Adding staff or treating the backlog as a simple rule change ignores the adaptive behaviour and shadow processes. The evidence of changing responses fits complexity.",
+          "explanation": "Agents create workarounds, customers change submission behaviour, and team outcomes diverge, so the relationships are adaptive and the problem is complex."
+        },
+        {
+          "id": "approach-b",
+          "prompt": "What is the best next step for Issue B?",
+          "options": [
+            "Produce a detailed fixed plan for all customers and forbid further changes.",
+            "Run a small, bounded, reversible pilot with baseline measures, monitoring, and stop criteria.",
+            "Stop the service because complex problems cannot be studied.",
+            "Remove all human judgement from exception handling so behaviour cannot adapt."
+          ],
+          "expected": "Run a small, bounded, reversible pilot with baseline measures, monitoring, and stop criteria.",
+          "feedback": "A fixed plan ignores adaptation, stopping the service is inaction rather than method, and removing judgement can create new harms. A bounded probe fits a complex problem.",
+          "explanation": "Complex problems call for probing, sensing, and adapting. A small reversible pilot with a baseline and stop criteria produces evidence without exposing everyone to an unchecked change."
+        },
+        {
+          "id": "classify-c",
+          "prompt": "Which treatment best fits Issue C, the hybrid of a fixed document check and adaptive customer responses?",
+          "options": [
+            "Treat everything as complicated and assume customer responses stay fixed.",
+            "Treat everything as complex and abandon the predictable document rules.",
+            "Use expert analysis for the predictable document check and a monitored reversible probe for the adaptive customer-response side.",
+            "Ignore the customer-response side because it is harder to measure."
+          ],
+          "expected": "Use expert analysis for the predictable document check and a monitored reversible probe for the adaptive customer-response side.",
+          "feedback": "Ignoring one side or applying one label to the whole issue produces either overconfidence or unnecessary uncertainty. A hybrid needs different methods for each part.",
+          "explanation": "Hybrid issues combine predictable components with adaptive interactions, so the fixed document rules can be analysed while customer responses are probed and monitored."
+        },
+        {
+          "id": "reclassification-trigger",
+          "prompt": "What new evidence would justify reclassifying Issue A from complicated to complex or hybrid?",
+          "options": [
+            "More historical records confirm that processing times remain consistent with the forecast.",
+            "A new rule causes agents and customers to change behaviour and outcomes diverge across teams in ways the model did not predict.",
+            "The team adds a dashboard that displays the existing queue metrics.",
+            "The organization hires more analysts to study the same stable process."
+          ],
+          "expected": "A new rule causes agents and customers to change behaviour and outcomes diverge across teams in ways the model did not predict.",
+          "feedback": "More consistent records, a new dashboard, or more analysts do not show adaptation. The trigger is evidence that behaviour responds to the rule and outcomes stop matching the model.",
+          "explanation": "Reclassification is justified when actors begin adapting to controls and outcomes diverge from predictions, which is the evidence that distinguishes complex from complicated."
+        }
+      ],
+      "fields": [
+        {
+          "id": "classification-canvas",
+          "label": "Classify issues A, B, and C as complicated, complex, or hybrid, citing the evidence used for each classification.",
+          "minLength": 100,
+          "minWords": 16
+        },
+        {
+          "id": "approach-and-probe",
+          "label": "Choose analysis, experiment, or hybrid treatment for one issue and describe a safe, reversible probe with monitoring and stop criteria.",
+          "minLength": 80,
+          "minWords": 12
+        },
+        {
+          "id": "reclassification-trigger-field",
+          "label": "State what new evidence would justify reclassifying one issue, and what evidence would keep the current classification.",
+          "minLength": 70,
+          "minWords": 10
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 60,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-101-05-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which statement best distinguishes a complicated problem from a complex problem?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A complicated problem has many parts with predictable relationships; a complex problem has adaptive interactions whose outcomes emerge and change."
+          },
+          {
+            "id": "b",
+            "text": "A complicated problem is always more important than a complex problem because it has more components."
+          },
+          {
+            "id": "c",
+            "text": "A complex problem is simply any problem that is difficult to solve regardless of how its parts interact, how predictable it is, or whether actors adapt."
+          },
+          {
+            "id": "d",
+            "text": "A complicated problem has no known cause; a complex problem always has one deterministic solution."
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Complicated problems have many parts with relationships stable enough for expert analysis. Complex problems involve adaptive interactions and emergent outcomes. Options B, C, and D confuse complexity with importance, difficulty, or determinism.",
+        "difficulty": "foundational",
+        "concept": "complicated versus complex"
+      },
+      {
+        "id": "ST-101-05-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "What is a hybrid problem?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A problem that is entirely technical and has no human participants."
+          },
+          {
+            "id": "b",
+            "text": "A problem that can be solved only by adding more software components and standardising every process across the organization and partners."
+          },
+          {
+            "id": "c",
+            "text": "A problem that has no predictable components and must be abandoned."
+          },
+          {
+            "id": "d",
+            "text": "A problem combining predictable complicated components with adaptive complex interactions that need different treatment."
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "A hybrid problem contains both predictable components and adaptive interactions. It needs different methods for each part rather than one label for the whole issue.",
+        "difficulty": "foundational",
+        "concept": "hybrid problems"
+      },
+      {
+        "id": "ST-101-05-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Meridian has 18 months of stable request inflow, deterministic eligibility rules, and consistent processing times. How should this queue be classified and approached?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Predominantly complex; launch an unstructured experiment because no forecasting is possible from historical records or stable rules."
+          },
+          {
+            "id": "b",
+            "text": "Predominantly complicated; use expert analysis, forecasting, and tested capacity or routing changes."
+          },
+          {
+            "id": "c",
+            "text": "Chaotic; take immediate emergency action without analysis."
+          },
+          {
+            "id": "d",
+            "text": "Unimportant; take no action until customers complain."
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "Stable inflow, deterministic rules, and consistent processing times support a complicated classification and expert analysis. There is no evidence of adaptive behaviour, chaos, or irrelevance.",
+        "difficulty": "developing",
+        "concept": "classifying a scenario"
+      },
+      {
+        "id": "ST-101-05-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Aster introduces a shared care pathway. Within two weeks, coordinators invent informal workarounds, community partners change how they send referrals, and outcomes differ by neighbourhood in ways the plan did not predict. What is the best next step?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Publish a detailed five-year implementation plan and forbid further process changes so coordinators and partners follow the pathway exactly as designed."
+          },
+          {
+            "id": "b",
+            "text": "Conclude the problem cannot be studied and stop the programme."
+          },
+          {
+            "id": "c",
+            "text": "Run a small, monitored, reversible pilot with stop criteria and use feedback to adapt while protecting patients from avoidable harm."
+          },
+          {
+            "id": "d",
+            "text": "Remove all human discretion from the handoff so behaviour cannot adapt."
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "The adaptive workarounds and divergent outcomes indicate complexity, which calls for a bounded, monitored, reversible probe. A fixed plan, stopping the programme, or removing discretion would ignore the evidence or create new risks.",
+        "difficulty": "developing",
+        "concept": "selecting a safe probe"
+      },
+      {
+        "id": "ST-101-05-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which approach fits a hybrid issue such as a rules-based document check coupled to adaptive customer responses?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Treat the whole issue as complicated and assume customer behaviour will stay fixed."
+          },
+          {
+            "id": "b",
+            "text": "Treat the whole issue as complex and abandon the predictable document rules."
+          },
+          {
+            "id": "c",
+            "text": "Ignore the customer-response side because it is harder to measure and focus only on the fixed document rules that can be analysed reliably."
+          },
+          {
+            "id": "d",
+            "text": "Use expert analysis for the predictable document rules and a monitored, reversible probe for the adaptive customer-response side."
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "A hybrid issue needs separate treatment for its predictable and adaptive parts. The document rules can be analysed, while customer responses should be probed with monitoring and reversal safeguards.",
+        "difficulty": "developing",
+        "concept": "treating a hybrid issue"
+      },
+      {
+        "id": "ST-101-05-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "A team reclassified Meridian's backlog as complex after new evidence showed staff creating shadow spreadsheets and customers changing submission behaviour after each policy update. Which reasoning best justifies the reclassification?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The backlog became more difficult, so difficulty alone makes it complex."
+          },
+          {
+            "id": "b",
+            "text": "The actors began adapting to controls and outcomes diverged unexpectedly, so the relationships are no longer stable enough for a fixed plan."
+          },
+          {
+            "id": "c",
+            "text": "The backlog grew larger, and size alone always makes a problem complex."
+          },
+          {
+            "id": "d",
+            "text": "A new dashboard was installed, which makes all socio-technical systems complex because dashboards change how staff and customers behave over time."
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "The reclassification is justified by adaptive responses and unexpected divergence, not by difficulty, size, or a dashboard. Those observations show the relationships are changing in response to controls.",
+        "difficulty": "advanced",
+        "concept": "justifying reclassification"
+      },
+      {
+        "id": "ST-101-05-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "A manager says, 'The backlog is complex, so there is nothing we can do except wait and see.' What failure mode does this illustrate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Overengineering a predictable problem with unnecessary controls and complex processes that the evidence does not justify."
+          },
+          {
+            "id": "b",
+            "text": "Running a safe-to-fail probe without a baseline."
+          },
+          {
+            "id": "c",
+            "text": "Using complexity as an excuse for inaction instead of designing small probes, monitoring, and adaptation."
+          },
+          {
+            "id": "d",
+            "text": "Applying expert analysis to a rules-based queue."
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "Calling a problem complex does not remove the need to act. It points to bounded, monitored probes and adaptation; waiting passively is complexity used as an excuse for inaction.",
+        "difficulty": "developing",
+        "concept": "complexity as an excuse"
+      },
+      {
+        "id": "ST-101-05-Q8",
+        "type": "multi-select",
+        "cognitiveLevel": "artifact",
+        "question": "A proposed Meridian experiment would switch all urgent customers to a new triage rule for six months with no baseline, monitoring, stop criteria, or reversal path. Which three features make this experiment unsafe or non-reversible? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "It exposes all urgent customers at once without stop criteria for harm."
+          },
+          {
+            "id": "b",
+            "text": "It lacks a baseline or monitoring to detect unintended effects."
+          },
+          {
+            "id": "c",
+            "text": "It has no reversal or fallback path if outcomes worsen."
+          },
+          {
+            "id": "d",
+            "text": "It stages the change in a small low-risk group with monitoring."
+          },
+          {
+            "id": "e",
+            "text": "It defines a reclassification trigger before starting."
+          }
+        ],
+        "correctOptionIds": [
+          "a",
+          "b",
+          "c"
+        ],
+        "explanation": "Exposing everyone without stop criteria, lacking baseline and monitoring, and having no reversal path make the experiment unsafe and non-reversible. Staging in a small monitored group and defining a reclassification trigger are safeguards, not flaws.",
+        "difficulty": "advanced",
+        "concept": "critiquing an unsafe experiment"
+      },
+      {
+        "id": "ST-101-05-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "A leader says, 'This issue is important, so we should treat it as complex and avoid predictability analysis.' Which evaluation is best?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Approach should follow predictability and adaptation evidence, not importance; stable relationships favour expert analysis and tested changes."
+          },
+          {
+            "id": "b",
+            "text": "Importance always determines complexity, so the leader is correct."
+          },
+          {
+            "id": "c",
+            "text": "Complexity and importance are identical because both require experiments."
+          },
+          {
+            "id": "d",
+            "text": "Predictable problems should never be measured because models are always wrong and stable relationships are usually an illusion created by analysts."
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Importance does not determine whether a problem is complicated or complex. The method should match evidence of predictability and adaptation, so stable components can still be analysed even in an important issue.",
+        "difficulty": "advanced",
+        "concept": "matching approach to predictability"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S3",
+      "title": "Peter Checkland, Systems Thinking, Systems Practice (Wiley, 1981; 1999 edition with soft systems methodology)"
+    },
+    {
+      "id": "S2",
+      "title": "Peter M. Senge, The Fifth Discipline: The Art and Practice of the Learning Organization (rev. ed., Doubleday, 2006)"
+    },
+    {
+      "id": "S21",
+      "title": "Dave Snowden and Mary E. Boone, “A Leader’s Framework for Decision Making,” Harvard Business Review (November 2007)"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ]
+}

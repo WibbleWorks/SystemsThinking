@@ -1,0 +1,592 @@
+{
+  "id": "ST-301-14",
+  "number": 14,
+  "level": "301",
+  "title": "Wardley Mapping: Value Chains, Evolution, and Gameplay",
+  "subtitle": "Map user needs, evolution evidence, inertia, and strategic choices",
+  "estimatedMinutes": 50,
+  "difficulty": "advanced",
+  "prerequisites": [
+    "ST-301-13"
+  ],
+  "outcomes": [
+    "Construct a user-need-anchored value chain and position components by visibility.",
+    "Place components across Genesis, Custom-Built, Product, and Commodity using evidence rather than a calendar.",
+    "Annotate constraints, inertia, and gameplay, and compare at least two stakeholder perspectives.",
+    "State the map’s limitations and explain how it complements, rather than replaces, causal-loop or system-dynamics models."
+  ],
+  "concepts": [
+    "Wardley Map axes",
+    "user-need anchor",
+    "value chain and visibility",
+    "evolution stages: Genesis, Custom-Built, Product, Commodity",
+    "inertia and constraints",
+    "gameplay hypotheses",
+    "stakeholder perspectives",
+    "complementarity with causal-loop diagrams"
+  ],
+  "openingExample": "Northstar customers need reliable delivery, not an AI copilot. Tracking may be visible and productised while exception coordination remains custom and compute is commodity. That dependency pattern suggests a different build, buy, partner, or organisational decision from a technology-first inventory.",
+  "businessLens": "Start with user needs, then map the chain of capabilities required to meet them. Visibility concerns how apparent a component is in that chain; evolution concerns its observed state. Positioning, constraints, and gameplay affect where value and control sit, and the map is a hypothesis to test rather than a forecast.",
+  "technicalLens": "Map applications, data, interfaces, platforms, and infrastructure as components with dependencies. Evolution placement informs build, buy, or partner questions; it does not specify feedback delays, causal polarity, or dynamic behaviour, so pair it with a causal model where dynamics matter.",
+  "content": [
+    {
+      "heading": "Anchoring on user needs and mapping the value chain",
+      "body": "<p>A Wardley Map begins with a user need at the top, then traces the capabilities and components required to meet it down the value chain. The vertical axis is visibility to the user or in the chain; the horizontal axis is evolution, the observed state of a component.</p><p>Why the anchor matters: a map anchored on a technology inventory makes the technology look like the purpose. Anchoring on reliable delivery or continuity of care keeps the question focused on the user need and lets the team test which components are genuinely differentiating. Dependencies matter because moving one component usually changes the constraints on those above and below it.</p><ul><li><strong>User need:</strong> the outcome a person or organisation requires.</li><li><strong>Value chain:</strong> the linked capabilities that deliver that need.</li><li><strong>Visibility:</strong> how apparent a component is to the user or along the chain.</li></ul>"
+    },
+    {
+      "heading": "Evolution is evidence-based, not a calendar",
+      "body": "<p>The four evolution labels are Genesis, Custom-Built, Product, and Commodity. Genesis describes a novel, uncertain component with little settled practice; Custom-Built describes tailored work where specialist integration creates value; Product describes repeatable offerings with emerging alternatives; Commodity describes common, interchangeable components where standardisation and price pressure dominate.</p><p>Why evidence matters: placement should cite observations such as repeat demand, reusable components, alternatives, standardisation, switching costs, support demand, cost trends, or interchangeable supply. A component does not evolve merely because time passes, and it does not have to become a commodity. Niche persistence, regulation, trust, integration, and service quality can keep differentiation valuable. Draw evolution as a position supported by evidence, not as an inevitable left-to-right maturity conveyor.</p>"
+    },
+    {
+      "heading": "Inertia, constraints, and gameplay",
+      "body": "<p>Components do not move freely. Inertia comes from contracts, skills, sunk investment, culture, regulation, and existing supplier relationships; constraints include interfaces, policy, accessibility, safety, and operational capacity. Annotate them because a plausible evolution path may be blocked or slowed by them.</p><p>Gameplay is a hypothesis about how actors may try to shape a market: forming partnerships, setting standards, opening or closing interfaces, pricing moves, or creating ecosystems. Treat gameplay as a claim to test and as a strategic option, not as permission for manipulation or collusion. Record who benefits, who bears risk, and what evidence would confirm the move.</p>"
+    },
+    {
+      "heading": "Perspectives, limitations, and pairing with a CLD",
+      "body": "<p>The same map differs by stakeholder. A carrier, customer, regulator, and operations team may have different user needs, different visibility, and different views of where a component sits on evolution. Show at least two perspectives rather than claiming one map is objective truth.</p><p>Why a Wardley Map complements a causal-loop diagram or system-dynamics model: the map locates components, dependencies, evolution, inertia, and strategic options, while a causal-loop diagram shows feedback, polarity, delays, and accumulation. The map does not predict dynamic behaviour or replace evidence about cause and effect. State the map’s limitations, avoid false positional precision, and add a linked causal-loop fragment when explaining feedback or delay.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Northstar is mapping reliable delivery to decide how much to build, buy, or partner. It has evidence about exception coordination, tracking, and compute but no settled map.",
+    "steps": [
+      "Anchor the top of the map on the user need 'reliable delivery', not on an AI product or the current vendor list.",
+      "Draw the chain below it: shipment promise and exception coordination depend on tracking visibility, identity, and compute; position components vertically by visibility to the need.",
+      "Place exception coordination as Custom-Built where tailored carrier integration creates value, tracking as Product where reusable offerings exist, and compute as Commodity where interchangeable supply is evidenced; label each placement with the evidence used.",
+      "Annotate inertia: existing carrier contracts and integration skills slow a shift in exception coordination. Note gameplay as a hypothesis, such as a platform's partnership or standard-setting move, rather than assuming it is proven.",
+      "Draw a second perspective for a carrier, who may place the same components differently and reveal different priorities. Add a linked causal-loop fragment where stale status, expediting, and support demand form feedback with delays."
+    ],
+    "result": "Why this matters: the map turns an unfalsifiable technology-first inventory into an evidence-linked set of build, buy, partner, and organisational questions. It does not prove that commoditisation is inevitable or predict feedback behaviour; those claims need evidence and a separate causal or stock/flow model."
+  },
+  "exercise": {
+    "guided": [
+      "Label the user need, value-chain links, visibility, and evolution on a partial Northstar map supplied in the lesson.",
+      "Justify each provided placement with one piece of evidence and mark components whose placement is uncertain."
+    ],
+    "variation": [
+      "Add a carrier perspective, two inertial constraints, and one gameplay move; state what changes and what remains uncertain.",
+      "Identify where the map cannot explain a dynamic problem and add a causal-loop fragment showing the missing feedback or delay."
+    ],
+    "transfer": [
+      "Produce a selected-case Wardley Map with evidence notes for every placement, two perspectives, inertia and gameplay annotations, and a limitations note.",
+      "Pair the map with a linked causal-loop fragment and explain how the two artifacts answer different questions."
+    ]
+  },
+  "misconception": {
+    "claim": "Wardley is a left-to-right maturity timeline and replaces systems modelling.",
+    "selfCheck": "Check for a user-need anchor, visibility and evolution axes, evidence-based placement, at least two perspectives, and a separate feedback model wherever dynamics matter."
+  },
+  "failureModes": [
+    {
+      "mode": "Technology-first map",
+      "signal": "The top of the map is a product, vendor, or internal system rather than a user need, and the value chain is really an inventory list.",
+      "response": "Re-anchor on the user need, redraw dependencies from that need downward, and test whether each component is required to meet it."
+    },
+    {
+      "mode": "Assumed commoditisation",
+      "signal": "Components are placed as Commodity because they are expected to mature, with no evidence about alternatives, standards, switching, or price pressure.",
+      "response": "Downgrade the claim to a hypothesis, collect placement evidence, and consider niche persistence, regulation, trust, and integration."
+    },
+    {
+      "mode": "Single-perspective truth claim and false precision",
+      "signal": "One map is presented as objective for all stakeholders, or positions are given precise coordinates that the evidence cannot support.",
+      "response": "Add at least one contrasting stakeholder perspective, mark uncertain placements, and remove unsupported precision."
+    },
+    {
+      "mode": "Gameplay treated as permission for manipulation",
+      "signal": "A strategic move is justified because the map says so, without testing effects, affected parties, or constraints.",
+      "response": "Reframe gameplay as a hypothesis with evidence, beneficiaries, risks, and ethical and regulatory limits."
+    },
+    {
+      "mode": "Ignoring causal feedback and delays",
+      "signal": "The map is used to predict oscillation, accumulation, or amplification without a feedback model.",
+      "response": "Pair the map with a causal-loop or stock/flow model and state what the map cannot answer."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "User-anchored map with positioning, inertia, gameplay, two stakeholder perspectives, and a limitations narrative.",
+    "technical": "Component and dependency map with evolution evidence, interface constraints, and a linked causal-loop fragment."
+  },
+  "lab": {
+    "type": "wardley-map",
+    "title": "Northstar Wardley Map and decision record",
+    "description": "Build an evidence-based Wardley Map for Northstar's reliable-delivery need. Make the anchor, axes, evolution placements, inertia and gameplay, perspectives, and CLD-complement decisions, then record the map artifact. Blank or unsupported entries do not pass.",
+    "data": {
+      "scenario": "Northstar Logistics wants to decide what to build, buy, or partner for reliable delivery. Use the fictional evidence below as illustrative assumptions, not verified market facts. A carrier perspective differs from Northstar's own view.",
+      "artifact": "A user-need-anchored Wardley Map with evidence notes, two perspectives, inertia and gameplay annotations, limitations, and a linked causal-loop note.",
+      "evidence": [
+        "User need: customers need reliable delivery, not a specific technology product.",
+        "Shipment promise is highly visible to customers; exception coordination sits behind it and is visible to operations and some customers.",
+        "Exception coordination currently requires tailored cross-carrier integration and specialist judgment, suggesting Custom-Built where that integration creates value.",
+        "Tracking visibility has repeat demand and reusable offerings available, suggesting Product as an evidence-based hypothesis.",
+        "Identity and compute are increasingly interchangeable with common standards and multiple providers, suggesting Commodity where supply evidence supports it.",
+        "A novel predictive-delay experiment with uncertain need and few settled practices is a Genesis candidate; it may never standardise.",
+        "Carrier contracts and specialist integration skills create inertia against changing exception coordination; a platform partnership move is a gameplay hypothesis to test.",
+        "Carrier perspective: the carrier's user need may be predictable utilisation and low integration cost, changing the value chain and priorities.",
+        "A causal-loop question remains: stale tracking data may trigger expediting, support demand, and further delay. The map alone cannot show polarity, feedback, or delay."
+      ],
+      "decisions": [
+        {
+          "id": "need-anchor",
+          "prompt": "What should anchor the top of the Northstar Wardley Map?",
+          "options": [
+            "The current technology inventory and vendor list",
+            "The user need for reliable delivery",
+            "The internal org chart and budget centres",
+            "The latest AI copilot product category"
+          ],
+          "expected": "The user need for reliable delivery",
+          "feedback": "A technology or org-chart anchor makes the map an inventory and hides the purpose; the anchor must be the user need the value chain serves.",
+          "explanation": "Starting from reliable delivery keeps visibility and dependencies tied to what the customer actually needs."
+        },
+        {
+          "id": "axes-visibility-evolution",
+          "prompt": "What do the two Wardley Map axes represent?",
+          "options": [
+            "Horizontal = elapsed calendar time; vertical = team seniority",
+            "Horizontal = evolution from Genesis to Commodity; vertical = visibility to the user",
+            "Horizontal = cost; vertical = number of vendors",
+            "Horizontal = certainty of technology; vertical = project phase"
+          ],
+          "expected": "Horizontal = evolution from Genesis to Commodity; vertical = visibility to the user",
+          "feedback": "Evolution is not elapsed calendar time and visibility is not team seniority. The map's axes are visibility and observed evolution state.",
+          "explanation": "Visibility is vertical, showing how apparent a component is in the value chain, while evolution is horizontal, showing its evidence-based state."
+        },
+        {
+          "id": "evolution-labels",
+          "prompt": "Which ordered list names all four evolution labels from least to most evolved?",
+          "options": [
+            "Genesis, Custom-Built, Product, Commodity",
+            "Genesis, Product, Custom-Built, Commodity",
+            "Custom-Built, Genesis, Commodity, Product",
+            "Prototype, Pilot, Product, Platform"
+          ],
+          "expected": "Genesis, Custom-Built, Product, Commodity",
+          "feedback": "The labels are not a generic project lifecycle; the Wardley stages are Genesis, Custom-Built, Product, and Commodity in that order.",
+          "explanation": "Genesis, Custom-Built, Product, and Commodity are the four evolution labels the map uses as evidence-based positions."
+        },
+        {
+          "id": "component-placement",
+          "prompt": "Using the supplied evidence, which placement is best supported?",
+          "options": [
+            "Exception coordination Custom-Built; tracking Product; compute Commodity",
+            "Exception coordination Commodity; tracking Genesis; compute Custom-Built",
+            "Exception coordination Product; tracking Commodity; compute Genesis",
+            "All three are Commodity because logistics is a mature industry"
+          ],
+          "expected": "Exception coordination Custom-Built; tracking Product; compute Commodity",
+          "feedback": "Tailored integration supports Custom-Built for exception coordination, reusable offerings support Product for tracking, and interchangeable supply supports Commodity for compute; the evidence does not support placing all three at one stage.",
+          "explanation": "Each placement follows the specific evidence about repeat demand, reusable alternatives, and interchangeable supply."
+        },
+        {
+          "id": "inertia-gameplay",
+          "prompt": "How should contracts, integration skills, and a platform partnership move be annotated?",
+          "options": [
+            "Inertia from contracts and skills; gameplay hypothesis from a partnership or standard-setting move, requiring evidence",
+            "Inertia means the map cannot change; gameplay is proof of manipulative intent",
+            "Both are decorative and should be omitted from the map",
+            "Inertia is a feedback delay; gameplay is a Commodity label"
+          ],
+          "expected": "Inertia from contracts and skills; gameplay hypothesis from a partnership or standard-setting move, requiring evidence",
+          "feedback": "Inertia names resistance to movement, while gameplay is a testable strategic move with effects and constraints, not an accusation or decoration.",
+          "explanation": "Inertia and gameplay are explicit annotations that affect strategic choices and must be evidenced rather than assumed."
+        },
+        {
+          "id": "perspectives",
+          "prompt": "How should the map handle the carrier perspective?",
+          "options": [
+            "Show the carrier's user need and value-chain placement separately, because the same component can differ by perspective",
+            "Overlay the carrier view silently onto Northstar's map as objective truth",
+            "Delete the carrier view because customers are the only stakeholders",
+            "Average the two placements into one uncontested position"
+          ],
+          "expected": "Show the carrier's user need and value-chain placement separately, because the same component can differ by perspective",
+          "feedback": "One map is perspective-dependent. Silently merging or deleting another view hides disagreement and can produce a false single truth.",
+          "explanation": "Comparing at least two stakeholder perspectives exposes different needs, priorities, and placement evidence."
+        },
+        {
+          "id": "cld-complement",
+          "prompt": "Which statement correctly links the Wardley Map to a causal-loop diagram or system-dynamics model?",
+          "options": [
+            "The Wardley Map replaces a CLD because evolution position predicts all feedback behaviour",
+            "A CLD replaces the Wardley Map because diagrams with arrows are always more rigorous",
+            "The map locates value-chain components, evolution, and inertia; a CLD adds causal links, polarity, feedback, delays, and accumulation, so pair them where dynamics matter",
+            "Neither is useful once a spreadsheet lists components and costs"
+          ],
+          "expected": "The map locates value-chain components, evolution, and inertia; a CLD adds causal links, polarity, feedback, delays, and accumulation, so pair them where dynamics matter",
+          "feedback": "A Wardley Map is not a dynamic model; it does not show feedback polarity or delays. Replacing either artifact with the other hides a different question.",
+          "explanation": "The two artifacts complement each other: the map locates strategic and evolutionary position, while a CLD explains feedback and dynamic behaviour."
+        },
+        {
+          "id": "map-limits",
+          "prompt": "Which caveat must accompany the map artifact?",
+          "options": [
+            "Placements are evidence-based hypotheses, not calendar maturity predictions, and the map has limitations, uncertain positions, and perspective dependence",
+            "Every component will inevitably become a Commodity, so limitations are unnecessary",
+            "Precise two-decimal coordinates make the map objective for all stakeholders",
+            "The map is only a marketing illustration and has no decision use"
+          ],
+          "expected": "Placements are evidence-based hypotheses, not calendar maturity predictions, and the map has limitations, uncertain positions, and perspective dependence",
+          "feedback": "Inevitable commoditisation and false precision overstate what the map can support; dismissing it as marketing ignores its decision value.",
+          "explanation": "Stating limitations, uncertainty, and perspective dependence keeps the map honest and useful for challenge."
+        }
+      ],
+      "fields": [
+        {
+          "id": "value-chain",
+          "label": "Write the user-need-anchored value chain and component dependencies for Northstar.",
+          "minLength": 50,
+          "minWords": 8
+        },
+        {
+          "id": "evolution-evidence",
+          "label": "Give evidence for placements across Genesis, Custom-Built, Product, and Commodity, including uncertain positions.",
+          "minLength": 50,
+          "minWords": 8
+        },
+        {
+          "id": "inertia-gameplay-annotations",
+          "label": "Annotate constraints, inertia, and at least one gameplay hypothesis with who benefits and what evidence is needed.",
+          "minLength": 50,
+          "minWords": 8
+        },
+        {
+          "id": "perspectives-limits",
+          "label": "Record the carrier perspective and the map's limitations, perspective dependence, and false-precision risks.",
+          "minLength": 50,
+          "minWords": 8
+        },
+        {
+          "id": "cld-fragment",
+          "label": "Add a linked causal-loop or stock/flow fragment showing where feedback, delays, or accumulation require a separate model.",
+          "minLength": 50,
+          "minWords": 8
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 75,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-301-14-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which option correctly identifies the Wardley Map axes and anchor?",
+        "explanation": "The horizontal axis is evolution from Genesis to Commodity, the vertical axis is visibility in the value chain, and the map anchors at the top on a user need.",
+        "difficulty": "easy",
+        "concept": "map axes and user-need anchor",
+        "options": [
+          {
+            "id": "a",
+            "text": "Horizontal = visibility of components to users; vertical = evolution from custom work to commodity; anchor = current technology inventory and vendor list"
+          },
+          {
+            "id": "b",
+            "text": "Horizontal = cost; vertical = risk; anchor = vendor roadmap"
+          },
+          {
+            "id": "c",
+            "text": "Horizontal = evolution from Genesis to Commodity; vertical = visibility; anchor = a user need"
+          },
+          {
+            "id": "d",
+            "text": "Horizontal = elapsed time; vertical = team maturity; anchor = budget line"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      },
+      {
+        "id": "ST-301-14-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which statement distinguishes visibility from evolution?",
+        "explanation": "Visibility locates how apparent a component is in the user's value chain; evolution locates its observed state across Genesis, Custom-Built, Product, and Commodity.",
+        "difficulty": "easy",
+        "concept": "visibility versus evolution",
+        "options": [
+          {
+            "id": "a",
+            "text": "Visibility is how apparent a component is in the user's value chain; evolution is its observed state from Genesis to Commodity"
+          },
+          {
+            "id": "b",
+            "text": "Visibility is how old a component is; evolution is how many users can see it"
+          },
+          {
+            "id": "c",
+            "text": "Visibility and evolution are the same axis with different labels"
+          },
+          {
+            "id": "d",
+            "text": "Visibility is always high for commodity infrastructure and low for user needs"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "ST-301-14-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which dependency chain is anchored correctly for Northstar's reliable-delivery need?",
+        "explanation": "A value chain starts with the user need at the top and descends through the capabilities that deliver it, from shipment promise and exception coordination to tracking visibility, identity, and compute.",
+        "difficulty": "medium",
+        "concept": "value-chain construction",
+        "options": [
+          {
+            "id": "a",
+            "text": "Compute and infrastructure → identity and tracking → exception coordination → shipment promise → reliable delivery need at the top of the chain"
+          },
+          {
+            "id": "b",
+            "text": "Reliable delivery → shipment promise and exception coordination → tracking visibility → identity and compute"
+          },
+          {
+            "id": "c",
+            "text": "Reliable delivery → compute → identity → shipment promise → exception coordination"
+          },
+          {
+            "id": "d",
+            "text": "Exception coordination → reliable delivery → compute → tracking"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      },
+      {
+        "id": "ST-301-14-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Evidence shows exception coordination needs tailored cross-carrier integration, tracking has reusable offerings, and compute has interchangeable supply. Which placement is best supported?",
+        "explanation": "Tailored integration supports Custom-Built for exception coordination, reusable offerings support Product for tracking, and interchangeable supply supports Commodity for compute.",
+        "difficulty": "medium",
+        "concept": "evidence-based evolution placement",
+        "options": [
+          {
+            "id": "a",
+            "text": "Exception coordination Custom-Built; tracking Product; compute Commodity"
+          },
+          {
+            "id": "b",
+            "text": "Exception coordination Commodity; tracking Genesis; compute Custom-Built"
+          },
+          {
+            "id": "c",
+            "text": "Exception coordination Product; tracking Commodity; compute Genesis"
+          },
+          {
+            "id": "d",
+            "text": "All three are Commodity because logistics is a mature industry"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "ST-301-14-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which list contains all four evolution labels in order from least to most evolved?",
+        "explanation": "The four evolution labels are Genesis, Custom-Built, Product, and Commodity. They are evidence-based positions rather than a generic project lifecycle or a guaranteed path.",
+        "difficulty": "easy",
+        "concept": "four evolution labels",
+        "options": [
+          {
+            "id": "a",
+            "text": "Genesis, Custom-Built, Product, Commodity"
+          },
+          {
+            "id": "b",
+            "text": "Genesis, Product, Custom-Built, Commodity"
+          },
+          {
+            "id": "c",
+            "text": "Custom-Built, Genesis, Commodity, Product"
+          },
+          {
+            "id": "d",
+            "text": "Prototype, Pilot, Product, Platform"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "ST-301-14-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A carrier has long-term contracts and specialist integration skills that slow change, while a platform offers partnerships to attract carriers. How should these be annotated?",
+        "explanation": "Contracts and skills are inertial constraints, and a partnership or standard-setting move is a gameplay hypothesis that must be evidenced and assessed for effects rather than assumed to be proven.",
+        "difficulty": "medium",
+        "concept": "inertia and gameplay",
+        "options": [
+          {
+            "id": "a",
+            "text": "Inertia from contracts and skills; gameplay hypothesis from a partnership or standard-setting move, requiring evidence"
+          },
+          {
+            "id": "b",
+            "text": "Inertia means the map can never change because contracts and skills are permanent; gameplay is proof of manipulative vendor intent requiring no further evidence"
+          },
+          {
+            "id": "c",
+            "text": "Both are decorative and should be omitted from the map"
+          },
+          {
+            "id": "d",
+            "text": "Inertia is a feedback delay; gameplay is a Commodity label"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "ST-301-14-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Northstar maps exception coordination as Custom-Built; a carrier maps it as Product with a different user need. What is the best interpretation?",
+        "explanation": "Wardley Maps are perspective-dependent. Different user needs and value chains can change placement and priorities, so compare views and record where evidence differs rather than forcing one objective map.",
+        "difficulty": "hard",
+        "concept": "stakeholder perspectives",
+        "options": [
+          {
+            "id": "a",
+            "text": "One map must be wrong because a Wardley Map is objective; select Northstar’s view and discard the carrier’s user needs, priorities, and placement evidence"
+          },
+          {
+            "id": "b",
+            "text": "Both maps are invalid until every component has the same position"
+          },
+          {
+            "id": "c",
+            "text": "Perspective changes user needs and value-chain placement, so compare both views and record where evidence and priorities differ"
+          },
+          {
+            "id": "d",
+            "text": "The carrier perspective should be deleted because customers pay the invoice"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      },
+      {
+        "id": "ST-301-14-Q8",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Which statement best explains why a Wardley Map complements rather than replaces a causal-loop diagram?",
+        "explanation": "The map locates components, visibility, evolution, dependencies, and inertia; a causal-loop diagram captures causal links, feedback polarity, delays, and accumulation. They answer different questions and should be paired when dynamics matter.",
+        "difficulty": "hard",
+        "concept": "Wardley and CLD complement",
+        "options": [
+          {
+            "id": "a",
+            "text": "The map replaces a CLD because evolution position predicts delay length and feedback polarity"
+          },
+          {
+            "id": "b",
+            "text": "A CLD replaces the map because feedback loops already show build, buy, and partner choices"
+          },
+          {
+            "id": "c",
+            "text": "They are redundant and should never be used in the same study"
+          },
+          {
+            "id": "d",
+            "text": "The map locates components, visibility, evolution, and inertia; a CLD adds causal links, feedback, delays, and accumulation, so they answer different questions and belong together when dynamics matter"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ]
+      },
+      {
+        "id": "ST-301-14-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "A team draws components left to right by project quarter and concludes every custom component must become a Commodity. Which failure is present?",
+        "explanation": "Evolution is evidence-based, not calendar-based. Technology-first ordering with assumed inevitable commoditisation ignores niche persistence, regulation, trust, and integration value.",
+        "difficulty": "medium",
+        "concept": "technology-first and inevitable commoditisation",
+        "options": [
+          {
+            "id": "a",
+            "text": "User-need anchoring with evidence notes for each component"
+          },
+          {
+            "id": "b",
+            "text": "Technology-first, calendar-driven evolution with assumed inevitable commoditisation"
+          },
+          {
+            "id": "c",
+            "text": "Two-perspective mapping with explicit evidence notes for each component and a stated limitations section beside the linked feedback model"
+          },
+          {
+            "id": "d",
+            "text": "Combining a map with a stock/flow model"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      },
+      {
+        "id": "ST-301-14-Q10",
+        "type": "multiple-choice",
+        "cognitiveLevel": "artifact",
+        "question": "Critique this map fragment: 'Tracking is Genesis with no evidence; compute is Product because it has high visibility; one perspective; no inertia or limitations.' Which finding is strongest?",
+        "explanation": "The fragment lacks placement evidence, confuses visibility with evolution for compute, and omits a second perspective, inertia, and stated limitations. Adding false precision would not fix those gaps.",
+        "difficulty": "medium",
+        "concept": "map artifact critique",
+        "options": [
+          {
+            "id": "a",
+            "text": "The map is complete because every component has a label"
+          },
+          {
+            "id": "b",
+            "text": "Every placement is evidence-based because each component has a label, and the missing second perspective does not matter for Northstar’s internal decision"
+          },
+          {
+            "id": "c",
+            "text": "It lacks evidence for placement, confuses visibility with evolution for compute, and omits a second perspective, inertia, and stated limitations"
+          },
+          {
+            "id": "d",
+            "text": "It needs more precise coordinates to two decimal places to remove uncertainty"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S5",
+      "title": "Simon Wardley and the Wardley mapping community, Wardley mapping materials on value chains, evolution, constraints, inertia, and gameplay"
+    },
+    {
+      "id": "S1",
+      "title": "Donella H. Meadows, Thinking in Systems: A Primer (Chelsea Green, 2008)"
+    },
+    {
+      "id": "S4",
+      "title": "John D. Sterman, Business Dynamics: Systems Thinking and Modeling for a Complex World (Irwin/McGraw-Hill, 2000)"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ]
+}

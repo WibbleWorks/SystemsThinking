@@ -1,6 +1,14 @@
 .DS_Store
 .env
+.env.*
+!.env.example
 auth-config.json
+secrets.json
 node_modules/
+.superpowers/
+coverage/
+test-results/
+playwright-report/
+*.log
 __pycache__/
 *.pyc

@@ -1,0 +1,378 @@
+{
+  "id": "ST-401-19",
+  "number": 19,
+  "level": "401",
+  "title": "Controls, Safety Cases, and Graceful Degradation",
+  "subtitle": "Argue safety claims, design layered controls, and keep essential service accountable when systems degrade",
+  "estimatedMinutes": 45,
+  "difficulty": "expert",
+  "prerequisites": ["ST-301-18"],
+  "outcomes": [
+    "Define a critical failure claim and link it to controls and operating evidence in a simple safety case.",
+    "Design a degraded mode that preserves essential service and accountability.",
+    "Test one control bypass or common-mode failure and specify recovery ownership."
+  ],
+  "concepts": [
+    "safety-case argument",
+    "preventive, detective, and corrective controls",
+    "graceful degradation",
+    "common-mode failure",
+    "recovery ownership",
+    "compliance theatre"
+  ],
+  "openingExample": "Aster’s care-coordination assistant becomes unavailable or uncertain during follow-up work. The service must not silently skip urgent follow-ups, and it must not allow an unreviewed draft to become a final care action. Leaders need a credible argument that essential service and accountability survive the failure, not merely a statement that the tool has been switched off.",
+  "businessLens": "A safety case communicates claims, evidence, assumptions, owners, and residual risk to decision-makers. Graceful degradation is an operating-model commitment: someone must own the fallback queue, its capacity, its escalation path, and the decision to restore normal service.",
+  "technicalLens": "Layered preventive, detective, and corrective controls work together with least privilege, validation, human approval, audit logging, and fallback routing. Controls that share a dependency can fail together, so independence and common-mode testing matter more than the raw count of controls.",
+  "content": [
+    {
+      "heading": "A safety case is an argued claim, not a document pile",
+      "body": "<p>A simple safety case states a critical claim about acceptable behaviour, then shows how controls and evidence support that claim. For example: <strong>No unreviewed draft becomes a final care action, and no urgent follow-up is silently skipped.</strong> The argument names the hazards and operating context, the preventive and detective controls, the evidence that controls work, the assumptions they depend on, the accountable owner, and the residual risk that remains accepted.</p><ul><li><strong>Claim:</strong> what must stay true even when the service is uncertain or unavailable.</li><li><strong>Evidence:</strong> test results, audit samples, permission checks, approval records, and operational drill outcomes.</li><li><strong>Assumptions and limits:</strong> what the evidence does not prove, such as manual queue capacity or staff availability.</li><li><strong>Owner and residual risk:</strong> who accepts what remains and who can change the design or stop operation.</li></ul><p>A list of controls without this argument is hard for decision-makers to challenge or operate.</p>"
+    },
+    {
+      "heading": "Control layers and independence",
+      "body": "<p>Controls are usually layered by purpose. <strong>Preventive</strong> controls reduce the chance of harm, such as least-privilege permissions or blocking final submission without human approval. <strong>Detective</strong> controls find harm or control failure, such as audit review, reconciliation, or anomaly checks. <strong>Corrective</strong> controls restore safe operation, such as routing work to a manual queue or quarantining suspect outputs.</p><p>Independent controls do not share a single failure source. Three controls that all depend on the same identity service are not three independent barriers when that service fails. Common-mode analysis asks which shared dependency could disable several controls at once, and whether a bypass test shows the organisation can still detect and contain the failure.</p>"
+    },
+    {
+      "heading": "Graceful degradation preserves essential service and accountability",
+      "body": "<p>Graceful degradation is not full functionality on a smaller screen. It defines the <strong>essential service</strong> that must continue, the trigger that enters degraded mode, how work is routed, who owns the backlog, and what accountability still applies. For Aster, essential service may be that urgent follow-ups are triaged and routed to a human owner, while final care actions still require human approval and an audit record.</p><p>A degraded mode that silently drops low-confidence items, lets fallback actions bypass approval, or turns off audit logging to speed the queue is not graceful. It recreates the original hazard under pressure. A usable fallback names its capacity limit, communicates delays, records actions in an auditable place, and has a declared escalation path.</p>"
+    },
+    {
+      "heading": "Recovery ownership and testing",
+      "body": "<p>Recovery is a control decision, not an automatic consequence of service health returning to green. A named recovery owner verifies that the backlog has been reconciled, fallback actions have been audited, and the restored path passes safe tests before automation resumes. Otherwise recovery can silently duplicate follow-ups, lose manual actions, or re-enable the same failure.</p><p>Test controls by attempting a bypass or injecting a shared dependency failure. Look for detective evidence, containment, and whether the recovery procedure recreates the hazard. Alert fatigue is also a failure mode: if every signal pages everyone, real control failures are missed. Route material signals to an owner with authority and a documented action.</p>"
+    },
+    {
+      "heading": "Compliance theatre and audited fallback",
+      "body": "<p>Compliance theatre appears when safety artefacts satisfy an inspection but do not change operating behaviour: checklists are signed without testing bypasses, audit gaps are closed administratively without review, and fallback procedures are never exercised. The test is whether the control can fail visibly and whether someone must act.</p><p>Prefer <strong>audited fallback</strong> over a private workaround. Every fallback path should identify who may act, what approval still applies, where records are written, how reconciliation happens, and which owner restores normal service.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Aster’s assistant is unavailable for two hours during a busy follow-up period. The organisation wants a safety-case fragment for the claim that no unreviewed draft becomes a final care action and no urgent follow-up is silently skipped.",
+    "steps": [
+      "State the claim precisely and identify the hazards: unreviewed drafts reaching final action, urgent follow-ups being dropped, and fallback actions disappearing from the record.",
+      "Link each claim to controls: permission enforcement and mandatory human approval prevent unreviewed final actions; validation flags uncertain drafts; reconciliation and audit review detect missing or bypassed actions.",
+      "Specify evidence: scenario tests show unreviewed drafts cannot be submitted, audit samples show approver identity and source draft, and a fallback drill shows urgent follow-ups reach the manual queue.",
+      "Design degraded mode: when the assistant is unavailable or uncertain, stop automatic final actions and route urgent or unresolved follow-ups to the standard manual queue with priority and a visible backlog owner.",
+      "Assign recovery ownership: a named clinical operations lead reconciles the manual backlog, audits fallback actions, and confirms safe tests before restoring automation; residual risk is the manual queue’s capacity limit.",
+      "Test a common-mode failure or bypass: take down the shared identity dependency, confirm detection, and verify that an independent manual routing path retains approval and audit accountability."
+    ],
+    "result": "The claim is credible because the argument connects the claim, layered controls, operating evidence, fallback routing, recovery owner, and residual risk. The fallback preserves essential service and accountability instead of pretending that full functionality survives."
+  },
+  "exercise": {
+    "guided": [
+      "Complete a claim–control–evidence table for a supplied hazard in the Aster follow-up service. Include preventive, detective, and corrective controls, assumptions, owner, and residual risk.",
+      "Label each control as preventive, detective, or corrective and mark any shared dependency that could disable more than one control."
+    ],
+    "variation": [
+      "Disable one control in the table, such as the approval gate or the audit writer. Design detection, degraded operation, and recovery for that failure, then identify whether the fallback recreates the original hazard.",
+      "Run a tabletop bypass: a coordinator finds a faster spreadsheet route. Record what evidence would reveal it and which owner must act."
+    ],
+    "transfer": [
+      "Produce a one-page safety-case fragment and degraded-mode runbook for your selected case pack. State the claim, evidence, assumptions, residual risk, recovery owner, and a common-mode or bypass test.",
+      "Have a peer challenge the fragment by asking whether essential service, monitoring, and accountability survive a single shared-dependency failure."
+    ]
+  },
+  "misconception": {
+    "claim": "More controls automatically means safe, and having a fallback means full functionality can continue.",
+    "selfCheck": "Test a single control bypass and ask whether essential service, monitoring, and accountability survive. If removing one shared dependency disables the safety argument or the fallback skips approval and audit, the system is not safe merely because the control list is long."
+  },
+  "failureModes": [
+    {
+      "mode": "Common-mode controls",
+      "signal": "Several controls appear independent but all depend on the same identity, network, data, or approval service.",
+      "response": "Map shared dependencies, add an independent path if the claim requires it, and test the shared dependency failure rather than counting controls."
+    },
+    {
+      "mode": "Unaudited fallback or silent bypass",
+      "signal": "During pressure or outage, actions move to a spreadsheet or direct message and are reconciled later or not at all.",
+      "response": "Bring fallback into the audited record, retain approval requirements, assign backlog ownership, and test the fallback path before an incident."
+    },
+    {
+      "mode": "Recovery recreates the hazard",
+      "signal": "Automation resumes automatically after uptime returns without backlog reconciliation or fallback audit, causing duplicates or lost manual actions.",
+      "response": "Give a named recovery owner authority to verify reconciliation and safe tests before restoring normal operation."
+    },
+    {
+      "mode": "Compliance theatre and alert fatigue",
+      "signal": "Safety documents are updated for inspections while bypass tests are skipped; alerts fire constantly without an owner or action.",
+      "response": "Tie evidence to operating tests and route material signals to an owner with authority and a documented action."
+    }
+  ],
+  "lab": {
+    "type": "safety-case",
+    "title": "Build an Aster safety-case fragment and degraded-mode plan",
+    "description": "Construct a claim–control–evidence argument, choose a degraded mode and recovery owner, and test whether essential service and accountability survive an assistant failure.",
+    "data": {
+      "scenario": "Aster’s care-coordination assistant becomes unavailable or uncertain during follow-up coordination. The service handles an illustrative 320 follow-ups per day, of which 25% are urgent. During an outage, urgent and unresolved follow-ups must route to a manual queue; one coordinator shift can cover 20 urgent follow-ups. The safety claim is: no unreviewed draft becomes a final care action, and no urgent follow-up is silently skipped.",
+      "artifact": "One-page safety-case fragment with claim–control–evidence table, degraded-mode runbook, recovery ownership, residual-risk note, and one bypass or common-mode test.",
+      "evidence": [
+        "Illustrative case facts: permission enforcement blocks final submission without human approval; the audit log records draft source, approver, and fallback actions.",
+        "Scenario tests show an unreviewed draft cannot be submitted through the assistant path.",
+        "A manual queue exists with standard triage priority, but current fallback uses an unlinked spreadsheet.",
+        "Approval, audit writing, and the manual queue all depend on the same identity service.",
+        "Daily volume is an illustrative 320 follow-ups, 25% urgent; one coordinator shift covers 20 urgent follow-ups."
+      ],
+      "decisions": [
+        {
+          "id": "safetyClaim",
+          "prompt": "Which claim should anchor the Aster safety-case fragment?",
+          "options": [
+            "The assistant should achieve 99% accuracy on all follow-up drafts.",
+            "No unreviewed draft becomes a final care action, and no urgent follow-up is silently skipped.",
+            "All staff complete annual documentation training and sign an attestation.",
+            "The dashboard shows that most drafts are edited before use."
+          ],
+          "expected": "No unreviewed draft becomes a final care action, and no urgent follow-up is silently skipped.",
+          "feedback": "Accuracy claims, training completion, and edit dashboards do not establish what must remain true for patients when the assistant is uncertain or unavailable.",
+          "explanation": "The claim names the critical harm to prevent and is testable against controls and operating evidence, including the degraded path."
+        },
+        {
+          "id": "degradedMode",
+          "prompt": "Which degraded mode best preserves essential service and accountability when the assistant is unavailable or uncertain?",
+          "options": [
+            "Keep accepting final actions with a warning banner so staff can judge each draft.",
+            "Disable audit logging temporarily to move the manual queue faster.",
+            "Route urgent and unresolved follow-ups to the standard manual queue with priority, a visible backlog owner, human approval, and audited fallback records.",
+            "Silently drop low-confidence follow-ups until the assistant returns."
+          ],
+          "expected": "Route urgent and unresolved follow-ups to the standard manual queue with priority, a visible backlog owner, human approval, and audited fallback records.",
+          "feedback": "Warning banners and disabled audit recreate the original hazard; dropping low-confidence follow-ups silently skips urgent needs.",
+          "explanation": "This degraded mode preserves essential service, approval, and audit accountability instead of treating fallback as unaudited speed."
+        },
+        {
+          "id": "recoveryOwner",
+          "prompt": "Who should own recovery and what must happen before normal automation resumes?",
+          "options": [
+            "No specified owner; the system restores automatically when service health returns.",
+            "The technology vendor owns restoration and all decisions about patient follow-ups.",
+            "Any coordinator may restore automation as soon as the outage page turns green.",
+            "A named clinical operations lead reconciles the manual backlog, audits fallback actions, and confirms safe tests before restoring automation."
+          ],
+          "expected": "A named clinical operations lead reconciles the manual backlog, audits fallback actions, and confirms safe tests before restoring automation.",
+          "feedback": "Automatic restoration, vendor-only ownership, and anyone restoring without reconciliation can recreate the hazard through duplicates or unreviewed actions.",
+          "explanation": "Recovery is a control decision that requires named authority, backlog reconciliation, audit review, and safe tests."
+        },
+        {
+          "id": "commonModeTest",
+          "prompt": "Approval, audit, and manual queue routing all depend on the same identity service. Which test and response best address this common-mode risk?",
+          "options": [
+            "Add a fourth control that also depends on identity, then count four independent barriers.",
+            "Simulate an identity outage and verify an independent detection and manual fallback path that still enforces approval and audit.",
+            "Remove the audit dependency to simplify recovery and reduce coupling.",
+            "Rely on the identity service’s availability history because identity outages are rare."
+          ],
+          "expected": "Simulate an identity outage and verify an independent detection and manual fallback path that still enforces approval and audit.",
+          "feedback": "Adding a control with the same dependency increases the count without independence; removing audit eliminates accountability.",
+          "explanation": "Common-mode analysis tests the shared dependency and ensures detection, fallback, approval, and audit survive it."
+        }
+      ],
+      "calculations": [
+        {
+          "id": "urgentFollowUpsPerDay",
+          "label": "Illustrative urgent follow-ups per day (320 follow-ups × 25% urgent)",
+          "answer": 80,
+          "tolerance": 0,
+          "unit": "urgent follow-ups per day"
+        },
+        {
+          "id": "coordinatorShiftsNeeded",
+          "label": "Coordinator shifts needed to cover urgent follow-ups in a day (80 urgent follow-ups ÷ 20 per shift)",
+          "answer": 4,
+          "tolerance": 0,
+          "unit": "coordinator shifts per day"
+        }
+      ],
+      "fields": [
+        {
+          "id": "controlEvidenceTable",
+          "label": "Claim–control–evidence table: list preventive, detective, and corrective controls with one evidence source and one assumption each",
+          "minLength": 50,
+          "minWords": 8
+        },
+        {
+          "id": "degradedModeRunbook",
+          "label": "Degraded-mode runbook: state trigger, essential service, routing, backlog owner, capacity limit, and audit rule",
+          "minLength": 50,
+          "minWords": 8
+        },
+        {
+          "id": "recoveryAndResidualRisk",
+          "label": "Recovery and residual risk: name the recovery owner, reconciliation and audit steps, and the residual risk accepted",
+          "minLength": 40,
+          "minWords": 6
+        },
+        {
+          "id": "commonModeTestPlan",
+          "label": "Bypass or common-mode test: describe the failure injected, expected detection, containment, and what would change the design",
+          "minLength": 40,
+          "minWords": 6
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 80,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-401-19-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which set lists the core elements of a simple safety-case argument?",
+        "explanation": "A safety case links a claim to evidence, assumptions, an accountable owner, and residual risk so decision-makers can challenge and operate it.",
+        "difficulty": "easy",
+        "concept": "safety-case elements",
+        "options": [
+          { "id": "a", "text": "A budget, a schedule, a vendor list, and a sign-off form" },
+          { "id": "b", "text": "A claim, supporting evidence, assumptions, an accountable owner, and residual risk" },
+          { "id": "c", "text": "A risk score, a colour rating, a dashboard, and a steering committee" },
+          { "id": "d", "text": "A policy document, a training register, an incident count, and an audit date" }
+        ],
+        "correctOptionIds": ["b"]
+      },
+      {
+        "id": "ST-401-19-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "How should preventive, detective, and corrective controls be distinguished?",
+        "explanation": "Preventive controls reduce the chance of harm, detective controls find harm or control failure, and corrective controls restore safe operation after failure.",
+        "difficulty": "easy",
+        "concept": "control layers",
+        "options": [
+          { "id": "a", "text": "Preventive detects harm, detective stops harm before it occurs, and corrective assigns blame" },
+          { "id": "b", "text": "Preventive documents incidents, detective recovers service, and corrective approves exceptions" },
+          { "id": "c", "text": "Preventive reduces the chance of harm, detective finds harm or control failure, and corrective restores safe operation after failure" },
+          { "id": "d", "text": "All three are interchangeable labels for monitoring alerts" }
+        ],
+        "correctOptionIds": ["c"]
+      },
+      {
+        "id": "ST-401-19-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Aster claims that no unreviewed draft becomes a final care action. Which evidence set best supports that claim?",
+        "explanation": "Permission enforcement, mandatory approval, audit records, and scenario tests directly link the claim to operating evidence; training, vendor benchmarks, and edit rates do not.",
+        "difficulty": "medium",
+        "concept": "claim–evidence linkage",
+        "options": [
+          { "id": "a", "text": "Permission enforcement blocks final submission without approval, the audit log records draft source and approver, and scenario tests show unreviewed drafts cannot be sent" },
+          { "id": "b", "text": "Clinicians completed annual documentation training and signed an attestation" },
+          { "id": "c", "text": "The assistant vendor reports high accuracy on a benchmark" },
+          { "id": "d", "text": "A monthly dashboard shows that most drafts are edited before use" }
+        ],
+        "correctOptionIds": ["a"]
+      },
+      {
+        "id": "ST-401-19-Q4",
+        "type": "ordering",
+        "cognitiveLevel": "application",
+        "question": "Order the steps for a graceful degraded mode when the Aster assistant becomes unavailable or uncertain.",
+        "explanation": "Degraded operation detects and stops unsafe automatic actions, routes essential work to an owned manual queue, and audits and reconciles before a named owner restores service.",
+        "difficulty": "medium",
+        "concept": "degraded-mode design",
+        "options": [
+          { "id": "detect", "text": "Detect unavailable or uncertain output and stop automatic final actions" },
+          { "id": "route", "text": "Route urgent and unresolved follow-ups to the standard manual queue with priority" },
+          { "id": "own", "text": "Assign visible backlog ownership and an escalation contact" },
+          { "id": "audit", "text": "Record fallback actions in the audit log and reconcile the backlog before recovery" },
+          { "id": "recover", "text": "Restore automation only after the recovery owner verifies reconciliation and safe tests" }
+        ],
+        "correctOrder": ["detect", "route", "own", "audit", "recover"]
+      },
+      {
+        "id": "ST-401-19-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which statement best defines recovery ownership for a degraded service?",
+        "explanation": "Recovery requires a named owner with authority to verify backlog reconciliation, audit fallback actions, and test safety before restoring automation.",
+        "difficulty": "medium",
+        "concept": "recovery ownership",
+        "options": [
+          { "id": "a", "text": "Any clinician may restore the assistant as soon as the outage dashboard turns green" },
+          { "id": "b", "text": "The technology vendor restores service and owns all patient follow-up decisions" },
+          { "id": "c", "text": "Recovery happens automatically when the service responds again, and ownership is reviewed later" },
+          { "id": "d", "text": "A named operations owner has authority to restore service only after backlog reconciliation, fallback audit review, and safe recovery tests" }
+        ],
+        "correctOptionIds": ["d"]
+      },
+      {
+        "id": "ST-401-19-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Aster’s approval check, audit writer, and manual queue all rely on the same identity service. A single identity outage disables all three. What is the best assessment?",
+        "explanation": "Shared dependency creates common-mode failure risk; the response is an independent control or fallback path plus a shared-dependency failure test, not more controls on the same dependency.",
+        "difficulty": "hard",
+        "concept": "common-mode failure",
+        "options": [
+          { "id": "a", "text": "The controls are independent because they have different names and owners" },
+          { "id": "b", "text": "This is a common-mode dependency; add an independent control path and test the shared dependency failure rather than adding another control that depends on it" },
+          { "id": "c", "text": "The risk is acceptable because identity outages are rare and alerts are configured" },
+          { "id": "d", "text": "Removing the audit writer will simplify recovery and reduce coupling" }
+        ],
+        "correctOptionIds": ["b"]
+      },
+      {
+        "id": "ST-401-19-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "Which pattern most clearly signals compliance theatre in a safety case?",
+        "explanation": "Compliance theatre keeps artefacts looking complete while bypasses are untested, audit gaps are administratively closed, and controls do not change operating behaviour.",
+        "difficulty": "medium",
+        "concept": "compliance theatre",
+        "options": [
+          { "id": "a", "text": "Controls have named owners and are retested after changes" },
+          { "id": "b", "text": "Residual risk is recorded and accepted by an accountable role" },
+          { "id": "c", "text": "The safety case is updated when a scenario test finds a gap" },
+          { "id": "d", "text": "The control checklist is signed quarterly, bypasses are never tested, audit gaps are closed without review, and the safety case is written only for an inspection" }
+        ],
+        "correctOptionIds": ["d"]
+      },
+      {
+        "id": "ST-401-19-Q8",
+        "type": "multi-select",
+        "cognitiveLevel": "artifact",
+        "question": "Review the fallback fragment: “If the assistant is unavailable, coordinators copy draft actions into a spreadsheet, send final follow-ups directly, and reconcile the spreadsheet at month end. The spreadsheet is not linked to the audit log.” Which two findings are the most serious control gaps?",
+        "explanation": "The fallback lets final actions bypass approval and leaves fallback activity outside the audit record; having a reconciliation schedule or coordinator routing does not close those gaps.",
+        "difficulty": "medium",
+        "concept": "audited fallback critique",
+        "options": [
+          { "id": "a", "text": "Final follow-ups can bypass the required human approval gate" },
+          { "id": "b", "text": "Fallback actions sit in an unlinked spreadsheet outside the audited record" },
+          { "id": "c", "text": "The fragment defines a reconciliation schedule" },
+          { "id": "d", "text": "Coordinators are involved in routing follow-ups" }
+        ],
+        "correctOptionIds": ["a", "b"]
+      },
+      {
+        "id": "ST-401-19-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "During an outage, Aster routes urgent follow-ups to a manual queue with a named backlog owner, continues to require human approval before final actions, and writes fallback actions to the audit log. Which conclusion is best supported?",
+        "explanation": "Essential service and accountability survive in degraded mode through routing, approval, audit, and backlog ownership, though capacity and backlog risk still require monitoring.",
+        "difficulty": "hard",
+        "concept": "graceful degradation assessment",
+        "options": [
+          { "id": "a", "text": "Essential service and accountability survive in degraded mode, although capacity and backlog risk must still be monitored" },
+          { "id": "b", "text": "The service is fully equivalent to normal operation, so no monitoring is needed" },
+          { "id": "c", "text": "The degraded mode fails because it does not preserve every assistant feature" },
+          { "id": "d", "text": "Accountability is preserved only if the assistant is restored automatically without review" }
+        ],
+        "correctOptionIds": ["a"]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S8",
+      "title": "Nancy G. Leveson, *Engineering a Safer World: Systems Thinking Applied to Safety* (MIT Press, 2011)"
+    },
+    {
+      "id": "S7",
+      "title": "Gary Klein, “Performing a Project Premortem,” *Harvard Business Review* (September 2007)"
+    }
+  ],
+  "evidenceOptions": {
+    "business": "Safety argument, ownership, residual-risk acceptance, operational runbook, and degraded-mode capacity plan.",
+    "technical": "Control architecture, failure-injection and bypass-test results, audit design, and recovery test evidence."
+  },
+  "casePacks": ["northstar", "aster", "meridian"]
+}

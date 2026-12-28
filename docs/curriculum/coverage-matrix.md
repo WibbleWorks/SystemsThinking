@@ -46,4 +46,5 @@ A passing learner supports the current stage with evidence, identifies component
 - [x] Capstone and shared assessment rules checked.
 - [ ] Exact foundational bibliographic review.
 - [ ] Fast-moving market, vendor, standards, legal, and regulatory source review.
-- [ ] Full quiz authoring, accessibility pilot, and mixed-audience learner pilot.
+- [x] Full quiz and lab authoring integrated with automated structural/arithmetic/scoring checks (technical evidence only).
+- [ ] Human answer review, accessibility pilot, and mixed-audience learner pilot remain OPEN.

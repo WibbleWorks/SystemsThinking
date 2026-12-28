@@ -1,0 +1,201 @@
+[
+  {
+    "id": "101",
+    "level": "101",
+    "anchorLesson": "ST-101-06",
+    "title": "NP1 — System Problem One-Pager",
+    "input": "Selected case observations, stakeholder notes, and the ten-field learner case canvas.",
+    "artifact": "One-page problem-system brief with evidence links and a deliberate boundary.",
+    "checklist": [
+      { "id": "purposeBeneficiaries", "label": "Purpose and intended beneficiaries are explicit." },
+      { "id": "eventPatternStructure", "label": "Events, patterns, possible structures, and mental models are distinguished." },
+      { "id": "twoBoundaries", "label": "Two boundaries and excluded perspectives are justified." },
+      { "id": "stockFlowFeedback", "label": "One stock/flow sketch and one feedback loop with delay are included." },
+      { "id": "classification", "label": "The problem is classified as complicated, complex, or hybrid with evidence." },
+      { "id": "openProblem", "label": "The systemic problem statement preserves genuine option openness." },
+      { "id": "evidenceGaps", "label": "Evidence gaps and a disconfirming observation are named." }
+    ],
+    "failureSignatures": [
+      "Solution embedded in the problem statement.",
+      "Single perspective or unjustified boundary.",
+      "Unfalsifiable structural story."
+    ],
+    "extension": "Add a second boundary and one observation that could disconfirm the leading structural explanation.",
+    "businessEvidenceOptions": [
+      "Beneficiary and incentive analysis.",
+      "Baseline trend and stakeholder interpretation note.",
+      "Value-at-stake summary."
+    ],
+    "technicalEvidenceOptions": [
+      "Annotated context/dependency sketch.",
+      "Queue, inventory, or stock/flow calculation.",
+      "Data-quality caveats and control-flow assumptions."
+    ],
+    "requiredArtifactFields": [
+      { "id": "systemProblemBrief", "label": "System problem brief" },
+      { "id": "eventPatternStructureTable", "label": "Event–pattern–structure–mental-model table" },
+      { "id": "boundaryPerspectiveRegister", "label": "Two-boundary and perspective register" },
+      { "id": "stockFlowFeedbackSketch", "label": "Stock/flow and feedback sketch" },
+      { "id": "systemicProblemStatement", "label": "Systemic problem statement" },
+      { "id": "evidenceGapRegister", "label": "Evidence gaps and disconfirming observation" }
+    ]
+  },
+  {
+    "id": "201",
+    "level": "201",
+    "anchorLesson": "ST-201-12",
+    "title": "NP2 — Connected Options Pack",
+    "input": "CLD, archetype hypothesis, rich-picture workshop notes, requirements trace, and three option concepts.",
+    "artifact": "Evidence-linked CLD, archetype/leverage note, rich picture with dissent log, connected requirements trace, and matched option cards.",
+    "checklist": [
+      { "id": "cldEvidence", "label": "CLD has defined variables, signed links, R/B loops, delays, and evidence status." },
+      { "id": "archetypeLeverage", "label": "Archetype hypothesis is justified from loops with structural leverage options." },
+      { "id": "richPictureDissent", "label": "Rich picture preserves stakeholder perspectives, power differences, and unresolved disputes." },
+      { "id": "connectedTrace", "label": "Requirements trace connects outcomes, services, capabilities, controls, and feedback." },
+      { "id": "threeGenuineOptions", "label": "At least three options differ in mechanism, ownership, or boundary." },
+      { "id": "cardCoherence", "label": "Strategy, service, and architecture cards align IDs, assumptions, measures, and controls." }
+    ],
+    "failureSignatures": [
+      "Decorative diagram without evidence or decision use.",
+      "Vendor-only option variants.",
+      "Contradictory strategy, service, and architecture cards."
+    ],
+    "extension": "Add a do-nothing/defer option and record the observation that would make it preferable.",
+    "businessEvidenceOptions": [
+      "Workshop and stakeholder record.",
+      "Requirements and value trace.",
+      "Comparative strategy narrative."
+    ],
+    "technicalEvidenceOptions": [
+      "CLD linked to telemetry and delay measurements.",
+      "Interface and dependency inventory.",
+      "Architecture cards with failure behaviour."
+    ],
+    "requiredArtifactFields": [
+      { "id": "evidenceLinkedCld", "label": "Evidence-linked causal-loop diagram" },
+      { "id": "archetypeLeverageNote", "label": "Archetype and leverage hypothesis" },
+      { "id": "richPictureDissentLog", "label": "Rich picture and dissent log" },
+      { "id": "connectedRequirementsTrace", "label": "Connected requirements trace" },
+      { "id": "optionCardSet", "label": "Matched option card set" },
+      { "id": "optionComparisonRationale", "label": "Option comparison rationale" }
+    ]
+  },
+  {
+    "id": "301",
+    "level": "301",
+    "anchorLesson": "ST-301-18",
+    "title": "NP3 — Decision and Risk Brief",
+    "input": "Options, evidence, economic assumptions, service blueprint, and pre-mortem workshop notes.",
+    "artifact": "Decision brief integrating scenario evaluation, Wardley Map, positioning, unit economics, service blueprint, and pre-mortem controls.",
+    "checklist": [
+      { "id": "threeOptionEvaluation", "label": "Three genuinely different options are evaluated under uncertainty with sensitivity and triggers." },
+      { "id": "realOptionChoice", "label": "A real option (stage/pilot/defer/abandon) is justified with costs and decision value." },
+      { "id": "wardleyEvidence", "label": "Wardley Map is user-anchored with visibility, evolution evidence, constraints, inertia, gameplay, perspectives, and limitations." },
+      { "id": "cldComplement", "label": "The map is complemented by a causal model where feedback or delay matters." },
+      { "id": "positioningCanvas", "label": "Positioning names beneficiary, category, real alternatives, evidence, and limitation." },
+      { "id": "unitEconomicsSensitivity", "label": "Unit economics separates fixed/variable costs, contribution, and sensitivity." },
+      { "id": "blueprintFailurePaths", "label": "Service/socio-technical blueprint assigns responsibilities and failure paths." },
+      { "id": "premortemControls", "label": "Pre-mortem specifies controls, owners, triggers, residual risk, and decision changes." }
+    ],
+    "failureSignatures": [
+      "Commoditisation presented as inevitable.",
+      "Numeric assumptions hidden or false precision.",
+      "Pre-mortem contains labels without owners, triggers, or design changes."
+    ],
+    "extension": "Red-team the preferred option by removing the commodity assumption and revising the decision brief.",
+    "businessEvidenceOptions": [
+      "Two-page investment and positioning brief.",
+      "Facilitated risk register.",
+      "Unit-economics sensitivity summary."
+    ],
+    "technicalEvidenceOptions": [
+      "Wardley dependency map linked to a causal-loop fragment.",
+      "Socio-technical blueprint.",
+      "Control and trigger specification linked to test evidence."
+    ],
+    "requiredArtifactFields": [
+      { "id": "scenarioEvaluation", "label": "Three-option scenario evaluation and real-option decision" },
+      { "id": "wardleyMap", "label": "Wardley Map with perspectives and limitations" },
+      { "id": "positioningCanvas", "label": "Positioning canvas" },
+      { "id": "unitEconomicsModel", "label": "Unit-economics and sensitivity model" },
+      { "id": "serviceBlueprint", "label": "Service/socio-technical blueprint" },
+      { "id": "premortemRegister", "label": "Pre-mortem register with controls and decision changes" }
+    ]
+  },
+  {
+    "id": "401",
+    "level": "401",
+    "anchorLesson": "ST-401-24",
+    "title": "NP4 — Operated Strategy Review",
+    "input": "Chosen design, operational risks, adoption notes, metric ideas, and portfolio economics evidence.",
+    "artifact": "Operated strategy review with safety case, metrics governance, incentives/team map, adoption plan, conditional roadmap, and portfolio decision record.",
+    "checklist": [
+      { "id": "safetyCaseDegradedMode", "label": "Safety-case fragment links claim, controls, evidence, degraded mode, and recovery ownership." },
+      { "id": "metricsGovernance", "label": "Metric tree defines outcomes, leading indicators, guardrails, sources, owners, cadence, limitations, triggers, and actions." },
+      { "id": "incentiveTeamMap", "label": "Decision-rights and incentive map addresses local optimisation and escalation." },
+      { "id": "adoptionOperatingPlan", "label": "Adoption/operating plan aligns workflow, capability, trust, policy, support, and correction triggers." },
+      { "id": "conditionalEvolutionRoadmap", "label": "Roadmap uses evidence-based stage hypotheses, signposts, and alternative paths including remain-differentiated." },
+      { "id": "portfolioDecision", "label": "Build/buy/partner/sunset decision includes whole-life economics, lock-in, exit, and review triggers." }
+    ],
+    "failureSignatures": [
+      "Compliance theatre without testable controls.",
+      "Metrics without owners, guardrails, or actions.",
+      "Roadmap or portfolio decision with deterministic commoditisation or no exit path."
+    ],
+    "extension": "Simulate partner failure and adverse platform terms; update continuity, exit, and portfolio triggers.",
+    "businessEvidenceOptions": [
+      "Operating and investment review with owners and adoption impacts.",
+      "Incentive and accountability charter.",
+      "Portfolio business case with whole-life economics."
+    ],
+    "technicalEvidenceOptions": [
+      "Control/runbook specification and degraded-mode test.",
+      "Telemetry and governance design with data-quality tests.",
+      "Dependency map and exit/portability test."
+    ],
+    "requiredArtifactFields": [
+      { "id": "safetyCaseFragment", "label": "Safety-case fragment and degraded-mode runbook" },
+      { "id": "metricTreeGovernance", "label": "Metric tree and feedback-governance cards" },
+      { "id": "incentiveTeamMap", "label": "Incentive and decision-rights team map" },
+      { "id": "adoptionOperatingPlan", "label": "Adoption and operating plan" },
+      { "id": "evolutionRoadmap", "label": "Conditional evolution roadmap" },
+      { "id": "portfolioDecisionRecord", "label": "Build/buy/partner/sunset decision record" }
+    ]
+  },
+  {
+    "id": "PhD",
+    "level": "PhD",
+    "anchorLesson": "ST-PHD-28",
+    "title": "NP5 — Evidence and Model Critique Memo",
+    "input": "Case evidence, model assumptions, externality analysis, and standards/platform evidence notes.",
+    "artifact": "Two-page evidence and model critique memo with reproducible assumptions and bounded claims.",
+    "checklist": [
+      { "id": "inquiryQuestionEvidencePlan", "label": "Memo states an answerable inquiry question, evidence plan, triangulation, and disconfirming evidence." },
+      { "id": "modelValidationCritique", "label": "Simulation/model critique identifies stocks, flows, delays, sensitivity, validation limits, and non-forecast status." },
+      { "id": "externalityGovernance", "label": "Externality and anticipatory-governance analysis names affected parties, remedy, stop conditions, and residual risk." },
+      { "id": "standardsPlatformCounterScenario", "label": "Standards/platform analysis includes winners, losers, portability, and a non-commodity counter-scenario." }
+    ],
+    "failureSignatures": [
+      "Claims exceed method or model limits.",
+      "Model output presented as forecast.",
+      "Affected parties or non-commodity futures omitted."
+    ],
+    "extension": "Add a sensitivity case and a governance stop condition that would change the recommendation.",
+    "businessEvidenceOptions": [
+      "Triangulated evidence and governance brief.",
+      "Stakeholder values and residual-harm analysis.",
+      "Standards/platform value-capture counter-scenario."
+    ],
+    "technicalEvidenceOptions": [
+      "Reproducible model and validation note.",
+      "Interoperability and dependency critique.",
+      "Appeal, monitoring, and rollback specification."
+    ],
+    "requiredArtifactFields": [
+      { "id": "inquiryQuestionEvidencePlan", "label": "Inquiry question and evidence plan" },
+      { "id": "modelValidationNote", "label": "Model validation and sensitivity note" },
+      { "id": "externalityGovernanceAnalysis", "label": "Externality and anticipatory-governance analysis" },
+      { "id": "standardsPlatformCounterScenario", "label": "Standards/platform analysis and counter-scenario" }
+    ]
+  }
+]

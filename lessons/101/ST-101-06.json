@@ -1,0 +1,508 @@
+{
+  "id": "ST-101-06",
+  "number": 6,
+  "level": "101",
+  "title": "From Symptoms to a Systemic Problem Statement",
+  "subtitle": "Turn a solution-disguised complaint into a testable problem statement and complete the shared case canvas",
+  "estimatedMinutes": 40,
+  "difficulty": "Developing",
+  "prerequisites": [
+    "ST-101-05"
+  ],
+  "outcomes": [
+    "Rewrite a solution-disguised symptom as a testable systemic problem statement.",
+    "Include beneficiary, boundary, pattern, candidate structure, evidence, and uncertainty.",
+    "Complete the shared learner case canvas sufficiently for Level 201 entry."
+  ],
+  "concepts": [
+    "systemic problem statement",
+    "solution-disguised symptoms",
+    "shared learner case canvas",
+    "evidence and uncertainty",
+    "option openness"
+  ],
+  "openingExample": "'Aster needs a better search tool' hides the observed problem. A systemic statement instead examines how cross-organisational handoffs, unclear ownership, and local incentives produce missed follow-ups. Removing the proposed tool reveals whether an observable, testable problem remains.",
+  "businessLens": "A useful statement connects affected beneficiaries, operational patterns, value at stake, incentives, and evidence without prescribing a favourite investment. It makes the diagnosis explicit enough to challenge and leaves room for different strategies, service designs, and operating models.",
+  "technicalLens": "A systemic problem statement identifies relevant data and control flows and feedback while leaving alternative architectures open. 'Build an AI copilot' is an option, not the problem. The technical evidence should show which flows, ownership rules, and delays may sustain the pattern, plus the gaps in the data.",
+  "content": [
+    {
+      "heading": "Symptoms often disguise solutions",
+      "body": "<p>'Aster needs a better search tool', 'Northstar needs an AI operations copilot', and 'Meridian should buy a case-management platform' are not problem statements. Each names a preferred solution and leaves the observed problem implicit. If the tool is removed, a strong problem statement should still define a testable pattern for identifiable beneficiaries.</p><p>A <strong>solution-disguised symptom</strong> also hides value judgements about who matters and which outcomes count. A statement that blames a team or treats a proposed vendor as inevitable closes down learning before evidence has been examined. The diagnosis should come before action: name the pattern, the conditions that may produce it, and the evidence and uncertainty surrounding it.</p><p>The test is simple: delete the tool, vendor, or product name. If no testable problem remains, the statement is solution-disguised rather than systemic.</p>"
+    },
+    {
+      "heading": "Anatomy of a testable systemic problem statement",
+      "body": "<p>A systemic problem statement makes the problem observable, bounded, and open to challenge. Use this sentence frame:</p><p><em>Within [boundary], [interconnections/feedback] appear to produce [pattern] for [beneficiary], evidenced by [observations]; [uncertainty] remains, so investigate [leverage].</em></p><p>Each part does work:</p><ul><li><strong>Boundary:</strong> states where the problem is being examined and what is outside the current scope.</li><li><strong>Interconnections or feedback:</strong> names candidate structures such as ownership rules, incentives, delays, or information flows rather than a single culprit.</li><li><strong>Pattern:</strong> describes a repeated outcome, not a single incident.</li><li><strong>Beneficiary:</strong> identifies who experiences the pattern or is meant to benefit.</li><li><strong>Evidence:</strong> cites observations that support the diagnosis and names important unknowns.</li><li><strong>Uncertainty and leverage:</strong> records what is not known and what could be investigated without precommitting to one solution.</li></ul><p>The word 'appear' matters. A problem statement is a provisional diagnosis, not a claim of certainty, and it should be possible to say what evidence would weaken it.</p>"
+    },
+    {
+      "heading": "Completing the shared learner case canvas",
+      "body": "<p>The shared learner case canvas is the bridge to Level 201. Complete all ten fields for your selected case pack or authorised sanitised case:</p><ol><li>Purpose and intended beneficiaries.</li><li>Events, patterns, and possible structures.</li><li>Boundary and excluded perspectives.</li><li>Stakeholders, incentives, and power differences.</li><li>Available evidence and important unknowns.</li><li>Business constraints and technical constraints.</li><li>Candidate options, including 'do something different' and 'do nothing for now'.</li><li>Potential negative outcomes and affected parties.</li><li>Context sources, owners, freshness, permissions, and provenance.</li><li>Evidence that would cause you to change the design.</li></ol><p>A canvas that omits uncertainty, excluded perspectives, or disconfirming evidence is not ready for Level 201. Recording options, including do nothing for now, keeps the problem statement from collapsing into a justification for one preferred investment.</p>"
+    },
+    {
+      "heading": "From symptom to statement in practice",
+      "body": "<p>Follow a disciplined rewrite process:</p><ol><li>Write the symptom or proposed solution exactly as stakeholders say it.</li><li>Identify the beneficiary, boundary, observed pattern, and candidate structures behind it.</li><li>List the evidence that supports the pattern and name what remains unknown.</li><li>Rewrite the statement with the sentence frame, removing tool and vendor names and blame.</li><li>Add one possible negative outcome, one disconfirming observation, and one value judgement that should be made explicit.</li></ol><p>For example, at Northstar the statement might focus on depot planning and carrier coordination producing recurring late deliveries for retail customers, with uncertainty about capacity shifts. At Meridian it might focus on inconsistent policy interpretation and rework producing exception queues and uneven delay explanations for business customers. At Aster it focuses on cross-organisational handoffs and local incentives producing missed follow-ups for patients. In each case the statement leaves multiple strategies, service designs, and architectures open.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Aster stakeholders propose: 'We need a better search tool because staff cannot find the latest care plan.' Patients also miss follow-ups after being passed between teams.",
+    "steps": [
+      "Write the symptom and proposed solution, then set the tool aside: the observed problem is missed follow-ups after cross-organisational handoffs.",
+      "Identify the boundary as the cross-organisational follow-up pathway, the beneficiaries as patients needing follow-up, carers, and clinicians, and the pattern as missed follow-ups after referrals.",
+      "Name candidate structures: unclear handoff ownership, local task-closure incentives, and delayed feedback when a referral is not accepted.",
+      "State the evidence: synthetic referral tracking, staff interviews, and a task-ownership audit; name the uncertainty about where handoffs fail most and whether incentive changes alter behaviour.",
+      "Rewrite using the frame: 'Within the cross-organisational follow-up pathway, unclear handoff ownership and local task-closure incentives appear to produce missed follow-ups for patients after referrals, evidenced by referral tracking and staff interviews; the effect of incentive change remains uncertain, so investigate handoff ownership and feedback.'"
+    ],
+    "result": "The tool is no longer the problem. The statement is testable, names beneficiaries and uncertainty, and leaves search tools, shared pathways, coordinator roles, and other options open for later comparison."
+  },
+  "exercise": {
+    "guided": [
+      "Rewrite three supplied symptom statements using the sentence frame."
+    ],
+    "variation": [
+      "Add a negative outcome, a disconfirming evidence need, and explicit uncertainty to one rewritten statement."
+    ],
+    "transfer": [
+      "Complete the ten-field shared case canvas and a one-paragraph systemic problem statement for your selected case pack."
+    ]
+  },
+  "misconception": {
+    "claim": "A good problem statement names the solution so that teams can act quickly.",
+    "selfCheck": "Delete the tool or vendor name; if no testable problem remains, the statement is solution-disguised. A strong statement defines an observable problem and leaves the solution space open."
+  },
+  "failureModes": [
+    {
+      "mode": "Blame-laden framing",
+      "signal": "The statement names a person, team, or group as the cause and offers no structural conditions or testable evidence.",
+      "response": "Remove personal blame, describe the pattern and candidate structures, and frame action around roles, incentives, and system conditions."
+    },
+    {
+      "mode": "Unbounded scope",
+      "signal": "The boundary expands to the whole economy or every social issue, making the problem impossible to investigate.",
+      "response": "Anchor the boundary to a specific decision and beneficiary group, state exclusions explicitly, and prioritize the most material flows."
+    },
+    {
+      "mode": "Unfalsifiable claims",
+      "signal": "No observation could weaken the statement, and every contrary result is explained away.",
+      "response": "State what evidence would disconfirm the diagnosis and record it as a testable uncertainty or assumption."
+    },
+    {
+      "mode": "Concealing value judgements",
+      "signal": "The statement treats one group's benefit as self-evident while hiding trade-offs for affected parties.",
+      "response": "Name beneficiaries, affected parties, and trade-offs explicitly, and include negative outcomes in the case canvas."
+    },
+    {
+      "mode": "Embedding a predetermined vendor",
+      "signal": "The statement requires a named product or tool to make sense.",
+      "response": "Delete the vendor or tool name and rewrite the observed problem; keep the product as one candidate option in the canvas."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "A problem brief with baseline and beneficiary evidence, a signed boundary rationale, and an explicit statement of uncertainty and disconfirming evidence.",
+    "technical": "A problem-system sketch with data and control flows, candidate feedback and delays, and an evidence-gap register."
+  },
+  "lab": {
+    "type": "problem-statement",
+    "title": "Aster Systemic Problem Statement and Case Canvas",
+    "description": "Rewrite the Aster search-tool symptom as a testable systemic problem statement, select evidence that preserves uncertainty, and complete key fields of the shared case canvas.",
+    "data": {
+      "scenario": "Aster Health stakeholders say, 'We need a better search tool.' Referral information arrives in several formats, patients miss follow-ups after being passed between teams, and staff spend time searching for the latest care plan. Ownership of cross-organisational handoffs is unclear, and local clinic incentives reward closing local tasks. Candidate options include shared care pathways, a human-approved assistant that finds care gaps, adding coordinators, and adopting an external care-coordination platform. All case records are synthetic.",
+      "artifact": "A one-paragraph systemic problem statement using the sentence frame, plus the ten-field shared learner case canvas with evidence gaps and disconfirming evidence.",
+      "evidence": [
+        "Beneficiaries: patients needing follow-up, carers, clinicians, and coordinators.",
+        "Boundary: the cross-organisational follow-up pathway between clinics and community services.",
+        "Pattern: missed follow-ups after referrals are passed between teams.",
+        "Candidate structures: unclear handoff ownership, local task-closure incentives, and delayed feedback when referrals are not accepted.",
+        "Evidence available: synthetic referral tracking, staff interviews, and a task-ownership audit.",
+        "Uncertainty: where handoffs fail most often and whether changing incentives alters handoff behaviour.",
+        "Proposed options: shared care pathways, a human-approved care-gap assistant, more coordinators, or an external platform."
+      ],
+      "decisions": [
+        {
+          "id": "rewrite-symptom",
+          "prompt": "Which opening sentence is a testable systemic problem statement rather than a solution-disguised symptom?",
+          "options": [
+            "Aster needs a better search tool so staff can find care plans faster.",
+            "Within the cross-organisational follow-up pathway, unclear handoff ownership and local task-closure incentives appear to produce missed follow-ups for patients after referrals, evidenced by referral tracking and staff interviews; the effect of incentive change remains uncertain.",
+            "Dr Smith's team caused last Tuesday's missed follow-up by failing to check the shared care plan.",
+            "Aster should buy a new care-coordination platform this quarter to fix follow-up gaps."
+          ],
+          "expected": "Within the cross-organisational follow-up pathway, unclear handoff ownership and local task-closure incentives appear to produce missed follow-ups for patients after referrals, evidenced by referral tracking and staff interviews; the effect of incentive change remains uncertain.",
+          "feedback": "The first and fourth options embed a solution, and the third blames a person for a single event. Only the second names a boundary, pattern, beneficiaries, candidate structures, evidence, and uncertainty.",
+          "explanation": "The second statement defines an observable problem without naming a tool or vendor, so it can be tested and leaves alternative options open."
+        },
+        {
+          "id": "hidden-solution",
+          "prompt": "Which phrase embeds a predetermined solution in a problem statement?",
+          "options": [
+            "Missed follow-ups after referral handoffs between clinics and community services.",
+            "Unclear handoff ownership between clinics and community services.",
+            "Aster needs a better search tool to fix follow-up gaps.",
+            "The effect of local task-closure incentives on handoff behaviour remains uncertain."
+          ],
+          "expected": "Aster needs a better search tool to fix follow-up gaps.",
+          "feedback": "The other phrases describe a pattern, a candidate structure, or an uncertainty. The search-tool phrase names a tool and turns it into the problem definition.",
+          "explanation": "Naming a search tool as the fix makes the statement solution-disguised and narrows later options to buying or building that tool."
+        },
+        {
+          "id": "evidence-selection",
+          "prompt": "Which evidence set best supports the problem statement while preserving uncertainty?",
+          "options": [
+            "Vendor demonstration feedback about a new search tool and a competitor's product roadmap.",
+            "A single anecdote blaming one clinician for a missed appointment.",
+            "Synthetic referral tracking showing missed follow-ups after handoffs, staff interviews about ownership, a task-ownership audit, and a named data gap about where handoffs fail most.",
+            "A dashboard that counts total clinic appointments without linking them to referral handoffs or beneficiaries."
+          ],
+          "expected": "Synthetic referral tracking showing missed follow-ups after handoffs, staff interviews about ownership, a task-ownership audit, and a named data gap about where handoffs fail most.",
+          "feedback": "Vendor material and a single blame anecdote are weak or biased, and appointment counts do not connect to the pattern or beneficiaries. The third set links evidence to the statement and names a gap.",
+          "explanation": "The third option combines referral, interview, and ownership evidence with an explicit data gap, supporting the diagnosis while keeping uncertainty visible."
+        },
+        {
+          "id": "beneficiary-boundary",
+          "prompt": "Which beneficiary and boundary pair fits the problem statement best?",
+          "options": [
+            "Patients needing follow-up across clinics and community services, with the boundary around the cross-organisational follow-up pathway.",
+            "Software administrators within one clinic IT team, with the boundary around the search application.",
+            "Clinic managers only, with the boundary around local utilisation dashboards.",
+            "External platform vendors, with the boundary around procurement."
+          ],
+          "expected": "Patients needing follow-up across clinics and community services, with the boundary around the cross-organisational follow-up pathway.",
+          "feedback": "The other pairs narrow the boundary to a tool, a management metric, or procurement and leave out the patients who experience missed follow-ups.",
+          "explanation": "The problem is about patients missing follow-ups after handoffs, so the boundary should cover the cross-organisational follow-up pathway and the beneficiaries should be patients and their care network."
+        },
+        {
+          "id": "disconfirming-evidence",
+          "prompt": "Which observation would most weaken the problem statement's focus on handoff ownership and local incentives?",
+          "options": [
+            "Missed follow-ups concentrate at referral handoffs where no named role owns the next step.",
+            "Staff interviews confirm that ownership is unclear after handoffs.",
+            "Local clinic dashboards reward closing local tasks over end-to-end follow-up.",
+            "Missed follow-ups stay high even where the latest care plan is easy to find and every handoff has a named owner."
+          ],
+          "expected": "Missed follow-ups stay high even where the latest care plan is easy to find and every handoff has a named owner.",
+          "feedback": "The first three observations support the stated structures. The fourth weakens both the search-tool symptom and the ownership explanation, so it is the strongest disconfirming test.",
+          "explanation": "If missed follow-ups remain high when plans are easy to find and ownership is clear, handoff ownership and search access explain less of the pattern, and the statement should be revised."
+        }
+      ],
+      "fields": [
+        {
+          "id": "problem-statement-field",
+          "label": "Write the systemic problem statement using the frame: Within [boundary], [interconnections/feedback] appear to produce [pattern] for [beneficiary], evidenced by [observations]; [uncertainty] remains, so investigate [leverage].",
+          "minLength": 120,
+          "minWords": 18
+        },
+        {
+          "id": "canvas-fields",
+          "label": "Complete at least the beneficiary, boundary, pattern, candidate structure, evidence, uncertainty, negative-outcome, and disconfirming-evidence fields of the shared learner case canvas.",
+          "minLength": 120,
+          "minWords": 18
+        },
+        {
+          "id": "disconfirming-evidence-field",
+          "label": "Name one piece of evidence that would weaken the problem statement or prompt revising it, and explain why.",
+          "minLength": 60,
+          "minWords": 9
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 60,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-101-06-Q1",
+        "type": "multi-select",
+        "cognitiveLevel": "recall",
+        "question": "Which three elements are required in a testable systemic problem statement? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Beneficiary and boundary."
+          },
+          {
+            "id": "b",
+            "text": "Observed pattern and candidate structure."
+          },
+          {
+            "id": "c",
+            "text": "Evidence and uncertainty."
+          },
+          {
+            "id": "d",
+            "text": "Preferred vendor and product name."
+          },
+          {
+            "id": "e",
+            "text": "Fixed delivery date and budget."
+          }
+        ],
+        "correctOptionIds": [
+          "a",
+          "b",
+          "c"
+        ],
+        "explanation": "A systemic problem statement names the beneficiary, boundary, pattern, candidate structure, evidence, and uncertainty. A preferred vendor or fixed delivery date embeds a solution or plan rather than defining the problem.",
+        "difficulty": "foundational",
+        "concept": "required problem-statement fields"
+      },
+      {
+        "id": "ST-101-06-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which statement best distinguishes a symptom from a structural explanation in a problem statement?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A symptom names the preferred solution and the vendor; a structural explanation names the people responsible for the visible complaint."
+          },
+          {
+            "id": "b",
+            "text": "A symptom is always false; a structural explanation is always proven."
+          },
+          {
+            "id": "c",
+            "text": "A symptom names the visible complaint or proposed fix; a structural explanation names conditions that may produce the pattern."
+          },
+          {
+            "id": "d",
+            "text": "A symptom describes a boundary; a structural explanation describes a stakeholder."
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "A symptom is the visible complaint or proposed fix, while a structural explanation names relationships, incentives, or conditions that could produce the pattern. Symptoms are not automatically false, and structures are provisional diagnoses rather than proven facts.",
+        "difficulty": "foundational",
+        "concept": "symptom versus structure"
+      },
+      {
+        "id": "ST-101-06-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Rewrite the symptom 'Aster needs a better search tool' as a systemic problem statement. Which sentence removes the solution while keeping a testable problem?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Aster should buy a search tool because staff cannot find care plans, and the tool should be chosen quickly so that follow-up gaps close before the next clinic review cycle and staff stop searching."
+          },
+          {
+            "id": "b",
+            "text": "Within Aster's follow-up pathway, unclear handoff ownership and local incentives appear to produce missed follow-ups for patients, evidenced by referral tracking; uncertainty remains."
+          },
+          {
+            "id": "c",
+            "text": "Aster staff are careless about follow-ups and should be retrained."
+          },
+          {
+            "id": "d",
+            "text": "All follow-up problems across the health system are caused by technology and can never be resolved, so Aster should stop analysing handoffs and wait for a new platform to be adopted."
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "Option B removes the tool, names a boundary, beneficiaries, pattern, candidate structures, evidence, and uncertainty. Option A embeds a solution, C blames staff, and D is unbounded and unfalsifiable.",
+        "difficulty": "developing",
+        "concept": "rewriting a symptom"
+      },
+      {
+        "id": "ST-101-06-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which evidence set best supports a systemic problem statement for Aster while preserving uncertainty?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A single complaint from one patient and a manager's opinion about staffing, collected quickly and used to avoid the effort of reviewing referral records or interviewing coordinators across teams."
+          },
+          {
+            "id": "b",
+            "text": "A vendor brochure about search features and a competitor's product roadmap."
+          },
+          {
+            "id": "c",
+            "text": "Total appointment counts with no link to referral handoffs or patients."
+          },
+          {
+            "id": "d",
+            "text": "Synthetic referral tracking showing missed follow-ups after handoffs, staff interviews about ownership, a task-ownership audit, and a named data gap on where handoffs fail."
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "Option D links several evidence types to the observed pattern and explicitly names a gap. A single anecdote, vendor material, or unlinked appointment counts cannot support a systemic diagnosis while preserving uncertainty.",
+        "difficulty": "developing",
+        "concept": "selecting relevant evidence"
+      },
+      {
+        "id": "ST-101-06-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A draft problem statement says: 'Within the follow-up pathway, unclear ownership produces missed follow-ups; therefore Aster must build an AI copilot to assign every next step.' What is the main weakness?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It embeds a predetermined solution, the AI copilot, which closes off other options such as shared pathways or adding coordinators."
+          },
+          {
+            "id": "b",
+            "text": "It includes too much uncertainty and should state one certain cause."
+          },
+          {
+            "id": "c",
+            "text": "It names patients as beneficiaries when it should name only clinicians."
+          },
+          {
+            "id": "d",
+            "text": "It defines a boundary that is too narrow to include the follow-up pathway and therefore hides the handoffs where patients are passed between teams and incentives."
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "The statement adds a mandatory AI copilot after the diagnosis, turning one option into the required answer. A systemic problem statement should leave shared pathways, coordinator roles, and other options open for comparison.",
+        "difficulty": "developing",
+        "concept": "identifying a hidden solution"
+      },
+      {
+        "id": "ST-101-06-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Compare two problem frames for Meridian: (1) 'Customers need faster document search' and (2) 'Within the end-to-end request service, inconsistent policy interpretation and rework appear to produce growing exception queues and inconsistent delay explanations for business customers.' Which comparison is most defensible?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Frame 1 is better because it names a specific tool to purchase, is easier to measure, and can be implemented by the IT team without involving clinics or patients."
+          },
+          {
+            "id": "b",
+            "text": "Frame 2 is worse because it mentions more than one factor and therefore cannot be tested."
+          },
+          {
+            "id": "c",
+            "text": "Frame 2 is more systemic because it names a boundary, pattern, beneficiaries, and candidate structures while leaving tools and policy fixes open."
+          },
+          {
+            "id": "d",
+            "text": "The frames are equivalent because both mention customers and documents."
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "Frame 2 defines an observable problem with a boundary, pattern, beneficiaries, and candidate structures, and it does not prescribe a tool. Frame 1 is solution-disguised and much narrower.",
+        "difficulty": "advanced",
+        "concept": "comparing problem frames"
+      },
+      {
+        "id": "ST-101-06-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "A problem statement says: 'The backlog is caused by lazy agents who ignore policy, and nothing they do will ever change that.' Which failure mode is most clearly present?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Using a boundary that is too narrow and excluding affected partners."
+          },
+          {
+            "id": "b",
+            "text": "Concealing a value judgement about which customers matter."
+          },
+          {
+            "id": "c",
+            "text": "Embedding a predetermined vendor in the statement before any options have been compared or evidence has been reviewed."
+          },
+          {
+            "id": "d",
+            "text": "Blame-laden framing and an unfalsifiable claim that cannot be tested against evidence."
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "The statement blames agents personally and declares that no evidence could change the conclusion. That combines blame-laden framing with an unfalsifiable claim, rather than defining a testable system problem.",
+        "difficulty": "developing",
+        "concept": "blame and unfalsifiable framing"
+      },
+      {
+        "id": "ST-101-06-Q8",
+        "type": "multiple-choice",
+        "cognitiveLevel": "artifact",
+        "question": "A learner's shared case canvas lists purpose, events, boundary, stakeholders, evidence, options, and negative outcomes, but never names what is unknown or what evidence would change the design. What is the best critique?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The canvas is complete because it covers most of the ten fields."
+          },
+          {
+            "id": "b",
+            "text": "The canvas is missing uncertainty and disconfirming evidence; it should name evidence gaps and observations that would cause the learner to revise the design."
+          },
+          {
+            "id": "c",
+            "text": "The canvas should remove the options field because options belong only in the solution stage and listing them in the problem canvas creates solution bias too early."
+          },
+          {
+            "id": "d",
+            "text": "The canvas needs a tool recommendation to become actionable."
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "The shared canvas requires important unknowns and the evidence that would change the design. Omitting uncertainty and disconfirming evidence leaves the diagnosis looking more certain than the evidence allows.",
+        "difficulty": "advanced",
+        "concept": "auditing a case canvas"
+      },
+      {
+        "id": "ST-101-06-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "A learner rewrites the Northstar problem as: 'Within depot planning and carrier coordination, fixed weekly planning batches and depot-level expediting appear to produce recurring late deliveries for retail customers, evidenced by six-week delivery data and depot transfer records; the effect of carrier capacity shifts remains uncertain, so investigate planning cadence and carrier allocation.' Does this preserve genuine option openness?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, because it defines a testable problem and uncertainty without naming a preferred staffing, pricing, planning, or platform solution."
+          },
+          {
+            "id": "b",
+            "text": "No, because it mentions planning batches, which is already a solution."
+          },
+          {
+            "id": "c",
+            "text": "No, because a systemic problem statement must include a recommended vendor and budget so that decision-makers can approve funding and begin procurement immediately."
+          },
+          {
+            "id": "d",
+            "text": "Yes, because it states the final cause with certainty and removes the need for further evidence."
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Option A recognizes that naming candidate structures and an uncertainty does not commit to one solution. Options B and C confuse diagnosis with solution choice, and D misreads the statement's provisional wording as certainty.",
+        "difficulty": "advanced",
+        "concept": "preserving option openness"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Donella H. Meadows, Thinking in Systems: A Primer (Chelsea Green, 2008)"
+    },
+    {
+      "id": "S3",
+      "title": "Peter Checkland, Systems Thinking, Systems Practice (Wiley, 1981; 1999 edition with soft systems methodology)"
+    },
+    {
+      "id": "S6",
+      "title": "Richard P. Rumelt, Good Strategy Bad Strategy: The Difference and Why It Matters (Crown Business, 2011)"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ]
+}

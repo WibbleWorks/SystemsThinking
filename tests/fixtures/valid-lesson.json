@@ -1,0 +1,400 @@
+{
+  "id": "ST-101-01",
+  "number": 1,
+  "level": "101",
+  "title": "Seeing Systems Rather Than Events",
+  "subtitle": "Move from the latest incident to the patterns, structures, and mental models that keep producing it",
+  "estimatedMinutes": 30,
+  "difficulty": "Foundational",
+  "prerequisites": [],
+  "outcomes": [
+    "Classify case observations as events, patterns, structures, or mental models with at least 80% agreement to the facilitator key.",
+    "Propose two plausible structural explanations for one repeating pattern.",
+    "Identify one observation that would help discriminate between those explanations."
+  ],
+  "concepts": [
+    "event versus pattern",
+    "system structure",
+    "mental models",
+    "discriminating evidence"
+  ],
+  "openingExample": "Northstar records a late delivery after a successful sales campaign. One late parcel is an event; six weeks of rising lateness is a pattern. Fixed planning capacity, demand growth, and expediting behaviour are possible structures; 'sales always creates chaos' is a mental model. The event invites blame, while the pattern invites a question about what keeps producing it.",
+  "businessLens": "The campaign improves revenue while support cost, customer promises, and depot workload change. The business question is why success repeatedly produces service strain, not who sent the latest complaint. Leaders who stay at the event level reward firefighting and miss the capacity, incentive, and planning choices that recreate the same week.",
+  "technicalLens": "An alert or late-scan record is also an event. Queues, retry behaviour, planning interfaces, and delayed capacity signals may sustain the pattern. A dashboard can reveal a pattern without changing its causes, so technical teams need to trace the data and control flows behind the chart before choosing a fix.",
+  "content": [
+    {
+      "heading": "Four levels of observation",
+      "body": "<p>Systems thinking begins by separating what happened from the tendency that keeps happening and the conditions that make the tendency likely. In the Northstar example, <strong>one late parcel</strong> is an event. <strong>Six weeks of rising lateness</strong> is a pattern. <strong>Fixed weekly planning capacity, daily order growth, and depot expediting rules</strong> are candidate structures. The belief that <strong>sales campaigns always create chaos</strong> is a mental model that shapes how people explain and respond to the pattern.</p><ul><li><strong>Events</strong> are single occurrences at a particular time and place, such as an alert firing or one shipment arriving late.</li><li><strong>Patterns</strong> are repeated tendencies or trends across time or cases, such as late deliveries rising for six consecutive weeks.</li><li><strong>Structures</strong> are relationships, rules, incentives, information flows, and physical arrangements that make a pattern more likely.</li><li><strong>Mental models</strong> are beliefs, assumptions, and explanations people use to interpret events and choose action.</li></ul><p>Classifying observations this way is not word play. Each level points to a different kind of response: an event may call for incident response, a pattern for investigation, a structure for redesign, and a mental model for dialogue and learning.</p>"
+    },
+    {
+      "heading": "Structure explains persistence, not blame",
+      "body": "<p>A structural explanation is useful when it names a mechanism that could produce the same pattern again. 'Driver X was late on Tuesday' supports incident response; it says little about whether Tuesday's delay will recur next week. 'Late deliveries rise whenever demand exceeds planning capacity' links a recurring condition to a recurring outcome. It also suggests what to measure: order arrival rates, planning capacity, and the delay before capacity adjusts.</p><p>Structure is broader than technology. It includes people, incentives, processes, data, and technology. If an explanation mentions only a software component or only a person's mistake, the boundary is probably too narrow.</p><p>Testability is the discipline that separates a structural hypothesis from a story. A useful hypothesis generates an observation that could confirm or disconfirm it. 'Sales always creates chaos' explains every outcome after the fact and cannot be wrong; it is a mental model, not a testable structure.</p>"
+    },
+    {
+      "heading": "Using the case packs",
+      "body": "<p>The same four-level habit transfers across all three fictional case packs. At <strong>Northstar Logistics</strong>, a late scan is an event, six weeks of rising lateness is a pattern, and fixed planning batches plus depot expediting are candidate structures. At <strong>Aster Health</strong>, one missed follow-up is an event, missed follow-ups after cross-team handoffs are a pattern, and unclear ownership plus local utilisation incentives are candidate structures. At <strong>Meridian Financial</strong>, one delayed request is an event, a growing exception queue is a pattern, and shadow spreadsheets plus inconsistent policy interpretation are candidate structures.</p><p>In each case the point is not to collect the longest list of structures. The point is to move from a complaint or a dashboard reading to a small set of plausible explanations that can be tested with evidence.</p>"
+    },
+    {
+      "heading": "From observation to discriminating inquiry",
+      "body": "<p>Use a repeatable sequence when you face a new case extract:</p><ol><li>Separate observations into event, pattern, possible structure, and mental model.</li><li>For each repeating pattern, propose at least two distinct structures that could produce it.</li><li>Name one observation that would discriminate between the structures, and say what result would weaken each.</li><li>Mark cells that are uncertain and record the evidence needed to reduce the uncertainty.</li></ol><p>A strong analysis uses historical data to examine roles, conditions, and structures rather than to stigmatise an identifiable person or team. Aggregate where needed, check whether the data are necessary, and keep the question focused on what could reproduce the pattern.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Compare two diagnoses of the same Northstar complaint: 'Driver X was late on Tuesday' and 'late deliveries rise whenever demand exceeds planning capacity.'",
+    "steps": [
+      "Classify the first statement: it is a single event tied to one driver and one day. Its natural response is incident handling, not system redesign.",
+      "Classify the second statement: it proposes a repeatable relationship between a condition, demand exceeding planning capacity, and an outcome, late deliveries.",
+      "Ask what observation could disconfirm the second statement: if late deliveries stay flat while demand exceeds planning capacity for several weeks, the proposed structure is weakened.",
+      "Identify a rival structure, such as depot expediting shifting carrier capacity between locations, and name a depot-level comparison of expediting transfers and late deliveries that could discriminate between the two."
+    ],
+    "result": "The event-level diagnosis supports a quick local fix; the structural diagnosis supports a testable capacity–demand explanation and a concrete next observation."
+  },
+  "exercise": {
+    "guided": [
+      "Sort six supplied Northstar observations into event, pattern, possible structure, and mental model, justifying each placement with one sentence."
+    ],
+    "variation": [
+      "Add a second plausible structure for the six-week late-delivery pattern.",
+      "Name one observation that would favour each structure and state what result would weaken each one."
+    ],
+    "transfer": [
+      "Produce an event–pattern–structure–mental-model table for your selected case pack, marking uncertain cells and recording one evidence gap for each uncertainty."
+    ]
+  },
+  "misconception": {
+    "claim": "A system means only a software system, so the analysis is complete once the application and its data stores are mapped.",
+    "selfCheck": "Check whether the explanation includes people, incentives, processes, and technology. If it names only code and data stores, the boundary is probably too narrow to explain a repeating pattern."
+  },
+  "failureModes": [
+    {
+      "mode": "Event-only blame",
+      "signal": "The review names a person or team and stops at the latest incident without offering a repeating pattern or structure.",
+      "response": "Build a time series to test for a pattern, then list at least two structures spanning process, incentives, information, and technology before assigning action."
+    },
+    {
+      "mode": "Decorative pattern lists",
+      "signal": "A trend list is presented without any candidate causal structure or testable link to observations.",
+      "response": "Attach each pattern to at least one candidate structure and one observation that could weaken it."
+    },
+    {
+      "mode": "Unfalsifiable structural stories",
+      "signal": "The explanation accounts for every possible outcome and no observation could count against it.",
+      "response": "State in advance what evidence would disconfirm the structure, then collect a discriminating observation."
+    },
+    {
+      "mode": "Stigmatising people with historical data",
+      "signal": "Dashboards or incident extracts are used to single out identifiable staff rather than examine roles and conditions.",
+      "response": "Aggregate data to roles and conditions, review for bias and necessity, and frame findings around designable structures."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "An annotated trend of late deliveries with stakeholder interpretation, linked to candidate structures and one discriminating observation.",
+    "technical": "A time-series extract plus a dependency sketch that links alerts, queues, planning interfaces, and delayed capacity signals to possible structures."
+  },
+  "lab": {
+    "type": "systems-events",
+    "title": "Northstar Event–Pattern–Structure Probe",
+    "description": "Build an event–pattern–structure–mental-model table from the Northstar campaign extract, propose two testable structures, and choose the observation that best discriminates between them.",
+    "data": {
+      "scenario": "Northstar Logistics ran a successful sales campaign. Late deliveries rose for six consecutive weeks. Operations staff copy shipment information between email, spreadsheets, and the transport system. Managers say 'sales always creates chaos.' A dashboard showed 27 alerts on Monday, and one parcel arrived 42 minutes late on Tuesday after a route diversion. Planning capacity is fixed in weekly batches while orders arrive daily, and expediting at one depot has shifted carrier capacity away from another.",
+      "artifact": "An event–pattern–structure–mental-model table with two candidate structures and one discriminating observation.",
+      "evidence": [
+        "A single parcel arrived 42 minutes late on Tuesday after a route diversion.",
+        "Late deliveries rose from 4% to 11% across six consecutive weeks after the campaign began.",
+        "Planning capacity is fixed in weekly batches while orders arrive daily.",
+        "Managers say, 'Sales always creates chaos.'",
+        "Expediting at one depot shifts carrier capacity away from another depot.",
+        "The dashboard alert count reached 27 on Monday."
+      ],
+      "decisions": [
+        {
+          "id": "classify-pattern",
+          "prompt": "Which evidence item is a pattern rather than an isolated event or a proposed explanation?",
+          "options": [
+            "The single parcel that arrived 42 minutes late on Tuesday after a route diversion.",
+            "Late deliveries rising from 4% to 11% across six consecutive weeks after the campaign.",
+            "Planning capacity being fixed in weekly batches while orders arrive daily.",
+            "Managers saying that sales always creates chaos."
+          ],
+          "expected": "Late deliveries rising from 4% to 11% across six consecutive weeks after the campaign.",
+          "feedback": "A single late parcel is an event, fixed weekly planning capacity is a candidate structure, and the managers' belief is a mental model. The six-week rise is the repeated tendency.",
+          "explanation": "The six-week rise summarizes repeated observations over time, which makes it a pattern that calls for structural explanation."
+        },
+        {
+          "id": "two-structures",
+          "prompt": "Which pair gives two distinct, testable structural explanations for the six-week trend?",
+          "options": [
+            "Driver X was late on Tuesday because of traffic, and customers complained about it.",
+            "Weekly planning batches create backlogs as daily orders rise, and depot expediting moves carrier capacity between depots.",
+            "Sales always creates chaos, and the dashboard recorded 27 alerts on Monday.",
+            "The campaign increased revenue, and one parcel arrived 42 minutes late on Tuesday."
+          ],
+          "expected": "Weekly planning batches create backlogs as daily orders rise, and depot expediting moves carrier capacity between depots.",
+          "feedback": "The first and fourth options list events or outcomes rather than mechanisms. The third option mixes a mental model with an alert count. A testable structure names a relationship that could be checked.",
+          "explanation": "Planning batch capacity and depot-level expediting transfers are both relationships that could produce repeated lateness and could be examined with operational data."
+        },
+        {
+          "id": "discriminating-observation",
+          "prompt": "Which observation would best help discriminate between the planning-batch explanation and the depot-expediting explanation?",
+          "options": [
+            "Another customer complaint about a parcel that arrived late last Tuesday.",
+            "A weekly comparison of order arrival rates with planning batch capacity and depot-level expediting transfers.",
+            "A manager repeating the belief that sales campaigns always create chaos.",
+            "The total number of dashboard alerts recorded during the campaign."
+          ],
+          "expected": "A weekly comparison of order arrival rates with planning batch capacity and depot-level expediting transfers.",
+          "feedback": "A complaint and an alert count are further events, and a repeated belief is a mental model. The comparison measures the conditions named by both candidate structures.",
+          "explanation": "The weekly comparison tests both mechanisms at the same time: it shows whether order growth outpaced batch capacity and whether expediting transfers track lateness across depots."
+        }
+      ],
+      "calculations": [
+        {
+          "id": "late-increase",
+          "label": "Increase in late deliveries from 4% to 11%, in percentage points",
+          "answer": 7,
+          "tolerance": 0,
+          "unit": "percentage points"
+        }
+      ],
+      "fields": [
+        {
+          "id": "classification-table",
+          "label": "Record at least four observations and classify each as event, pattern, possible structure, or mental model.",
+          "minLength": 70,
+          "minWords": 10
+        },
+        {
+          "id": "discriminating-evidence",
+          "label": "Name one observation that would discriminate between your two candidate structures and state what result would weaken each one.",
+          "minLength": 60,
+          "minWords": 9
+        },
+        {
+          "id": "uncertainty-note",
+          "label": "Mark one uncertain cell in your table and explain what evidence would reduce that uncertainty.",
+          "minLength": 50,
+          "minWords": 8
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Donella H. Meadows, Thinking in Systems: A Primer (Chelsea Green, 2008)"
+    },
+    {
+      "id": "S2",
+      "title": "Peter M. Senge, The Fifth Discipline: The Art and Practice of the Learning Organization (rev. ed., Doubleday, 2006)"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "quiz": {
+    "passingScore": 60,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-101-01-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which option best distinguishes an event from a pattern?",
+        "explanation": "An event is a single occurrence; a pattern is a recurring tendency over observations.",
+        "difficulty": "introductory",
+        "concept": "events and patterns",
+        "options": [
+          {
+            "id": "a",
+            "text": "An event is one occurrence; a pattern recurs across observations"
+          },
+          {
+            "id": "b",
+            "text": "An event is a root cause; a pattern is a dashboard"
+          },
+          {
+            "id": "c",
+            "text": "An event is always technical; a pattern is always organisational"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "ST-101-01-Q2",
+        "type": "multi-select",
+        "cognitiveLevel": "comprehension",
+        "question": "Which observations suggest a structural explanation rather than blame?",
+        "explanation": "Structures include capacity, delays, incentives, and interconnections; they generate testable observations.",
+        "difficulty": "introductory",
+        "concept": "mental models",
+        "options": [
+          {
+            "id": "a",
+            "text": "Capacity is fixed while demand grows"
+          },
+          {
+            "id": "b",
+            "text": "One driver was late on Tuesday"
+          },
+          {
+            "id": "c",
+            "text": "Expediting shifts pressure to later orders"
+          },
+          {
+            "id": "d",
+            "text": "Late deliveries have not recurred"
+          }
+        ],
+        "correctOptionIds": [
+          "a",
+          "c"
+        ]
+      },
+      {
+        "id": "ST-101-01-Q3",
+        "type": "ordering",
+        "cognitiveLevel": "application",
+        "question": "Order the inquiry moves from surface observation to deeper explanation.",
+        "explanation": "Classify events, trace patterns, and then test candidate structures.",
+        "difficulty": "intermediate",
+        "concept": "systems inquiry",
+        "options": [
+          {
+            "id": "collect",
+            "text": "Classify single observations as events"
+          },
+          {
+            "id": "assemble",
+            "text": "Trace recurring patterns across observations"
+          },
+          {
+            "id": "evaluate",
+            "text": "Examine candidate structures and discriminating evidence"
+          }
+        ],
+        "correctOrder": [
+          "collect",
+          "assemble",
+          "evaluate"
+        ]
+      },
+      {
+        "id": "ST-101-01-Q4",
+        "type": "numeric",
+        "cognitiveLevel": "numeric",
+        "question": "A backlog starts at 30 and grows by 4 per day for 3 days. What is the backlog?",
+        "explanation": "30 + 4 × 3 = 42.",
+        "difficulty": "introductory",
+        "concept": "accumulation",
+        "answer": 42,
+        "tolerance": 0.5,
+        "unit": "cases"
+      },
+      {
+        "id": "ST-101-01-Q5",
+        "type": "constructed-response",
+        "cognitiveLevel": "artifact",
+        "question": "Name a structural explanation for a repeated service delay and one observation that could test it.",
+        "explanation": "A strong answer links a structure to a discriminating observation and acknowledges uncertainty.",
+        "difficulty": "intermediate",
+        "concept": "structural explanation",
+        "modelAnswer": "A fixed planning capacity combined with rising demand could produce repeated delay; compare late-delivery rates before and after demand exceeds capacity, and check whether expediting shifts lateness to other depots.",
+        "rubric": [
+          {
+            "criterion": "States a plausible structure rather than blaming an individual",
+            "points": 1
+          },
+          {
+            "criterion": "Names a discriminating observation or comparison",
+            "points": 1
+          }
+        ]
+      },
+      {
+        "id": "ST-101-01-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Two teams offer different structural explanations for the same trend. What makes the explanations useful?",
+        "explanation": "Useful explanations generate observations that could distinguish between them.",
+        "difficulty": "advanced",
+        "concept": "discriminating evidence",
+        "options": [
+          {
+            "id": "a",
+            "text": "Each generates a different testable observation"
+          },
+          {
+            "id": "b",
+            "text": "Each is accepted by a senior stakeholder"
+          },
+          {
+            "id": "c",
+            "text": "Each uses more diagram symbols"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "ST-101-01-Q7",
+        "type": "multi-select",
+        "cognitiveLevel": "failure",
+        "question": "Which responses show event-only blame or unfalsifiable framing?",
+        "explanation": "Blaming a person or telling an untestable story prevents structural learning.",
+        "difficulty": "intermediate",
+        "concept": "event-only blame",
+        "options": [
+          {
+            "id": "a",
+            "text": "Sales always creates chaos, so nothing can be tested"
+          },
+          {
+            "id": "b",
+            "text": "The latest late parcel proves the driver is careless"
+          },
+          {
+            "id": "c",
+            "text": "Compare late rates against capacity and demand"
+          },
+          {
+            "id": "d",
+            "text": "Check whether a delay predicts later backlog"
+          }
+        ],
+        "correctOptionIds": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "id": "ST-101-01-Q8",
+        "type": "constructed-response",
+        "cognitiveLevel": "artifact",
+        "question": "Describe which case observation would disconfirm your candidate structural explanation.",
+        "explanation": "Good evidence could weaken the explanation; a claim that cannot be challenged is not testable.",
+        "difficulty": "advanced",
+        "concept": "falsifiability",
+        "modelAnswer": "If late deliveries remain stable while demand exceeds planning capacity and while capacity is held fixed, the capacity–demand explanation would be weakened; identify the observation, threshold, and comparison in advance.",
+        "rubric": [
+          {
+            "criterion": "Names a specific disconfirming observation",
+            "points": 1
+          },
+          {
+            "criterion": "Explains how it weakens the structure",
+            "points": 1
+          },
+          {
+            "criterion": "Keeps uncertainty explicit",
+            "points": 1
+          }
+        ]
+      }
+    ]
+  }
+}

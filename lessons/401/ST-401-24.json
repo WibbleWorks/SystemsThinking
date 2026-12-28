@@ -1,0 +1,390 @@
+{
+  "id": "ST-401-24",
+  "number": 24,
+  "level": "401",
+  "title": "Portfolio Choices: Build, Buy, Partner, or Sunset",
+  "subtitle": "Decide capability ownership using strategic value, whole-life economics, reversibility, and exit readiness",
+  "estimatedMinutes": 45,
+  "difficulty": "expert",
+  "prerequisites": ["ST-401-23"],
+  "outcomes": [
+    "Evaluate build, buy, partner, and sunset choices using strategic value, economics, risk, and reversibility.",
+    "Assess dependencies, concentration, lock-in, and exit requirements.",
+    "Produce a decision record with an owner and review or exit trigger."
+  ],
+  "concepts": [
+    "build, buy, partner, and sunset",
+    "whole-life cost",
+    "lock-in and concentration risk",
+    "data portability and exit requirements",
+    "stranded users",
+    "decision record",
+    "reversibility"
+  ],
+  "openingExample": "Meridian’s document assembly is becoming common while policy interpretation and customer relationships remain differentiating. Buying commodity case-management capability may make sense while building every component would not. Portfolio choices allocate scarce investment and determine where the organisation needs control, differentiation, partnership, or withdrawal; purchase price alone hides integration, migration, support, concentration, and exit costs.",
+  "businessLens": "Portfolio choices allocate scarce investment and determine where the organisation needs control, differentiation, partnership, or withdrawal. “Sunset” can be a responsible value choice rather than failure when a capability no longer justifies its risk and cost, provided users are migrated and continuity is protected. A decision record explains strategic value, economics, risk, reversibility, owner, and review or exit triggers.",
+  "technicalLens": "Choices affect interoperability, data portability, operational dependency, security, and exit cost. Whole-life economics includes integration, migration, support, operations, change, and exit, not just purchase price. Partner concentration and hidden lock-in can turn a convenient choice into an unowned dependency; exit tests and portable data belong in the design from the start.",
+  "content": [
+    {
+      "heading": "Build, buy, partner, and sunset",
+      "body": "<p>Use the four choices as distinct portfolio moves with different control, speed, and reversibility.</p><ul><li><strong>Build:</strong> develop capability internally when it is differentiating, the organisation can operate it, and control matters more than speed or cost.</li><li><strong>Buy:</strong> purchase a ready capability when it is common, switching is manageable, and whole-life cost and exit terms are acceptable.</li><li><strong>Partner:</strong> share delivery when a capability is not core to own alone but requires explicit governance, interfaces, continuity, and exit rights.</li><li><strong>Sunset:</strong> withdraw a capability when its value no longer justifies cost and risk, with migration, notice, audit access, and support for affected users.</li></ul><p>The rationale matters more than a weighted score that hides the judgement.</p>"
+    },
+    {
+      "heading": "Whole-life economics",
+      "body": "<p>Purchase price is only one line. Whole-life cost includes acquisition or build, integration, data migration, configuration, training, support, operations, change management, security and compliance work, and exit or transition cost. Compare options over the same horizon and assumptions, and show the arithmetic so decision-makers can challenge it.</p><p>A lower purchase price can produce a higher whole-life cost through integration, duplicate tooling, or lock-in. A higher build cost may be justified where differentiation, control, or regulatory accountability requires internal capability, but “strategic” should not be a label used to avoid comparing costs and risks.</p>"
+    },
+    {
+      "heading": "Dependencies, concentration, lock-in, and exit",
+      "body": "<p>Assess operational dependency, concentration, interoperability, data portability, security, and exit cost. Lock-in appears when data cannot be exported in a usable form, interfaces are proprietary, switching requires rebuilding workflows, or exit fees and transition support are missing. Partner concentration appears when one provider or integrator is a single point of failure for a critical service.</p><p>Define exit requirements before committing: portable data and metadata, documented interfaces, transition assistance, continuity arrangements, and an exit test. A dependency without a named owner and exit path is an unmanaged portfolio risk.</p>"
+    },
+    {
+      "heading": "Sunset without stranding users",
+      "body": "<p>A sunset is responsible when value no longer justifies cost and risk, but it must protect people who still depend on the capability. Plan record migration, audit access, notice, support for affected customers or staff, and ownership of the transition. “Zombie systems” persist with no clear value, unfunded maintenance, and growing risk because no one owns the decision to retire them.</p><p>Stranded-user risk is a design requirement, not an afterthought. Identify who still retrieves records or relies on the service, test migration, preserve required access, and define a fallback or assisted channel before shutdown.</p>"
+    },
+    {
+      "heading": "Decision records and review or exit triggers",
+      "body": "<p>A decision record states the component, decision, alternatives considered, strategic rationale, whole-life economics and assumptions, dependencies and lock-in, risk, reversibility, accountable owner, review date, and review or exit triggers. Triggers are observable conditions such as missed recovery or service reviews, cost or risk thresholds, adverse term changes, or portability failures, paired with an action.</p><p>Avoid weighted-score false precision: arbitrary weights and collapsed criteria can produce a precise number that obscures a hard trade-off. Use scores only as a discussion aid and record the judgement, dissenting evidence, and what would reverse the decision.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Meridian is reviewing its portfolio: document assembly is becoming common, policy interpretation and customer relationships remain differentiating, and a legacy archive still serves some customers but has rising risk and cost.",
+    "steps": [
+      "Classify components by strategic value and ability to operate: document assembly is common and configurable; policy interpretation and customer relationships are differentiating; the legacy archive has low strategic value and high support risk.",
+      "Evaluate document assembly options on whole-life economics and reversibility. Illustrative fictional comparison: build costs 260 thousand initially plus 45 thousand per year for three years (395 thousand); buy costs 70 thousand per year for three years plus 35 thousand integration, 15 thousand migration, 30 thousand support over three years, and 20 thousand exit (310 thousand).",
+      "Check dependency and portability: require usable data export including metadata, documented interfaces, transition assistance, and a tested exit path before buying; if these are absent, the whole-life comparison is incomplete.",
+      "Retain or build policy interpretation capability internally because it is differentiating and carries regulatory accountability; buy commodity components around it without outsourcing decision logic or accountability.",
+      "Plan the legacy archive sunset with migration, audit access, customer notice, and a named transition owner so current users are not stranded.",
+      "Write the decision record with the accountable owner, explicit assumptions, alternatives, review date, and exit or review triggers for each component."
+    ],
+    "result": "The portfolio decision distinguishes commodity, differentiating, and retiring capabilities. Build, buy, partner, and sunset are justified by value, whole-life economics, risk, and reversibility, with dependencies, exit tests, and stranded-user risk owned rather than left implicit."
+  },
+  "exercise": {
+    "guided": [
+      "Classify supplied portfolio components as build, buy, partner, or sunset candidates and justify each choice using strategic value, whole-life economics, risk, and reversibility.",
+      "List the dependencies, data portability needs, and user groups affected by each choice."
+    ],
+    "variation": [
+      "Simulate partner failure or adverse term changes for a chosen component. Design the exit, continuity, migration, and communication response.",
+      "Change one assumption, such as loss of portable export or a 40% cost increase, and revisit the portfolio choice."
+    ],
+    "transfer": [
+      "Deliver a build/buy/partner/sunset decision record for your selected case pack with evidence, alternatives, dependencies, whole-life economics, risks, owner, and review and exit triggers.",
+      "Have a reviewer challenge the weakest choice by asking what would reverse it, what happens if the partner fails, and who protects users if the capability is sunset."
+    ]
+  },
+  "misconception": {
+    "claim": "Buying is always cheaper, and sunsetting always means failure.",
+    "selfCheck": "Compare whole-life cost, strategic control, risk, reversibility, and exit rather than price alone. A sunset can be a responsible value choice when users are migrated and continuity is protected; a buy can be expensive if integration, concentration, or lock-in costs are hidden."
+  },
+  "failureModes": [
+    {
+      "mode": "Hidden lock-in and partner concentration",
+      "signal": "Export is proprietary or incomplete, interfaces are bespoke, exit options are untested, or one partner is a single point of failure.",
+      "response": "Require portable data and metadata, documented interfaces, transition assistance, continuity arrangements, and tested exit terms before commitment."
+    },
+    {
+      "mode": "Weighted-score false precision",
+      "signal": "A precise total score hides arbitrary weights, ignored lock-in, or a hard strategic trade-off between control and reversibility.",
+      "response": "Show assumptions and sensitivity, surface the real trade-off, and record the judgement and what would reverse it."
+    },
+    {
+      "mode": "Zombie systems and unplanned migration",
+      "signal": "A capability persists with no owner and rising maintenance cost, or a replacement launches without data migration testing.",
+      "response": "Assign an accountable owner, record review and exit triggers, test migration, and plan cutover and rollback before retiring or replacing."
+    },
+    {
+      "mode": "Sunset that strands users",
+      "signal": "A shutdown notice assumes all users have migrated while some still retrieve records or depend on assisted access.",
+      "response": "Identify affected users, migrate required records, preserve audit or legal access, provide notice and support, and name a transition owner before shutdown."
+    }
+  ],
+  "lab": {
+    "type": "portfolio-decision",
+    "title": "Write Meridian’s portfolio decision record",
+    "description": "Choose build, buy, partner, or sunset for Meridian components, compare illustrative whole-life economics, assess dependencies and exit readiness, and define owners and review or exit triggers.",
+    "data": {
+      "scenario": "Meridian is reviewing three components. Document assembly is becoming common; policy interpretation and customer relationships remain differentiating; a legacy archive still serves customers but has rising support risk and cost. All costs and customer counts are illustrative fictional estimates. For document assembly: building internally costs an illustrative 260 thousand initially plus 45 thousand per year for three years; buying costs 70 thousand per year for three years plus 35 thousand integration, 15 thousand migration, 30 thousand support over three years, and an expected 20 thousand exit cost. For the legacy archive, 350 business customers still retrieve records monthly, and 12 thousand archived records require migration or retention review. A partner currently provides a document-exchange integration with no documented exit plan or portability terms.",
+      "artifact": "Portfolio decision record covering document assembly, policy interpretation, legacy archive sunset, and partner exit readiness, with whole-life economics, dependencies, owner, and review/exit triggers.",
+      "evidence": [
+        "Illustrative fictional costs only; not current vendor prices or market terms.",
+        "Build document assembly: 260 thousand initial plus 45 thousand per year for three years.",
+        "Buy document assembly: 70 thousand per year for three years (210), plus 35 integration, 15 migration, 30 support over three years, and 20 exit.",
+        "Policy interpretation and customer relationships are differentiating; document assembly is becoming common.",
+        "Legacy archive: 350 business customers retrieve records monthly; 12 thousand records need migration or retention review.",
+        "Document-exchange partner: no documented exit plan, transition assistance, or portable data terms."
+      ],
+      "decisions": [
+        {
+          "id": "documentAssemblyChoice",
+          "prompt": "Which portfolio choice and rationale best fits document assembly?",
+          "options": [
+            "Build internally because every component should be controlled, regardless of whole-life cost or differentiation.",
+            "Buy a configurable commodity capability with portable data and exit terms: document assembly is common, switching is manageable, and illustrative whole-life buy cost (310) is lower than build (395).",
+            "Partner for document assembly with no exit plan or data portability terms because integration is convenient.",
+            "Sunset document assembly immediately because it is not differentiating."
+          ],
+          "expected": "Buy a configurable commodity capability with portable data and exit terms: document assembly is common, switching is manageable, and illustrative whole-life buy cost (310) is lower than build (395).",
+          "feedback": "Building everything ignores differentiation and cost; unmanaged partnering creates lock-in; sunsetting a needed capability strands the service.",
+          "explanation": "Buying fit here because the capability is common, switching can be made manageable with portability and exit terms, and whole-life economics favour buy under the stated illustrative assumptions."
+        },
+        {
+          "id": "policyInterpretationChoice",
+          "prompt": "Which choice best fits policy interpretation and customer relationships?",
+          "options": [
+            "Buy a black-box decision engine and outsource accountability for policy outcomes.",
+            "Partner fully with no internal capability, keeping no decision logic or evidence in-house.",
+            "Sunset policy interpretation because automation is cheaper.",
+            "Build or retain internal capability: policy interpretation is differentiating and carries regulatory accountability; buy commodity components around it while keeping decision logic, evidence, and human accountability in-house."
+          ],
+          "expected": "Build or retain internal capability: policy interpretation is differentiating and carries regulatory accountability; buy commodity components around it while keeping decision logic, evidence, and human accountability in-house.",
+          "feedback": "Black-box buying, full outsourcing, and sunsetting abandon differentiating value and accountability rather than managing commodity components around them.",
+          "explanation": "Differentiating capability with accountability justifies internal control, while commodity adjacency can still be bought."
+        },
+        {
+          "id": "legacyArchiveChoice",
+          "prompt": "Meridian wants to retire the legacy archive. Which approach best manages the sunset?",
+          "options": [
+            "Shut it down at the end of the quarter and post a notice on the intranet.",
+            "Keep the archive running indefinitely as a zombie system because migration is difficult.",
+            "Sunset with a migration and continuity plan: identify affected customers, migrate required records, preserve audit access, provide notice and support, name a transition owner, and verify migration before shutdown.",
+            "Delete all archived records immediately to reduce risk and cost."
+          ],
+          "expected": "Sunset with a migration and continuity plan: identify affected customers, migrate required records, preserve audit access, provide notice and support, name a transition owner, and verify migration before shutdown.",
+          "feedback": "Abrupt shutdown, indefinite persistence, and deletion all create stranded-user, audit, or zombie-system risk.",
+          "explanation": "A responsible sunset protects users and records through migration, notice, continuity, ownership, and verification."
+        },
+        {
+          "id": "partnerExitReadiness",
+          "prompt": "The document-exchange partner provides no documented exit plan or portable data terms. What should the decision record require?",
+          "options": [
+            "Accept the terms now and negotiate exit only if the partner fails.",
+            "Rely on the partner’s verbal assurance of smooth transition and single-source the integration.",
+            "Require portable data export with metadata, documented interfaces, transition assistance, a tested exit path, continuity ownership, and a review trigger for missed service or recovery reviews or adverse term changes.",
+            "Remove the partner dependency from the risk register because the integration already works."
+          ],
+          "expected": "Require portable data export with metadata, documented interfaces, transition assistance, a tested exit path, continuity ownership, and a review trigger for missed service or recovery reviews or adverse term changes.",
+          "feedback": "Deferring exit terms, relying on assurances, and ignoring risk leave concentration and lock-in unmanaged.",
+          "explanation": "Exit readiness, portability, continuity ownership, and observable triggers are part of the portfolio decision, not optional later work."
+        }
+      ],
+      "calculations": [
+        {
+          "id": "buyWholeLifeCost",
+          "label": "Illustrative three-year whole-life cost to buy document assembly (70×3 + 35 + 15 + 30 + 20, in thousands)",
+          "answer": 310,
+          "tolerance": 0,
+          "unit": "thousand (illustrative)"
+        },
+        {
+          "id": "buildWholeLifeCost",
+          "label": "Illustrative three-year whole-life cost to build document assembly (260 + 45×3, in thousands)",
+          "answer": 395,
+          "tolerance": 0,
+          "unit": "thousand (illustrative)"
+        },
+        {
+          "id": "wholeLifeSavings",
+          "label": "Illustrative three-year whole-life saving from buying versus building (395 − 310, in thousands)",
+          "answer": 85,
+          "tolerance": 0,
+          "unit": "thousand (illustrative)"
+        }
+      ],
+      "fields": [
+        {
+          "id": "portfolioDecisionRecord",
+          "label": "Portfolio decision record: for each component state choice, strategic rationale, alternatives considered, accountable owner, and what would reverse the decision",
+          "minLength": 60,
+          "minWords": 9
+        },
+        {
+          "id": "wholeLifeEconomics",
+          "label": "Whole-life economics: show cost lines including acquisition/build, integration, migration, support, operations, and exit, with assumptions and sensitivity",
+          "minLength": 50,
+          "minWords": 8
+        },
+        {
+          "id": "dependenciesAndExitPlan",
+          "label": "Dependencies and exit plan: cover concentration, lock-in, interoperability, data portability, exit test, continuity, and stranded-user protections",
+          "minLength": 60,
+          "minWords": 9
+        },
+        {
+          "id": "reviewAndExitTriggers",
+          "label": "Review and exit triggers: list observable trigger conditions, named owner, review cadence, and required action",
+          "minLength": 40,
+          "minWords": 6
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 80,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-401-24-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which statement correctly defines build, buy, partner, and sunset?",
+        "explanation": "Build develops capability internally; buy purchases ready capability; partner shares delivery with governance; sunset withdraws capability with migration and continuity for affected users.",
+        "difficulty": "easy",
+        "concept": "portfolio options",
+        "options": [
+          { "id": "a", "text": "Build means leasing a tool, buy means writing custom code, partner means retiring a service, and sunset means running a pilot" },
+          { "id": "b", "text": "Build means outsourcing operations, buy means using open source, partner means hiring internally, and sunset means expansion" },
+          { "id": "c", "text": "Build develops capability internally; buy purchases ready capability; partner shares delivery with explicit governance; sunset withdraws capability with migration and continuity for affected users" },
+          { "id": "d", "text": "All four terms describe procurement paperwork and differ only in contract length" }
+        ],
+        "correctOptionIds": ["c"]
+      },
+      {
+        "id": "ST-401-24-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "How does whole-life cost differ from purchase price?",
+        "explanation": "Whole-life cost includes acquisition or build, integration, migration, support, operations, change, risk, and exit, whereas purchase price covers only the initial acquisition.",
+        "difficulty": "easy",
+        "concept": "whole-life cost",
+        "options": [
+          { "id": "a", "text": "Whole-life cost is the purchase price plus a fixed contingency percentage" },
+          { "id": "b", "text": "Whole-life cost considers only annual licence fees and ignores integration and exit" },
+          { "id": "c", "text": "Whole-life cost and purchase price are the same when a vendor offers a discount" },
+          { "id": "d", "text": "Purchase price covers only initial acquisition; whole-life cost also includes integration, migration, support, operations, change, risk, and exit over the horizon" }
+        ],
+        "correctOptionIds": ["d"]
+      },
+      {
+        "id": "ST-401-24-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Document assembly is becoming common, switching can be managed with portable data, and a bought capability has acceptable exit terms. Which portfolio choice is best?",
+        "explanation": "Buy fits a common capability with manageable switching, acceptable whole-life economics, and exit terms; build is harder to justify where differentiation is low, and sunset would remove a needed service.",
+        "difficulty": "medium",
+        "concept": "portfolio choice justification",
+        "options": [
+          { "id": "a", "text": "Build internally to keep full control, regardless of differentiation or whole-life cost" },
+          { "id": "b", "text": "Buy the configurable capability with portable data, documented interfaces, and exit terms, and record the whole-life economic rationale" },
+          { "id": "c", "text": "Partner without exit or portability terms because partnership is always more flexible" },
+          { "id": "d", "text": "Sunset document assembly because it is not a differentiating capability" }
+        ],
+        "correctOptionIds": ["b"]
+      },
+      {
+        "id": "ST-401-24-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which signal most clearly indicates hidden lock-in in a portfolio dependency?",
+        "explanation": "Lock-in appears when data cannot be exported in a usable form, interfaces are proprietary, exit costs are high, and transition support is absent, making reversal costly.",
+        "difficulty": "medium",
+        "concept": "lock-in identification",
+        "options": [
+          { "id": "a", "text": "Data export is available only in a proprietary format, interfaces are bespoke, exit fees are high, and no transition assistance is offered" },
+          { "id": "b", "text": "The provider publishes documented interfaces and supports metadata export" },
+          { "id": "c", "text": "The decision record names an accountable owner and a review date" },
+          { "id": "d", "text": "The contract includes a tested exit plan and transition assistance" }
+        ],
+        "correctOptionIds": ["a"]
+      },
+      {
+        "id": "ST-401-24-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which option best designs an exit trigger for a critical partner dependency?",
+        "explanation": "A useful exit trigger names observable conditions, an owner, and a required continuity or transition action; vague annual reviews or cost-only triggers leave concentration risk unmanaged.",
+        "difficulty": "medium",
+        "concept": "exit trigger design",
+        "options": [
+          { "id": "a", "text": "Review the partnership annually if someone remembers, with no threshold or action" },
+          { "id": "b", "text": "Trigger only when a customer complains publicly, with no continuity owner" },
+          { "id": "c", "text": "Trigger when the partner misses two consecutive service or recovery reviews or proposes terms beyond the agreed cost or risk thresholds; the named owner activates the continuity plan, verifies portable data export, and decides to remediate or transition" },
+          { "id": "d", "text": "Trigger when the partner’s purchase price rises at all, and immediately stop the service without migration" }
+        ],
+        "correctOptionIds": ["c"]
+      },
+      {
+        "id": "ST-401-24-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Which analysis best compares control and reversibility across build, buy, and partner choices?",
+        "explanation": "Build can increase control but commits capital and operational capability; buy or partner may be faster but reduce control, with reversibility depending on portability, exit terms, and concentration.",
+        "difficulty": "hard",
+        "concept": "control and reversibility trade-off",
+        "options": [
+          { "id": "a", "text": "Build always gives both maximum control and maximum reversibility" },
+          { "id": "b", "text": "Buy always has the least lock-in because someone else operates the service" },
+          { "id": "c", "text": "Reversibility depends only on the purchase price of the alternative" },
+          { "id": "d", "text": "Build can increase control but commits capital and operating capability; buy or partner may be faster but reduce control, and reversibility depends on portability, exit terms, and concentration rather than contract type alone" }
+        ],
+        "correctOptionIds": ["d"]
+      },
+      {
+        "id": "ST-401-24-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "A portfolio team scores build 7.8 and buy 7.6 using arbitrary weights, ignores an irreversible lock-in risk, and recommends build because the score is higher. Which failure mode is this?",
+        "explanation": "Weighted-score false precision hides judgement, arbitrary weights, and hard trade-offs such as lock-in; the response is to surface assumptions and trade-offs rather than rely on the precise total.",
+        "difficulty": "medium",
+        "concept": "weighted-score false precision",
+        "options": [
+          { "id": "a", "text": "Sound whole-life comparison because the score uses two decimal places" },
+          { "id": "b", "text": "Weighted-score false precision that hides arbitrary weights and an ignored lock-in trade-off; surface assumptions, test sensitivity, and record the real judgement and reversal evidence" },
+          { "id": "c", "text": "A data-quality check that proves build is safer because it scored higher" },
+          { "id": "d", "text": "A valid exit trigger because the score was reviewed" }
+        ],
+        "correctOptionIds": ["b"]
+      },
+      {
+        "id": "ST-401-24-Q8",
+        "type": "multi-select",
+        "cognitiveLevel": "artifact",
+        "question": "Review this decision-record fragment: “Legacy archive: shutdown approved; a migration owner has not been named for the 350 customers who still retrieve records monthly. Document-exchange partner: single provider; no exit plan or portability terms recorded. Document assembly: buy; accountable owner named; review date set.” Which two findings are the most serious portfolio gaps?",
+        "explanation": "The archive shutdown lacks a migration and continuity owner for active users, and the single-provider partner dependency lacks exit and portability terms; the buy decision already names an owner and review date.",
+        "difficulty": "medium",
+        "concept": "portfolio artifact critique",
+        "options": [
+          { "id": "a", "text": "The legacy archive shutdown has no migration or continuity owner for customers who still retrieve records" },
+          { "id": "b", "text": "The document assembly decision names an accountable owner and a review date" },
+          { "id": "c", "text": "The single-provider document-exchange dependency has no exit plan, portability terms, or concentration mitigation" },
+          { "id": "d", "text": "The document assembly choice is buy rather than build" }
+        ],
+        "correctOptionIds": ["a", "c"]
+      },
+      {
+        "id": "ST-401-24-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "A partner providing a critical document-exchange integration misses two recovery reviews and proposes adverse terms that exceed the agreed cost threshold. Which response best demonstrates a defensible partner decision record?",
+        "explanation": "The decision record should activate the continuity plan, verify portable data export, migrate or remediate through the named owner, protect user access, and update the portfolio decision; ignoring the trigger or promising seamless migration abandons governance.",
+        "difficulty": "hard",
+        "concept": "defending partner or sunset choice",
+        "options": [
+          { "id": "a", "text": "Activate the continuity and exit plan: the named owner verifies portable data export, protects customer access, decides to remediate or transition, and records the trigger, evidence, and updated decision" },
+          { "id": "b", "text": "Ignore the trigger because the partner is convenient and the integration already works" },
+          { "id": "c", "text": "Shut the service off immediately with no migration, communication, or continuity for users" },
+          { "id": "d", "text": "Promise customers a seamless transition without testing portability or assigning an owner" }
+        ],
+        "correctOptionIds": ["a"]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S5",
+      "title": "Simon Wardley and the Wardley mapping community, Wardley mapping materials on value chains, evolution, constraints, inertia, and gameplay"
+    },
+    {
+      "id": "S6",
+      "title": "Richard P. Rumelt, *Good Strategy Bad Strategy: The Difference and Why It Matters* (Crown Business, 2011)"
+    },
+    {
+      "id": "S16",
+      "title": "Joseph Farrell and Garth Saloner, “Standardization, Compatibility, and Innovation,” *RAND Journal of Economics* 16(1) (1985)"
+    }
+  ],
+  "evidenceOptions": {
+    "business": "Portfolio investment brief with whole-life economics, stakeholder and stranded-user impact, and decision record with owner and triggers.",
+    "technical": "Architecture decision record with dependencies, interoperability, security, data portability, exit test, and continuity analysis."
+  },
+  "casePacks": ["northstar", "aster", "meridian"]
+}

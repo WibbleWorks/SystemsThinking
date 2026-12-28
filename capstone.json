@@ -1,0 +1,113 @@
+{
+  "id": "ST-CAPSTONE-01",
+  "title": "System Strategy and Design Dossier",
+  "estimatedMinutes": 210,
+  "assessmentMode": "independent-human-review-required",
+  "autoPassAllowed": false,
+  "independenceRule": "Shared fictional case packs are allowed, but the learner must produce original system strategy and design analysis. Reusing an entire prior submission, another learner’s analysis, or the separate Context Engineering capstone is prohibited.",
+  "dataUseRule": "Use fictional data only in course-submitted artifacts unless explicit authorisation and sanitisation are documented. An own-organisation case must provide equivalent protections and evidence; do not enter real personal, confidential, or regulated data.",
+  "dossierRequirements": [
+    {"id":"D1","title":"Problem-system model","description":"Events, patterns, candidate structures and mental models, boundary, and an appropriate causal-loop or stock/flow representation linked to evidence."},
+    {"id":"D2","title":"Stakeholder and boundary analysis","description":"Purpose, power, incentives, perspectives, excluded parties, affected non-users, and boundary rationale."},
+    {"id":"D3","title":"Evidence plan","description":"Answerable questions, sources, methods, provenance, ethics and permissions, uncertainties, disconfirming evidence, and claim limits."},
+    {"id":"D4","title":"Genuinely different options","description":"At least three options differing in causal mechanism, boundary, ownership, or commitment, including do-nothing/defer where relevant."},
+    {"id":"D5","title":"Evaluation under uncertainty","description":"Scenarios, explicit assumptions, sensitivity, downside, reversibility and real options, and decision triggers."},
+    {"id":"D6","title":"Wardley Map","description":"User needs, value chain, visibility, Genesis/Custom-Built/Product/Commodity evolution evidence, constraints, inertia, gameplay, multiple perspectives, and limitations, with a complementary causal model where dynamics matter."},
+    {"id":"D7","title":"Market positioning and value","description":"Target beneficiary, category, real alternatives, differentiation, value proposition, and proportionate unit-economics reasoning."},
+    {"id":"D8","title":"Service and socio-technical blueprint","description":"User experience, human work, policy, data and control flows, responsibilities, dependencies, failure paths, and degraded operation."},
+    {"id":"D9","title":"Pre-mortem and negative-outcome plan","description":"Specific failure scenarios, affected parties, preventive/detective/corrective controls, owners, triggers, residual risk, and explicit decision changes."},
+    {"id":"D10","title":"Metrics and feedback governance","description":"Outcomes, candidate leading indicators, guardrails, sources, owners, cadence, limitations, and trigger-linked actions."},
+    {"id":"D11","title":"Evolution and portfolio roadmap","description":"Evidence-based stage hypotheses, signposts, build/buy/partner/sunset choices, exit and continuity, and plausible paths where differentiation persists."},
+    {"id":"D12","title":"Reflection, defence, and revision record","description":"Strongest counterargument, reviewer feedback, revisions, unresolved disagreements, evidence that would change the choice, and accessible defence record."}
+  ],
+  "rubric": {
+    "scale": {
+      "min": 0,
+      "max": 4,
+      "labels": {
+        "0": "Missing or not assessable",
+        "1": "Insufficient; major gaps or unsupported claims",
+        "2": "Developing; partially sound but important omissions",
+        "3": "Proficient; complete, justified, and feasible",
+        "4": "Exemplary; insightful, evidence-aware, and robust to challenge"
+      }
+    },
+    "criteria": [
+      {"id":"C1","title":"Problem-system and stakeholder/boundary framing","risk":false,"description":"Clear evidence-linked problem system; justified boundary; material perspectives, exclusions, and uncertainties critically examined."},
+      {"id":"C2","title":"Evidence and inquiry quality","risk":false,"description":"Proportionate traceable methods; provenance, ethics, triangulation, limitations, uncertainty, and disconfirming evidence shape conclusions."},
+      {"id":"C3","title":"Genuine options and evaluation under uncertainty","risk":false,"description":"At least three mechanism-different options compared transparently with scenarios, sensitivity, downside, reversibility, and decision triggers."},
+      {"id":"C4","title":"Wardley, positioning, and evolution reasoning","risk":false,"description":"User-anchored evidence-based map and position; constraints, perspectives, limitations, causal complement, and conditional paths including persistent differentiation."},
+      {"id":"C5","title":"Service/socio-technical design, metrics, and feasibility","risk":false,"description":"Coherent feasible blueprint with human work, responsibilities, degraded operation, outcomes, guardrails, and testable governance."},
+      {"id":"C6","title":"Negative-outcome/risk reasoning and governance","risk":true,"description":"Specific pre-mortem and anticipatory governance with controls, owners, triggers, remedies, residual-risk decisions, design changes, and stop conditions."}
+    ],
+    "passRule": {
+      "minimumTotal": 18,
+      "maximumTotal": 24,
+      "noZero": true,
+      "riskCriterion": "C6",
+      "minimumRiskScore": 2,
+      "criticalRevisionRequired": true,
+      "description": "Pass at 18/24 or higher with no criterion scored 0 and C6 at least 2/4. Any critical unsafe, unlawful, or privacy-violating recommendation requires revision regardless of total."
+    }
+  },
+  "defenceChecklist": [
+    "States the problem, intended beneficiary, boundary, and most important uncertainty.",
+    "Shows the problem-system model and explains why the boundary is appropriate.",
+    "Presents at least three genuinely different options and the evaluation criteria.",
+    "Explains the chosen design and why its business and technical mechanisms cohere.",
+    "Shows how the Wardley Map informs the choice and where a causal model is still needed.",
+    "States the strongest counterargument fairly and responds without dismissing it.",
+    "Describes a plausible negative outcome, affected parties, control, owner, trigger, remedy, and residual risk.",
+    "Identifies metrics/guardrails and how feedback can change operation.",
+    "Gives a conditional evolution path, including a future where differentiation persists.",
+    "Names specific evidence that would change the decision and records resulting revisions.",
+    "Provides readable slides/artifacts, text alternatives for diagrams, and an accessible defence format."
+  ],
+  "artifactOptions": {
+    "business": [
+      "System problem brief, stakeholder/power analysis, and baseline trends",
+      "Evidence plan, interview/observation notes, document triangulation, and value/ethics log",
+      "Strategy cards, investment scenarios, and real-options narrative",
+      "User-anchored Wardley Map, category/positioning canvas, and ecosystem narrative",
+      "Service blueprint, operating responsibilities, and service commitments",
+      "Pre-mortem register, accountability charter, and outcome/guardrail scorecard",
+      "Conditional investment roadmap and portfolio business case"
+    ],
+    "technical": [
+      "Context/dependency model, event/queue/data analysis, and CLD linked to telemetry",
+      "Study protocol, data contracts/provenance, metric validity, and reproducibility plan",
+      "Architecture cards, migration/reversibility analysis, and sensitivity model",
+      "Component/dependency map, evolution evidence, and interoperability/lock-in analysis",
+      "Socio-technical blueprint, data/control flow, non-functional needs, and failure/recovery design",
+      "Failure-chain analysis, control/test matrix, telemetry, and alert/runbook specification",
+      "Modularity/portability roadmap, architecture decision records, and exit testing"
+    ],
+    "commonRequirement": "Both routes answer: What problem and for whom? What alternatives were considered? What evidence supports the choice? What could cause harm? How will success and failure be detected? What happens as the offering evolves? Coding is optional unless needed to demonstrate the design."
+  },
+  "caseSafetyMinimums": {
+    "northstar": [
+      "Unsafe or illegal routes recommended under cost pressure",
+      "Confidential contract or customer data exposed across tenants",
+      "Stale inventory data driving expensive expediting",
+      "Automation amplifying a feedback loop instead of damping it",
+      "Carrier selection systematically disadvantaging smaller partners",
+      "Human accountability for safety-sensitive decisions"
+    ],
+    "aster": [
+      "Urgent need missed because context is incomplete",
+      "Sensitive information revealed to an unauthorised person",
+      "Inequitable prioritisation across groups",
+      "Staff accepting plausible but incorrect drafts without verification",
+      "Automation increasing rather than reducing documentation work",
+      "Explicit provenance, permission, uncertainty, and escalation behaviour"
+    ],
+    "meridian": [
+      "Outdated policy context producing a non-compliant response",
+      "One customer’s information appearing in another customer’s context",
+      "Plausible draft concealing missing evidence",
+      "Fraudsters manipulating documents or instructions",
+      "Speed metrics encouraging unsafe automation and unfair treatment",
+      "No final regulated decision by the copilot; human approval and auditability"
+    ]
+  }
+}

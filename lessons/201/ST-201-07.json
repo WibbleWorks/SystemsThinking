@@ -1,0 +1,535 @@
+{
+  "id": "ST-201-07",
+  "number": 7,
+  "level": "201",
+  "title": "Causal-Loop Diagrams",
+  "subtitle": "Make feedback structure visible through defined variables, signed links, labelled loops, and material delays",
+  "estimatedMinutes": 40,
+  "difficulty": "Intermediate",
+  "prerequisites": [
+    "ST-101-06"
+  ],
+  "outcomes": [
+    "Draw a causal-loop diagram with defined variables, signed links, loop labels, and material delays.",
+    "Correctly identify one reinforcing and one balancing loop.",
+    "Defend or revise a link using case evidence rather than assertion."
+  ],
+  "concepts": [
+    "causal-loop diagram",
+    "variable definition",
+    "link polarity",
+    "reinforcing loop",
+    "balancing loop",
+    "material delay",
+    "evidence status"
+  ],
+  "openingExample": "Northstar’s rising delivery backlog triggers more expediting. Expediting reduces the backlog when carriers and drivers are available, but sustained expediting raises cost pressure, and cost pressure can encourage shortcuts that create further delays. The same variables can sit in different loops, so the diagram must show which loop does what rather than treating the backlog as one simple cause-and-effect chain.",
+  "businessLens": "A causal-loop diagram exposes how demand, promises, capacity, incentives, cost, and trust interact. For business learners it is a shared thinking artifact: it makes assumptions about cause, direction, and timing visible enough for operations, finance, carriers, and sales to challenge. It supports policy discussion without claiming to predict exact magnitudes, and it helps reveal whether a popular fix strengthens a balancing loop or quietly strengthens a reinforcing one.",
+  "technicalLens": "Technical learners can link arrivals, queue length, retry counts, completion capacity, data freshness, and control actions. A signed loop is only as reliable as the operational definitions behind its variables: queue length must have a unit and a measurement point, and a link needs a plausible mechanism. Delays in signal collection, decision cycles, interface refresh, hiring, or physical work change whether a control stabilises or destabilises the system.",
+  "content": [
+    {
+      "heading": "Define variables before drawing arrows",
+      "body": "<p>A causal-loop diagram is a disciplined picture of influence, not a mind map. Every node should name a quantity or condition whose direction can be observed: for example, <strong>late parcels per week</strong>, <strong>delivery backlog at a depot</strong>, <strong>expediting shifts scheduled per week</strong>, or <strong>shipment-state freshness in minutes</strong>. Vague labels such as “pressure”, “chaos”, or “poor communication” hide the mechanism and make polarity impossible to check because it is unclear what it means for the variable to go up.</p><p>Write each variable in a way that a reviewer could ask “how would we know this increased?” Include the relevant boundary or unit when it prevents ambiguity. If two people mean different things by “capacity”, the loop they draw is not yet a shared model. Name the loop boundary and the question the diagram is meant to answer before adding detail.</p>"
+    },
+    {
+      "heading": "Sign every link and label loop polarity",
+      "body": "<p>A link from cause X to effect Y has a sign. Use <strong>s</strong> (same direction) when an increase in X leads to an increase in Y and a decrease in X leads to a decrease in Y, other things being equal. Use <strong>o</strong> (opposite direction) when an increase in X leads to a decrease in Y and a decrease in X leads to an increase in Y. The sign describes direction only; <strong>s never means good</strong>. More cost pressure leading to more shortcuts is an s link even though the outcome is harmful.</p><p>Trace a loop and count its o links. A loop with an even number of o links is <strong>reinforcing (R)</strong>: change in one direction feeds further change in the same direction. A loop with an odd number of o links is <strong>balancing (B)</strong>: change triggers a counteracting response. Give each loop a stable label such as R1 or B1, and state the path in words. When a diagram has competing interpretations, the signed path lets reviewers locate the disagreement at a specific link or variable instead of arguing about the whole picture.</p>"
+    },
+    {
+      "heading": "Represent material delays and their consequences",
+      "body": "<p>A delay mark on a link records that the effect arrives materially later than the cause. Typical sources include hiring and training, procurement, carrier response, data refresh, management review cycles, and physical transport. Mark only delays that matter for the question: a two-minute cache may be irrelevant when discussing annual capacity, while a two-week planning cycle may drive oscillation in weekly dispatch decisions.</p><p>A delay does not change a loop’s polarity, because polarity is about direction of influence. It does change behaviour. A balancing loop with a long delay can overshoot and oscillate because the system keeps correcting after the problem has already changed. Record the evidence for delay length, even if it is only an estimate, and mark it as a contextual judgement or open question. This keeps the diagram honest about dynamics without pretending to be a simulation.</p>"
+    },
+    {
+      "heading": "Use the diagram as an evidence-based inquiry tool",
+      "body": "<p>Start from the systemic problem statement and the case observations, not from a favoured policy. List candidate variables, sign links, identify loops, and then attach an evidence status to contested links: established evidence, contextual judgement, or open question. A contested link should say what observation would strengthen, weaken, or reverse it. This makes the diagram useful even when evidence is incomplete.</p><p>Treat the diagram as a challengeable model. It can reveal why a fix works in the short term yet erodes capability later, or why two teams experience the same trend differently because they include different variables. It cannot by itself prove causation, estimate effect size, or justify a predetermined policy. Keep a short evidence log and date the version so later telemetry or workshop findings can revise the structure.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Northstar’s operations lead asks why late deliveries remain high despite regular expediting. The team has weekly counts of customer orders, depot backlog, expediting shifts, cost pressure, and preventive maintenance deferrals.",
+    "steps": [
+      "Define the variables: customer orders per week, backlog of late parcels at the depot, expediting shifts per week, cost pressure index reviewed monthly, and deferred preventive maintenance tasks per month.",
+      "Sign the operational loop: customer orders up → backlog up (s); backlog up → expediting shifts up (s); expediting shifts up → backlog down (o). One o link makes this a balancing loop labelled B1.",
+      "Sign the cost loop: sustained expediting up → cost pressure up (s); cost pressure up → deferred maintenance up (s); deferred maintenance up → vehicle breakdowns and delivery delays up (s); delays up → cost pressure up (s). Four s links make this a reinforcing loop labelled R1.",
+      "Add a material delay on the link from backlog to planning capacity: depot rosters respond to sustained backlog after roughly two weeks. Mark the delay and attach a note that roster records and telemetry support the estimate.",
+      "Attach evidence notes: link B1 backlog → expediting is supported by controller shift logs; link R1 cost pressure → deferred maintenance is a contextual judgement from manager interviews; the claim that breakdowns cause delays remains an open question pending maintenance records."
+    ],
+    "result": "The diagram contains a balancing loop B1 that provides short-term relief, a reinforcing loop R1 that erodes capability under sustained cost pressure, and a marked delay in the planning response. The evidence notes show which link to investigate first: whether deferred maintenance actually drives the delay pattern, and how long roster changes take."
+  },
+  "exercise": {
+    "guided": [
+      "Take the supplied Northstar diagram fragment and define each of its four variables so that its direction is observable. Sign the four given links as s or o, then count the o links to label the loop R or B.",
+      "Write a one-sentence evidence note for the link where your own confidence is lowest, naming the kind of case evidence that would confirm or disconfirm it.",
+      "Mark one link where response takes at least a week and state what delay estimate you would use before trusting the diagram for a policy discussion."
+    ],
+    "variation": [
+      "Add a second loop that shares at least two variables with the first, and add a material delay to one of the shared links.",
+      "Predict where behaviour may oscillate and where it may reinforce, treating these as hypotheses rather than forecasts.",
+      "Identify one link that would change loop polarity if its direction were reversed, and explain what evidence would justify that reversal."
+    ],
+    "transfer": [
+      "Draw a selected-case causal-loop diagram containing at least one R loop, one B loop, and two material delays.",
+      "For each contested link, attach an evidence note with its status and one observation that would revise the link.",
+      "Ask a peer to trace one loop independently and check whether they read the same signs and loop label; log any disagreement and the evidence needed to resolve it."
+    ]
+  },
+  "misconception": {
+    "claim": "An arrow proves causation, and an s link means the effect is good.",
+    "selfCheck": "Define each variable so its direction is observable, then check the link sign and the causal evidence separately. Ask whether the link could be reversed, coincidental, or delayed, and whether an s link can still produce a harmful outcome such as more shortcuts or more cost pressure."
+  },
+  "failureModes": [
+    {
+      "mode": "Vague variables that cannot be signed consistently",
+      "signal": "Nodes such as pressure, chaos, or service quality appear without units or observation points, and two reviewers disagree about whether a link is s or o.",
+      "response": "Rewrite the variables as observable quantities with direction and boundary, and re-sign every affected link before drawing conclusions."
+    },
+    {
+      "mode": "Diagram used as decorative consensus",
+      "signal": "The CLD is displayed in a strategy deck but no decision references a loop, link, or delay, and every loop conveniently supports the already chosen policy.",
+      "response": "Assign an evidence status and owner to every contested link, draw at least one competing loop, and record which decision the diagram is meant to inform."
+    },
+    {
+      "mode": "Omitted material delays",
+      "signal": "The diagram implies instant correction, yet the team reports repeated overshoot and oscillation after capacity or policy changes.",
+      "response": "Identify the signal, decision, and physical response delays on the relevant links, estimate them from evidence, and test whether the delay explains observed overshoot."
+    },
+    {
+      "mode": "Correlation treated as causation",
+      "signal": "Two variables move together in historical data and are linked with an arrow without a plausible mechanism or consideration of a common cause.",
+      "response": "State the proposed mechanism, look for alternative explanations or confounding variables, and mark the link as an open question until discriminating evidence is available."
+    }
+  ],
+  "lab": {
+    "type": "cld-builder",
+    "title": "Sign, Loop, and Delay Audit for Northstar’s Backlog",
+    "description": "Build an evidence-based causal-loop diagram fragment for Northstar’s late-delivery backlog. Choose the correct signs, classify each loop, place a material delay, and justify contested links using the supplied case evidence.",
+    "data": {
+      "scenario": "Northstar’s weekly operations review shows a persistent late-delivery backlog after a successful sales campaign. Average arrivals are 120 parcels per day and completed deliveries average 108 parcels per day before expediting. Controllers add expediting shifts when the backlog rises; sustained expediting raises cost pressure, and managers then defer preventive maintenance. Depot rosters respond to sustained backlog after roughly two weeks. Your team must produce a signed diagram fragment that separates the short-term relief loop from the capability-eroding loop and marks the planning delay.",
+      "artifact": "A signed causal-loop diagram fragment with variable definitions, loop labels, one material delay, and evidence notes for contested links.",
+      "evidence": [
+        "When daily parcel arrivals rise while planning capacity is fixed, depot backlog rises within two days.",
+        "When backlog rises, controllers schedule more expediting shifts, subject to driver and carrier availability.",
+        "More expediting capacity reduces the backlog when carriers and drivers are available.",
+        "Sustained expediting raises cost pressure; cost pressure leads managers to defer preventive maintenance, which raises vehicle breakdowns and delivery delays.",
+        "Depot rosters and planning capacity respond to sustained backlog after about 14 days, based on manager interviews and roster records that still need verification.",
+        "Average parcel arrivals are 120 per day and completed deliveries average 108 per day before expediting."
+      ],
+      "decisions": [
+        {
+          "id": "demandBacklogSign",
+          "prompt": "What is the correct sign for the link from daily parcel arrivals to depot backlog?",
+          "options": [
+            "s (same direction): more arrivals increase the backlog",
+            "o (opposite direction): more arrivals reduce the backlog",
+            "Unsigned: arrivals are an external variable and cannot be linked",
+            "R (reinforcing): the link itself is a reinforcing loop"
+          ],
+          "expected": "s (same direction): more arrivals increase the backlog",
+          "feedback": "If arrivals rise while completions and capacity stay fixed, the backlog grows rather than falls. External variables can still be causes, and a single link is not a loop.",
+          "explanation": "The evidence says backlog rises within two days when arrivals rise against fixed capacity, so cause and effect move in the same direction: s."
+        },
+        {
+          "id": "backlogExpeditingSign",
+          "prompt": "What is the correct sign for the link from depot backlog to expediting shifts?",
+          "options": [
+            "o (opposite direction): higher backlog reduces expediting",
+            "s (same direction): higher backlog increases expediting shifts",
+            "No link: expediting is a management policy, not a causal relationship",
+            "o (opposite direction): more backlog lowers the need to expedite"
+          ],
+          "expected": "s (same direction): higher backlog increases expediting shifts",
+          "feedback": "Controller logs show shifts are added when the backlog rises. A policy can be represented as a decision link; the question is the direction of response.",
+          "explanation": "Higher backlog triggers more expediting shifts, so both variables move together: an s link."
+        },
+        {
+          "id": "expeditingBacklogSign",
+          "prompt": "What is the correct sign for the link from expediting shifts to depot backlog?",
+          "options": [
+            "s (same direction): more expediting increases backlog",
+            "No link: expediting only affects cost",
+            "o (opposite direction): more expediting reduces backlog when capacity is available",
+            "Unsigned: the relationship depends on the loop label"
+          ],
+          "expected": "o (opposite direction): more expediting reduces backlog when capacity is available",
+          "feedback": "More expediting clears late parcels, which lowers the backlog. That is opposite-direction influence, not same-direction influence.",
+          "explanation": "When drivers and carriers are available, more expediting clears more late parcels and lowers backlog, so the sign is o."
+        },
+        {
+          "id": "reliefLoopType",
+          "prompt": "How should the loop arrivals → backlog → expediting → backlog be classified?",
+          "options": [
+            "Reinforcing loop R1 because the loop contains two s links and one o link",
+            "No loop because arrivals are outside the boundary",
+            "Reinforcing loop because expediting adds cost",
+            "Balancing loop B1 because it contains exactly one o link"
+          ],
+          "expected": "Balancing loop B1 because it contains exactly one o link",
+          "feedback": "Count only o links along the complete loop. Two s links and one o link gives an odd number of opposite links, which is balancing. Cost is a separate link, and arrivals can be part of a loop.",
+          "explanation": "The closed path has one o link, so the loop counteracts the initial change and is balancing, labelled B1."
+        },
+        {
+          "id": "delayPlacement",
+          "prompt": "Where should a material delay be marked, based on the evidence?",
+          "options": [
+            "On the arrivals → backlog link because demand changes daily",
+            "On the backlog → expediting link only, because controllers are slow to notice",
+            "On the expediting → backlog link because carriers respond slowly",
+            "On the backlog → planning capacity link, marked with a delay symbol and a note about the roughly 14-day roster response"
+          ],
+          "expected": "On the backlog → planning capacity link, marked with a delay symbol and a note about the roughly 14-day roster response",
+          "feedback": "The evidence directly states that rosters and planning capacity respond to sustained backlog after about 14 days. Other links have no supplied delay evidence of comparable size.",
+          "explanation": "The material delay belongs where the case evidence measures a lag: planning capacity responds after roughly two weeks, which can make capacity correction overshoot."
+        },
+        {
+          "id": "shortcutLoopType",
+          "prompt": "How should the loop cost pressure → deferred maintenance → breakdowns and delays → cost pressure be classified?",
+          "options": [
+            "Reinforcing loop R1: deferred maintenance raises breakdowns and delays, which renews cost pressure",
+            "Balancing loop B2: cost pressure reduces maintenance spending, which restores financial balance",
+            "No loop: maintenance is a financial variable and cannot affect operations",
+            "Delay only: the sequence has no closed causal path"
+          ],
+          "expected": "Reinforcing loop R1: deferred maintenance raises breakdowns and delays, which renews cost pressure",
+          "feedback": "The four links in this path are all s links, so change feeds further change in the same direction. Lower spending in the short term does not make the loop balancing when the delay worsens cost pressure later.",
+          "explanation": "All links in the path move in the same direction, giving an even number of o links (zero). It is a reinforcing loop labelled R1."
+        },
+        {
+          "id": "contestedPlanningLink",
+          "prompt": "The link from backlog to planning capacity is supported only by manager interviews and unverified roster records. What is the best next step?",
+          "options": [
+            "Treat it as established because managers have direct experience of the delay",
+            "Delete the link until a controlled experiment is completed",
+            "Mark it as a contextual judgement with an open verification question, and check roster records before relying on the delay estimate",
+            "Convert it to an s link so the diagram has no contested assumptions"
+          ],
+          "expected": "Mark it as a contextual judgement with an open verification question, and check roster records before relying on the delay estimate",
+          "feedback": "Manager experience is useful but not the same as verified roster data. Deleting the link hides uncertainty, and polarity does not fix missing evidence.",
+          "explanation": "The link has plausible interview support but unverified timing evidence. Recording its status and the verification step keeps the diagram usable while honest about uncertainty."
+        }
+      ],
+      "calculations": [
+        {
+          "id": "dailyBacklogChange",
+          "label": "Net daily change in depot backlog before expediting, in parcels per day",
+          "answer": 12,
+          "tolerance": 0,
+          "unit": "parcels per day"
+        }
+      ],
+      "fields": [
+        {
+          "id": "variableDefinition",
+          "label": "Rewrite the vague variable ‘pressure’ as an observable variable, state its direction, and explain what evidence would calibrate it",
+          "minLength": 80,
+          "minWords": 12
+        },
+        {
+          "id": "contestedEvidence",
+          "label": "Write an evidence note for the contested link from backlog to planning capacity, naming its evidence status and what observation would revise it",
+          "minLength": 90,
+          "minWords": 14
+        },
+        {
+          "id": "loopExplanation",
+          "label": "Explain in plain language why the arrivals–backlog–expediting loop is balancing rather than reinforcing, and what the material delay does to its behaviour",
+          "minLength": 80,
+          "minWords": 12
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 70,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-201-07-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "In a causal-loop diagram, what do the symbols s, o, R, and B represent?",
+        "options": [
+          {
+            "id": "a",
+            "text": "s means successful, o means harmful, R means repeat, and B means blame"
+          },
+          {
+            "id": "b",
+            "text": "s means same direction, o means opposite direction, R means reinforcing, and B means balancing"
+          },
+          {
+            "id": "c",
+            "text": "s means stock, o means outflow, R means rate, and B means buffer"
+          },
+          {
+            "id": "d",
+            "text": "s means strong causal influence, o means weak causal influence, R means reinforcing loop, and B means balancing loop"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "Link signs describe direction of influence, not goodness or strength: s is same direction and o is opposite direction. Loop labels describe feedback polarity: R is reinforcing and B is balancing.",
+        "difficulty": "Easy",
+        "concept": "CLD notation"
+      },
+      {
+        "id": "ST-201-07-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "What does a delay mark on a causal-loop link represent?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The link has no causal influence until the delay time has elapsed, so it cannot affect loop behaviour until then"
+          },
+          {
+            "id": "b",
+            "text": "The link has the opposite sign from the one printed beside it"
+          },
+          {
+            "id": "c",
+            "text": "A material lag before the effect appears, which can contribute to overshoot or oscillation"
+          },
+          {
+            "id": "d",
+            "text": "The variable at the tail of the link is an external stock rather than a flow"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "A delay mark records that the effect arrives materially later than the cause. The link still has causal influence and a sign; the delay affects timing and dynamics, which can produce overshoot in balancing loops.",
+        "difficulty": "Easy",
+        "concept": "Material delay"
+      },
+      {
+        "id": "ST-201-07-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "An Aster diagram links referral demand to referral queue, referral queue to coordinator overtime, and coordinator overtime to referral queue when extra capacity is available. Which sequence of link signs fits the evidence: demand rises → queue rises; queue rises → overtime rises; overtime rises → queue falls?",
+        "options": [
+          {
+            "id": "a",
+            "text": "s, s, o"
+          },
+          {
+            "id": "b",
+            "text": "s, o, s"
+          },
+          {
+            "id": "c",
+            "text": "o, s, o"
+          },
+          {
+            "id": "d",
+            "text": "s, s, s"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "More referral demand increases the queue (s); a larger queue leads to more coordinator overtime (s); more overtime capacity reduces the queue (o). The third link is opposite direction.",
+        "difficulty": "Medium",
+        "concept": "Link polarity"
+      },
+      {
+        "id": "ST-201-07-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A causal loop contains three s links and one o link. How should it be classified?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Reinforcing loop R because most links are s"
+          },
+          {
+            "id": "b",
+            "text": "Reinforcing loop R because the loop contains an even number of links"
+          },
+          {
+            "id": "c",
+            "text": "Loop polarity cannot be determined from link signs alone"
+          },
+          {
+            "id": "d",
+            "text": "Balancing loop B because the loop contains an odd number of o links"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "Loop polarity depends on the parity of o links, not on whether most links are s. One o link is odd, so the loop is balancing.",
+        "difficulty": "Medium",
+        "concept": "Loop classification"
+      },
+      {
+        "id": "ST-201-07-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Northstar can add depot capacity only after hiring and training take roughly two weeks. The weekly backlog signal reaches managers promptly, but roster changes take two weeks to affect capacity. Where should the diagram place the material delay?",
+        "options": [
+          {
+            "id": "a",
+            "text": "On the link from backlog to management attention, because weekly reports arrive only after the backlog has already grown"
+          },
+          {
+            "id": "b",
+            "text": "On the link from the capacity decision to available capacity, because hiring and training delay the response"
+          },
+          {
+            "id": "c",
+            "text": "On the link from demand to backlog, because demand rises before backlog appears"
+          },
+          {
+            "id": "d",
+            "text": "On every link in the loop so the delay is not overlooked"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "The evidence places the material lag between the decision to add capacity and capacity becoming available. Marking every link would dilute the specific delay and make the diagram less useful.",
+        "difficulty": "Medium",
+        "concept": "Material delay placement"
+      },
+      {
+        "id": "ST-201-07-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Two analysts explain the same backlog oscillation. Analyst A says the demand–backlog–expediting loop is reinforcing because backlog keeps returning. Analyst B says the loop is balancing but its capacity correction arrives with a long delay. Which interpretation is stronger and why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Analyst A is stronger because a recurring backlog shows the loop reinforces itself and the correction never actually works over time in practice"
+          },
+          {
+            "id": "b",
+            "text": "Analyst A is stronger because expediting adds cost, and cost always reinforces backlogs"
+          },
+          {
+            "id": "c",
+            "text": "Analyst B is stronger: the loop has one o link, and a delayed balancing response can overshoot and recur without proving reinforcement"
+          },
+          {
+            "id": "d",
+            "text": "Neither is stronger because loop polarity has no relation to observed behaviour"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "A single o link makes the correction loop balancing. A long delay before capacity arrives can produce overshoot and repeated correction, which looks like recurrence but does not make the loop reinforcing. Polarity still constrains the explanation even though it does not forecast magnitude.",
+        "difficulty": "Hard",
+        "concept": "Loop interpretation"
+      },
+      {
+        "id": "ST-201-07-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "A diagram uses the nodes ‘pressure’, ‘things get worse’, and ‘management action’, and its author says the arrow from management action to pressure proves that a recent reorganisation caused the delay. What is the most accurate diagnosis?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The variables are unobservable and unsignable, and an arrow is being used to overclaim causation from a sketch"
+          },
+          {
+            "id": "b",
+            "text": "The diagram is complete because causal-loop diagrams are meant to summarise management intuition and do not need evidence or units"
+          },
+          {
+            "id": "c",
+            "text": "The only problem is that the loop label is missing; the causal claim is already proven"
+          },
+          {
+            "id": "d",
+            "text": "The diagram needs more arrows so that the reorganisation appears in every loop"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Vague nodes cannot be signed or tested, and an arrow expresses a proposed influence rather than proof of causation. The diagram needs observable variables and an evidence note before it can support a causal claim.",
+        "difficulty": "Medium",
+        "concept": "CLD failure diagnosis"
+      },
+      {
+        "id": "ST-201-07-Q8",
+        "type": "multiple-choice",
+        "cognitiveLevel": "artifact",
+        "question": "A drafted CLD fragment states: ‘Backlog ↑ → Expediting ↑ (o); Expediting ↑ → Backlog ↓ (s); Demand ↑ → Backlog ↑ (s).’ Which correction is required?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Only the demand link is wrong; it should be o because demand is an external variable that sits outside the loop"
+          },
+          {
+            "id": "b",
+            "text": "No correction is needed because expediting reduces backlog and that is what the diagram says"
+          },
+          {
+            "id": "c",
+            "text": "The first two link signs are wrong: backlog to expediting should be s, and expediting to backlog should be o"
+          },
+          {
+            "id": "d",
+            "text": "All three links should be o because every loop containing a delay is balancing and therefore must use opposite links"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "Higher backlog increases expediting, which is s. More expediting reduces backlog, which is o. The third link, demand to backlog, is correctly s. The polarity errors are in the first two links.",
+        "difficulty": "Medium",
+        "concept": "CLD artifact critique"
+      },
+      {
+        "id": "ST-201-07-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "A learner’s CLD includes the link ‘planning capacity → backlog (o)’ and cites one manager’s recollection that capacity improved after a reorganisation. What is the best assessment of the evidence for this contested link?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is established because a manager directly observed the improvement after the reorganisation and has no reason to misremember it"
+          },
+          {
+            "id": "b",
+            "text": "It should be deleted because a single recollection is never relevant"
+          },
+          {
+            "id": "c",
+            "text": "It proves the loop is reinforcing, so the sign should be changed to s"
+          },
+          {
+            "id": "d",
+            "text": "It is weak, context-dependent evidence: keep the link marked contested and check roster or queue records"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "One recollection is a plausible lead, not confirmation. Keeping the link while marking its evidence status, naming an alternative explanation, and requesting a specific check is more honest than treating it as proven or deleting it outright.",
+        "difficulty": "Hard",
+        "concept": "Evidence for contested links"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Donella H. Meadows, Thinking in Systems: A Primer (Chelsea Green, 2008)"
+    },
+    {
+      "id": "S4",
+      "title": "John D. Sterman, Business Dynamics: Systems Thinking and Modeling for a Complex World (Irwin/McGraw-Hill, 2000)"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ],
+  "evidenceOptions": {
+    "business": "Signed CLD with an incentive narrative and an evidence log recording each contested link, its status, and the observation that would revise it.",
+    "technical": "CLD cross-referenced to queue telemetry, interface behaviour, and measured delay sources, with variable definitions and units shown beside each node."
+  }
+}

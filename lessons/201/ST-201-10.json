@@ -1,0 +1,539 @@
+{
+  "id": "ST-201-10",
+  "number": 10,
+  "level": "201",
+  "title": "Business and Technical Requirements as a Connected System",
+  "subtitle": "Trace needs through outcomes, service commitments, technical capabilities, and controls in both directions",
+  "estimatedMinutes": 45,
+  "difficulty": "Intermediate",
+  "prerequisites": [
+    "ST-201-09"
+  ],
+  "outcomes": [
+    "Trace a stakeholder need through business outcome, service requirement, technical capability, and control.",
+    "Identify at least one feedback effect created by implementing a requirement.",
+    "Revise a requirement when a business or technical constraint changes."
+  ],
+  "concepts": [
+    "requirements traceability",
+    "stakeholder need",
+    "business outcome",
+    "service requirement",
+    "technical capability",
+    "control",
+    "non-functional requirement",
+    "feedback effect",
+    "orphan requirement"
+  ],
+  "openingExample": "Northstar’s ‘real-time tracking’ requirement looks like a simple feature request. Once it becomes a customer promise, it creates expectations for support response, demands for fresh shipment state, extra API and operations load, and privacy obligations about who may see which data. Treating it as an isolated feature misses the connected system of commitments, capabilities, controls, and feedback that the promise sets in motion.",
+  "businessLens": "Requirements express outcomes, service commitments, constraints, ownership, and measures. Business learners should trace each promise forward to the capabilities and controls that make it credible, and watch for interactions that create new demand or workarounds. A requirement that improves one measure can increase support contacts, shift work to partners, or invite metric gaming if the measures and incentives are not aligned with the beneficiary outcome.",
+  "technicalLens": "Technical requirements derive capabilities, data contracts, non-functional needs, interfaces, and controls. Technical learners bring a necessary reverse check: can the proposed architecture actually keep the promise under realistic failure and load conditions? A technical constraint such as feed latency, consent enforcement, or integration cost can reshape the business promise, so the trace must run backward as well as forward.",
+  "content": [
+    {
+      "heading": "A requirement is a trace, not a list item",
+      "body": "<p>Useful requirements connect five layers. A <strong>stakeholder need</strong> states what a beneficiary needs to achieve. A <strong>business outcome</strong> states the measurable change the organisation intends for that beneficiary. A <strong>service requirement</strong> states the commitment the service makes about how it will operate, including ownership and service levels. A <strong>technical capability</strong> states what systems, data, interfaces, and people must be able to do. A <strong>control</strong> states how the organisation assures safety, privacy, quality, or compliance, including monitoring and escalation.</p><p>Each link should have an owner, a measure, and an assumption. For example, reliable delivery (need) → fewer late surprises for customers (outcome) → proactive notice of confirmed exceptions with a named operations owner (service requirement) → shipment-state freshness within a stated window plus carrier data contracts (technical capability) → consent checks, freshness monitoring, and manual fallback (controls). The layers are not a waterfall: a change in any layer can propagate in both directions.</p>"
+    },
+    {
+      "heading": "Trace forward and backward",
+      "body": "<p>A forward trace from need to control tests whether the business promise has an operational and technical mechanism. A backward trace from architecture, data contracts, and controls tests whether the capability can sustain the promise and whether every technical element has a reason to exist. A backward trace also exposes orphan requirements: controls, reports, or components with no owner or no connection to an outcome, and hidden non-functional needs such as freshness, availability, retention, or accessibility that were never written down.</p><p>Requirements can conflict. A promise of instant visibility may exceed what carrier feeds can supply or create support expectations that consume operations capacity. The connected trace helps surface that conflict early. Resolve it by revising the promise, adding a control, changing the capability, or explicitly accepting a constraint with the affected owners. Record the rationale rather than leaving the conflict implicit in code or marketing copy.</p>"
+    },
+    {
+      "heading": "Look for feedback created by the requirement",
+      "body": "<p>Implementing a requirement changes behaviour. Publishing a real-time tracking promise may lead customers to check more often, contact support when updates are stale, and make decisions based on the freshest visible state. That creates a feedback effect: support and exception work can consume the same operations capacity needed to refresh shipment state, which makes updates staler and triggers more contact. Other requirements create workarounds, metric gaming, or shadow processes when local measures reward the wrong behaviour.</p><p>For each significant requirement, ask what new behaviour it invites, which loop that behaviour strengthens, and which leading measure would reveal a harmful effect. Attach a measure and a control to the feedback you identify. A measure that counts page views or feature adoption does not show whether the promise is being kept; freshness, exception-notice timeliness, support contact reasons, and rework rates are more informative.</p>"
+    },
+    {
+      "heading": "Revise the register when constraints change",
+      "body": "<p>Requirements are living commitments. If a carrier feed can refresh only every 30 minutes, a promise of 10-minute visibility cannot be sustained without new capability or a changed commitment. Propagate the constraint change in both directions: adjust the service requirement and customer promise, add or revise controls such as a last-updated display and manual escalation, update the technical capability and acceptance tests, and record the open decision and owner. If budget or capacity is cut, trace which outcome and control are affected rather than silently accepting a hidden quality reduction.</p><p>Keep a connected register with columns for layer, requirement, owner, measure, source or rationale, assumptions, controls, feedback effects, and status. The register is a decision aid, not a compliance trophy. Version it and link changes to the constraint or evidence that prompted them so reviewers can see why the promise evolved.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Northstar wants customers to stop contacting support for routine status checks. Product proposes ‘real-time tracking with proactive exception notice’ for all shipments. Operations has support capacity concerns, IT reports that one carrier feed refreshes every 30 minutes, and privacy requires consent checks before sharing exception details with third parties.",
+    "steps": [
+      "Trace forward: stakeholder need is reliable delivery information; business outcome is fewer late surprises and fewer avoidable status contacts; service requirement is proactive notice of confirmed delivery exceptions with a named operations owner; technical capability is shipment-state ingestion, exception detection, and a carrier data contract; controls are freshness monitoring, consent check, and manual fallback.",
+      "Trace backward: the 30-minute carrier feed cannot support a 10-minute notice promise for those shipments, and there is no control for stale updates. The consent check is listed in the architecture but has no business owner or measure, making it an orphan control.",
+      "Identify feedback: publishing a tracking promise increases customer checking and support contacts when updates go stale, which consumes operations capacity needed to refresh exceptions. Add a control measuring stale-view contacts and queue delay.",
+      "Revise the requirement under the constraint: change the customer promise to ‘proactive notice within 30 minutes of a confirmed exception where carrier data supports it’, add a visible last-updated time and manual escalation path, assign a consent-control owner, and record the carrier data-contract upgrade as an open decision."
+    ],
+    "result": "The revised connected trace links need, outcome, service commitment, capability, and controls with owners and measures. The promise no longer exceeds what the architecture can sustain, and the feedback effect and orphan control are visible for monitoring."
+  },
+  "exercise": {
+    "guided": [
+      "Complete a five-column trace for a supplied requirement in the selected case: stakeholder need, business outcome, service requirement, technical capability, and control, with owner and measure in each column.",
+      "Underline one hidden non-functional need and one control that lacks an owner or measure."
+    ],
+    "variation": [
+      "Change the freshness or budget constraint and propagate the effects in both directions through the trace.",
+      "Record which promise, control, test, and open decision must change, and who owns the decision."
+    ],
+    "transfer": [
+      "Produce a connected requirements register for the selected case with owners, measures, controls, feedback effects, assumptions, and open decisions.",
+      "Run one forward trace and one backward trace, and record any orphan or conflicting requirement.",
+      "Add an evidence request that would confirm whether the technical capability can sustain the service commitment under realistic failure conditions."
+    ]
+  },
+  "misconception": {
+    "claim": "Technical requirements only implement business requirements in one direction, so once the business promise is written the technical team simply builds it.",
+    "selfCheck": "Trace backward from architecture, data contracts, and controls to the promise, and forward from need to control. Ask whether the capability can sustain the promise, which controls lack owners, what feedback implementing the requirement creates, and what constraint would force the promise to change."
+  },
+  "failureModes": [
+    {
+      "mode": "Orphan requirements",
+      "signal": "A control, report, interface, or component appears in the architecture or backlog with no traced outcome, owner, or measure.",
+      "response": "Trace it backward to a need or control objective; assign an owner and measure, or remove it if no rationale remains."
+    },
+    {
+      "mode": "Hidden non-functional needs",
+      "signal": "Freshness, availability, privacy, retention, accessibility, or load expectations are absent from requirements and discovered only during testing or an incident.",
+      "response": "Add explicit non-functional requirements with measurable targets, owners, and acceptance tests, and check them against the commitment."
+    },
+    {
+      "mode": "Metric gaming or feedback neglect",
+      "signal": "A requirement improves a local adoption or output metric while support contacts, rework, stale-data errors, or workarounds rise.",
+      "response": "Identify the feedback loop created by the requirement, add a beneficiary or leading measure, and revise the requirement or controls to reduce the harmful effect."
+    },
+    {
+      "mode": "Promising more than the architecture can sustain",
+      "signal": "The service commitment depends on data freshness, availability, or control performance that current feeds and controls cannot provide.",
+      "response": "Revise the promise or capability, add fallback and transparency controls, and record the constraint and decision owner before commitment."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "Outcome and requirements trace with value rationale, ownership, measures, feedback effects, and open decisions.",
+    "technical": "Trace extended to data contracts, interfaces, non-functional requirements, acceptance tests, and failure behaviour, with a backward trace from architecture to promise."
+  },
+  "lab": {
+    "type": "requirements-trace",
+    "title": "Two-Way Trace for Northstar’s Exception-Notice Promise",
+    "description": "Complete a connected requirement trace for Northstar’s proactive exception notice, detect feedback and orphan controls, propagate a carrier-feed constraint change, and decide whether the promise is supportable.",
+    "data": {
+      "scenario": "Northstar proposes proactive exception notices so customers hear about late deliveries before contacting support. The draft promise says customers will receive a notice within 10 minutes of a confirmed exception. Carrier data currently refreshes every 30 minutes for most shipments. A consent check exists in the architecture but has no named business owner or measure. Operations worries that customers who see stale tracking updates will contact support more often, consuming the same team capacity needed to investigate exceptions.",
+      "artifact": "A connected five-layer requirements trace with owners, measures, controls, feedback effects, revision record, and open decisions.",
+      "evidence": [
+        "Stakeholder need: customers need reliable information about late deliveries.",
+        "Business outcome: reduce avoidable status-check contacts and late-delivery surprises.",
+        "Service requirement draft: send a proactive notice within 10 minutes of a confirmed exception, with a named operations owner.",
+        "Current carrier feed refresh: every 30 minutes for most shipments.",
+        "Architecture currently lists a consent check before sharing exception details with third parties, but no owner or measure is assigned.",
+        "Support interviews suggest stale tracking views increase status-check contacts, which compete for the same operations capacity used to resolve exceptions.",
+        "The tracking dashboard reports page views and feature adoption, not update freshness or notice timeliness."
+      ],
+      "decisions": [
+        {
+          "id": "capabilityLayer",
+          "prompt": "In which trace layer does ‘shipment-state freshness within the promised window plus carrier data contract’ belong?",
+          "options": [
+            "Stakeholder need",
+            "Business outcome",
+            "Technical capability",
+            "Service requirement"
+          ],
+          "expected": "Technical capability",
+          "feedback": "A stakeholder need describes what the beneficiary requires, and an outcome describes the measurable change. A service requirement states the external commitment; freshness and data contracts describe what the system must be able to do.",
+          "explanation": "Freshness and a carrier data contract are capabilities the architecture must provide. The service requirement states the notice commitment that depends on them."
+        },
+        {
+          "id": "serviceRequirementChoice",
+          "prompt": "Which statement is the best service requirement for this option?",
+          "options": [
+            "Customers need reliable delivery information so they stop contacting support.",
+            "The shipment ingestion service must poll carrier feeds every 30 minutes.",
+            "Send customers a proactive notice of a confirmed delivery exception with a named operations owner, within a stated window supported by current carrier data.",
+            "Customer satisfaction with delivery communication will increase by ten percent."
+          ],
+          "expected": "Send customers a proactive notice of a confirmed delivery exception with a named operations owner, within a stated window supported by current carrier data.",
+          "feedback": "The first is a need, the second is a technical capability and may exceed what current feeds support, and the fourth is an outcome target. The service requirement states the operating commitment and ownership.",
+          "explanation": "A service requirement commits to how the service will operate for the customer, including the notice behavior, timing window, and owner."
+        },
+        {
+          "id": "feedbackEffect",
+          "prompt": "Which feedback effect is most important to record for the tracking and notice requirement?",
+          "options": [
+            "Customers receive a timestamp field in the shipment record",
+            "The privacy notice lists tracking data as a data category",
+            "The portal loads in a browser and displays a shipment page",
+            "Customers check tracking more often when a promise is published, and stale updates trigger status contacts that consume the operations capacity needed to refresh exceptions"
+          ],
+          "expected": "Customers check tracking more often when a promise is published, and stale updates trigger status contacts that consume the operations capacity needed to refresh exceptions",
+          "feedback": "Timestamps, privacy notices, and portal pages are implementation elements, not feedback effects. The feedback effect describes behaviour that loops back to affect system capacity.",
+          "explanation": "The promise changes customer behaviour, and stale updates create support work that competes with exception handling, forming a feedback loop that can worsen freshness."
+        },
+        {
+          "id": "constraintPropagation",
+          "prompt": "A carrier feed can refresh only every 30 minutes within the current budget. What is the best revision of the requirement?",
+          "options": [
+            "Keep the 10-minute promise unchanged and add more dashboard page-view reporting",
+            "Revise the customer promise and service requirement to a 30-minute exception-notice window where carrier data supports it, show the last-updated time, add a manual escalation control, and record the data-contract upgrade as an open decision",
+            "Remove the consent check so notices can be sent faster",
+            "Promise instant tracking for all shipments and let operations handle complaints"
+          ],
+          "expected": "Revise the customer promise and service requirement to a 30-minute exception-notice window where carrier data supports it, show the last-updated time, add a manual escalation control, and record the data-contract upgrade as an open decision",
+          "feedback": "Keeping or expanding an unsupportable promise ignores the constraint. Removing the consent check creates a privacy risk.",
+          "explanation": "When the technical constraint changes, the trace propagates outward: adjust the commitment, add transparency and fallback controls, update acceptance tests, and record the decision needed to improve capability."
+        },
+        {
+          "id": "orphanControl",
+          "prompt": "The consent check appears in the architecture but has no business owner or measure. How should the trace be corrected?",
+          "options": [
+            "Trace the consent control to the customer promise and privacy obligation, assign a named owner, and add a measure and test for consent verification before third-party sharing",
+            "Delete the consent check because it is not part of the tracking feature",
+            "Leave it as a technical detail and keep it out of the business trace",
+            "Replace the consent check with a dashboard page-view metric"
+          ],
+          "expected": "Trace the consent control to the customer promise and privacy obligation, assign a named owner, and add a measure and test for consent verification before third-party sharing",
+          "feedback": "Deleting the control removes a necessary safeguard, while hiding it from the trace keeps it orphaned. Page views do not measure consent compliance.",
+          "explanation": "A control with no owner or measure is an orphan requirement and a risk. Trace it to the relevant obligation, assign ownership, and define how verification is measured."
+        },
+        {
+          "id": "reverseTraceQuestion",
+          "prompt": "Which question represents a strong backward trace from the architecture to the promise?",
+          "options": [
+            "Which marketing channel will announce the tracking feature?",
+            "Can the shipment-state feed, consent control, and operations capacity sustain the notice window under normal and degraded conditions?",
+            "How many page views should the dashboard receive next quarter?",
+            "Which competitor offers a similar tracking portal?"
+          ],
+          "expected": "Can the shipment-state feed, consent control, and operations capacity sustain the notice window under normal and degraded conditions?",
+          "feedback": "Marketing, page views, and competitor comparison do not test whether the technical capability and controls can keep the service promise.",
+          "explanation": "The backward trace tests feasibility of the promise against data freshness, control performance, and operational capacity, including degraded conditions."
+        }
+      ],
+      "calculations": [
+        {
+          "id": "freshnessGap",
+          "label": "Difference between the draft 10-minute notice promise and the 30-minute carrier feed refresh, in minutes",
+          "answer": 20,
+          "tolerance": 0,
+          "unit": "minutes"
+        }
+      ],
+      "fields": [
+        {
+          "id": "traceChain",
+          "label": "Write a five-layer trace from stakeholder need to control for the exception-notice requirement, with an owner and measure where relevant",
+          "minLength": 120,
+          "minWords": 18
+        },
+        {
+          "id": "feedbackControl",
+          "label": "Describe one feedback effect of publishing the tracking promise and the leading measure or control that would detect it early",
+          "minLength": 100,
+          "minWords": 15
+        },
+        {
+          "id": "revisionRecord",
+          "label": "Record how the 30-minute feed constraint changes the promise, capability, control, and open decision, naming the owner",
+          "minLength": 100,
+          "minWords": 15
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 70,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-201-10-Q1",
+        "type": "ordering",
+        "cognitiveLevel": "recall",
+        "question": "Order the five layers of a connected requirements trace from the stakeholder need through to the control.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Technical capability"
+          },
+          {
+            "id": "b",
+            "text": "Stakeholder need"
+          },
+          {
+            "id": "c",
+            "text": "Control"
+          },
+          {
+            "id": "d",
+            "text": "Business outcome"
+          },
+          {
+            "id": "e",
+            "text": "Service requirement"
+          }
+        ],
+        "correctOrder": [
+          "b",
+          "d",
+          "e",
+          "a",
+          "c"
+        ],
+        "explanation": "The trace runs from stakeholder need to business outcome, then to the service requirement and the technical capability that supports it, and finally to the control that assures safety, privacy, or quality.",
+        "difficulty": "Easy",
+        "concept": "Requirement trace layers"
+      },
+      {
+        "id": "ST-201-10-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which statement is a business outcome rather than a technical capability?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The ingestion service stores a shipment-state timestamp every sixty seconds and exposes it to the customer portal"
+          },
+          {
+            "id": "b",
+            "text": "The portal calls a status endpoint and displays the latest exception flag"
+          },
+          {
+            "id": "c",
+            "text": "Customers receive fewer late-delivery surprises and make fewer avoidable status-check contacts"
+          },
+          {
+            "id": "d",
+            "text": "The carrier data contract includes an exception-reason code field"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "A business outcome describes the measurable change for the beneficiary or organisation. The other statements describe technical capabilities or data elements that may support it.",
+        "difficulty": "Easy",
+        "concept": "Outcome versus capability"
+      },
+      {
+        "id": "ST-201-10-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "An Aster trace reads: patients need follow-up after discharge → reduce missed follow-ups → one named coordinator owns the next step → [missing layer] → escalation within 24 hours if no contact is recorded. Which entry best fills the missing layer?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Patients want to feel cared for and supported after leaving hospital, and they value clear communication from clinical teams"
+          },
+          {
+            "id": "b",
+            "text": "A shared task list updates follow-up status from clinic and community records within an agreed freshness window"
+          },
+          {
+            "id": "c",
+            "text": "Missed follow-ups should fall by twenty percent this year"
+          },
+          {
+            "id": "d",
+            "text": "A poster reminds patients to call the clinic"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "The missing layer sits between the service ownership requirement and the escalation control, so it needs a technical capability that makes follow-up status visible and current. The other options are a need, an outcome, and an informal reminder.",
+        "difficulty": "Medium",
+        "concept": "Completing a requirements trace"
+      },
+      {
+        "id": "ST-201-10-Q4",
+        "type": "multi-select",
+        "cognitiveLevel": "application",
+        "question": "Northstar publishes a proactive exception-notice promise on its tracking portal. Which TWO are feedback effects created by implementing the requirement?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Shipment records contain a timestamp field for the latest scan"
+          },
+          {
+            "id": "b",
+            "text": "Customers contact support when published updates go stale, adding work to the team that refreshes exception data"
+          },
+          {
+            "id": "c",
+            "text": "The privacy notice lists tracking data as a category"
+          },
+          {
+            "id": "d",
+            "text": "Agents spend more time answering status checks, reducing capacity for preventive exception handling"
+          },
+          {
+            "id": "e",
+            "text": "The portal renders a shipment page in a web browser"
+          }
+        ],
+        "correctOptionIds": [
+          "b",
+          "d"
+        ],
+        "explanation": "A feedback effect changes behaviour in a way that loops back to affect system capacity or outcomes. Stale updates triggering support contacts and status checks drawing capacity away from exception handling are feedback effects. The other options are implementation facts or data elements.",
+        "difficulty": "Medium",
+        "concept": "Feedback effects of requirements"
+      },
+      {
+        "id": "ST-201-10-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Meridian’s business sponsor promises a two-hour response for every business-customer request, but a technical review shows that policy-version checks and fraud screening can take longer during peak periods. Which response best propagates this constraint through the trace?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Keep the two-hour promise and remove fraud screening during peak periods so the team can meet the response target without adding more staff or controls"
+          },
+          {
+            "id": "b",
+            "text": "Remove the response-time requirement from the service register so there is no conflict"
+          },
+          {
+            "id": "c",
+            "text": "Promise two-hour responses only to customers who complain"
+          },
+          {
+            "id": "d",
+            "text": "Separate acknowledgement from full response, define exception conditions and an escalation owner, and record the capability gap and decision"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "The service promise must reflect what the controls and capacity can sustain. Separating acknowledgement from resolution, defining exception conditions, and recording the capability gap preserves transparency and control. Removing fraud screening or hiding the conflict creates harm.",
+        "difficulty": "Medium",
+        "concept": "Propagating constraint changes"
+      },
+      {
+        "id": "ST-201-10-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Northstar’s product team wants a 10-minute exception notice, while operations can sustain a 30-minute notice with current carrier feeds and consent checks. The carrier contract cannot be changed until next year. Which resolution is strongest?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Set a 30-minute promise with visible last-updated time and manual escalation, and record the 10-minute target as a funded future capability with review date"
+          },
+          {
+            "id": "b",
+            "text": "Promise 10 minutes now and instruct support to apologise when notices are late"
+          },
+          {
+            "id": "c",
+            "text": "Drop proactive notices entirely because the ideal target cannot be met immediately"
+          },
+          {
+            "id": "d",
+            "text": "Change the carrier feed frequency in the requirements without confirming feasibility, budget, or the carrier contract, and let delivery teams resolve it later"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "This resolves the conflict honestly: the published promise matches current capability, controls make stale data visible, and the higher target remains an explicit decision with evidence and ownership rather than an unsupported promise.",
+        "difficulty": "Hard",
+        "concept": "Business and technical conflict resolution"
+      },
+      {
+        "id": "ST-201-10-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "A Meridian requirements register lists a data-retention rule for customer documents, an automated policy-version check, and a manager dashboard, but the trace attaches none of them to an outcome, control objective, owner, or measure. Which failure does this illustrate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Good requirements practice, because technical and business layers should stay separate and each element can have its own owner later"
+          },
+          {
+            "id": "b",
+            "text": "Orphan and hidden requirements: implementation elements exist without traced rationale, ownership, or measure"
+          },
+          {
+            "id": "c",
+            "text": "Over-tracing, because every technical element does not need an owner"
+          },
+          {
+            "id": "d",
+            "text": "A feedback effect, because dashboards always change customer behaviour"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "Elements with no trace to an outcome or control objective, no owner, and no measure are orphan requirements and may hide non-functional obligations. Separating layers does not remove the need for traceability.",
+        "difficulty": "Medium",
+        "concept": "Orphan and hidden requirements"
+      },
+      {
+        "id": "ST-201-10-Q8",
+        "type": "multiple-choice",
+        "cognitiveLevel": "artifact",
+        "question": "A requirements trace diagram shows: business goal → technical feature → release date. It has no links from technical components or controls back to the service promise, owners, or measures. What is the main defect?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The diagram needs more features listed in the technical column"
+          },
+          {
+            "id": "b",
+            "text": "The diagram uses causal arrows, which are not allowed in requirements trace diagrams because they confuse scope and ownership"
+          },
+          {
+            "id": "c",
+            "text": "The release date should appear in every column"
+          },
+          {
+            "id": "d",
+            "text": "It is one-way-only: it cannot show whether architecture and controls support the promise or which requirements are orphaned"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "A one-way trace from goal to feature hides feasibility, orphan requirements, and feedback. Two-way tracing is needed to test whether the capability and controls can sustain the promise.",
+        "difficulty": "Medium",
+        "concept": "One-way trace critique"
+      },
+      {
+        "id": "ST-201-10-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "A Meridian dashboard reports ‘portal adoption’ and ‘cases viewed per agent’ for a new promise of consistent delay explanations. Which judgment best evaluates whether the promise is supported by controls and measures?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Not yet well supported: the measures track activity rather than consistency, and no freshness, approval, or escalation control is visible"
+          },
+          {
+            "id": "b",
+            "text": "The promise is fully supported because agents are viewing more cases in the portal and adoption is rising steadily across all teams and regions"
+          },
+          {
+            "id": "c",
+            "text": "The promise is supported because adoption is a leading indicator of customer trust"
+          },
+          {
+            "id": "d",
+            "text": "No measures are needed because consistency is a policy matter handled outside the system"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Activity measures do not demonstrate whether explanations are consistent or accurate. A credible trace would add measures and controls for explanation freshness, approval, and escalation, aligned to the actual promise.",
+        "difficulty": "Hard",
+        "concept": "Promise support and measures"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S3",
+      "title": "Peter Checkland, Systems Thinking, Systems Practice (Wiley, 1981; 1999 edition with soft systems methodology)"
+    },
+    {
+      "id": "S17",
+      "title": "Eric L. Trist and Kenneth W. Bamforth, “Some Social and Psychological Consequences of the Longwall Method of Coal-Getting,” Human Relations 4(1) (1951)"
+    },
+    {
+      "id": "S22",
+      "title": "Klaus Pohl, Requirements Engineering: Fundamentals, Principles, and Techniques (Springer, 2010)"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ]
+}

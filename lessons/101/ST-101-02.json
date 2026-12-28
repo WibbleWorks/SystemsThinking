@@ -1,0 +1,484 @@
+{
+  "id": "ST-101-02",
+  "number": 2,
+  "level": "101",
+  "title": "Elements, Interconnections, and Purposes",
+  "subtitle": "See what a system is made of, how its parts relate, and what its behaviour reveals it is really optimizing for",
+  "estimatedMinutes": 35,
+  "difficulty": "Foundational",
+  "prerequisites": [
+    "ST-101-01"
+  ],
+  "outcomes": [
+    "Identify at least three elements, two interconnections, and one stated purpose in a case.",
+    "Contrast stated purpose with purpose inferred from resource allocation and behaviour.",
+    "Explain how one change to an interconnection could alter outcomes without replacing an element."
+  ],
+  "concepts": [
+    "elements",
+    "interconnections",
+    "stated versus operative purpose",
+    "purpose conflict",
+    "interconnection leverage"
+  ],
+  "openingExample": "At Aster, every clinic is busy, yet a patient misses follow-up after being passed between teams. Adding another referral form may not help if handoff ownership and the incentive to maximise clinic utilisation remain unchanged. The same people, clinics, and databases are still present; the relationships between them keep reproducing the gap.",
+  "businessLens": "Elements include patients, clinics, and coordinators; interconnections include referrals, funding, and handoffs. The stated purpose is continuity, while observed measures may reward local throughput. Leaders need to ask which purpose the budget, metrics, and exception handling actually reward, and whether that operative purpose conflicts with the stated one.",
+  "technicalLens": "Applications, queues, and databases are elements only. Message contracts, identity, ownership, and escalation paths are interconnections. Their arrangement can defeat the intended care-coordination purpose, so an architecture review should inspect who owns a handoff, what triggers escalation, and which interface makes the next step visible.",
+  "content": [
+    {
+      "heading": "What systems are made of",
+      "body": "<p>A system is more than a list of parts. It is a set of elements connected by interconnections and organized around a purpose. In the Aster case, the <strong>elements</strong> include patients, carers, clinicians, coordinators, clinics, community services, referral forms, and the shared care-plan database. The <strong>interconnections</strong> include referral handoffs, task ownership, funding formulas, utilisation incentives, and escalation paths. The <strong>stated purpose</strong> is continuity of care across services.</p><ul><li><strong>Elements</strong> are the visible components: people, roles, teams, documents, applications, queues, and databases.</li><li><strong>Interconnections</strong> are the relationships, rules, contracts, incentives, and information flows that link elements and shape how they behave together.</li><li><strong>Purpose</strong> is the aim the system actually pursues through its structure and behaviour, which may differ from the aim written in a mission statement.</li></ul><p>Elements are usually the easiest part to notice and the easiest to change. That is exactly why teams reach for them first, even when the interconnections and purpose are doing more to reproduce the outcome.</p>"
+    },
+    {
+      "heading": "Stated purpose and operative purpose",
+      "body": "<p>An organization's mission statement gives its <strong>stated purpose</strong>. Its <strong>operative purpose</strong> is inferred from what it funds, measures, rewards, escalates, and tolerates in everyday decisions. At Aster, the mission says continuity of care, while clinic dashboards rank local utilisation and local task closure. Those measures pull attention toward finishing local work, even when a patient's follow-up depends on another team.</p><p><strong>Purpose-washing</strong> occurs when a flattering statement of purpose is accepted as the system's real aim without checking budgets, metrics, exceptions, and behaviour. Value conflicts can also be hidden when a canvas lists several goals without saying which one wins under pressure. A deliberately harmful operative purpose is not neutral simply because it is written in policy; it should be named and assessed.</p><p>The evidence for an operative purpose is practical: which work gets funded, which metrics are reviewed, which exceptions are tolerated, and what people do when two goals collide. These observed choices often reveal the purpose more reliably than a mission statement.</p>"
+    },
+    {
+      "heading": "Why interconnection changes can shift outcomes",
+      "body": "<p>Keeping the same elements and changing one interconnection can alter behaviour substantially. In the Aster worked example, the clinics, coordinators, and care-plan database stay the same, but a named coordinator gains end-to-end ownership of follow-up and handoff acceptance becomes visible on the shared care plan. Accountability and feedback change without replacing a single element.</p><p>This matters because optimising one element can harm the whole. Adding another referral form or more clinic staff may increase local capacity while leaving the handoff rule and utilisation incentive untouched, so patients still fall between teams. In technical terms, changing a message contract, an ownership rule, or an escalation path can do more than swapping an application.</p><p>Interconnection leverage is not a guarantee. A change to one relationship can create new bottlenecks or shift work elsewhere, so the canvas should record the predicted effect and the evidence that would show whether it occurred.</p>"
+    },
+    {
+      "heading": "Building an elements–interconnections–purposes canvas",
+      "body": "<p>Use a structured canvas so that the visible parts do not crowd out the relationships and purpose:</p><ol><li>List at least five elements across people, processes, information, and technology.</li><li>Name at least two interconnections and describe the direction of influence between them.</li><li>Write the stated purpose, then infer the operative purpose from resource allocation, metrics, exceptions, and everyday decisions.</li><li>Record at least one purpose conflict and one interconnection change that could alter outcomes while keeping the elements.</li></ol><p>For your selected case pack, test the canvas against the other two packs: a canvas that could describe any organization without change is probably too generic. A strong canvas names specific handoffs, incentives, and decision rights, and it marks which claims are evidence-backed and which remain uncertain.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "At Aster, every clinic closes its own follow-up tasks, clinic dashboards reward local utilisation, and a patient misses follow-up after being passed between teams.",
+    "steps": [
+      "List the elements: patient, clinic A, clinic B, community service, coordinator, referral form, and shared care-plan database.",
+      "Name the interconnections: the referral handoff rule, task ownership, clinic utilisation incentives, and the escalation path when a referral is not accepted.",
+      "Infer the operative purpose from behaviour: closing local tasks quickly and filling local clinic slots currently outranks end-to-end continuity.",
+      "Change one interconnection: assign a named coordinator end-to-end ownership of the follow-up and make handoff acceptance visible on the shared care plan, leaving every element in place.",
+      "Predict the outcome: accountability for the patient's next step becomes explicit, so a missed follow-up is more likely to be seen and escalated before the patient drops out."
+    ],
+    "result": "The elements are unchanged, but accountability and feedback shift. That is why element replacement is not the only, or always the best, form of leverage."
+  },
+  "exercise": {
+    "guided": [
+      "Label elements, interconnections, and purposes in a supplied Aster fragment, citing the evidence for each label."
+    ],
+    "variation": [
+      "Rewrite the inferred purpose from the clinic metrics and propose one interconnection change that could alter behaviour."
+    ],
+    "transfer": [
+      "Create an elements–interconnections–purposes canvas for your selected case pack, including at least three elements, two interconnections, and one stated purpose conflict."
+    ]
+  },
+  "misconception": {
+    "claim": "Purpose is whatever appears in the mission statement, so a system with a clear mission has a clear purpose.",
+    "selfCheck": "Check budget, metrics, exceptions, and everyday decisions; behaviour may reveal a different operative purpose. If resources and rewards point away from the mission, record the conflict rather than repeating the mission statement."
+  },
+  "failureModes": [
+    {
+      "mode": "Purpose-washing",
+      "signal": "The canvas repeats the mission statement as the purpose while ignoring metrics, resource allocation, and behaviour that point elsewhere.",
+      "response": "Infer the operative purpose from budgets, dashboards, exceptions, and decisions, then record the gap between stated and observed purpose."
+    },
+    {
+      "mode": "Optimising one element while harming the whole",
+      "signal": "The intervention adds staff, forms, or software to one component without checking how handoffs and incentives change elsewhere.",
+      "response": "Trace the effect across interconnections and measure whole-system outcomes such as end-to-end follow-up completion, not only local throughput."
+    },
+    {
+      "mode": "Hiding value conflicts",
+      "signal": "The canvas lists several goals as if they always align and never states which one wins when resources are tight.",
+      "response": "Name the conflict explicitly, identify who bears the cost, and describe how trade-offs are currently decided."
+    },
+    {
+      "mode": "Treating a harmful operative purpose as neutral",
+      "signal": "A policy or incentive that systematically disadvantages a group is described as just another goal.",
+      "response": "Identify affected parties, assess the harm, and treat the purpose as a design choice that needs challenge and governance."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "A purpose and incentive canvas with resource-allocation evidence, comparing stated purpose with operative purpose and naming one purpose conflict.",
+    "technical": "An element-and-interface inventory annotated with actual decision ownership, handoff contracts, and escalation paths."
+  },
+  "lab": {
+    "type": "elements-purposes",
+    "title": "Aster Elements, Interconnections, and Purposes Canvas",
+    "description": "Sort the Aster fragment into elements, interconnections, and purposes, contrast the stated mission with the purpose revealed by metrics, and choose an interconnection change that keeps the elements intact.",
+    "data": {
+      "scenario": "Aster Health's mission says every patient should receive continuous follow-up across clinics and community services. In practice, every clinic is busy, patients are passed between teams, and each clinic closes its own task while a shared care-plan database holds the current plan. Clinic dashboards rank teams by local utilisation and local task closure, and managers review those rankings weekly. Adding another referral form did not reduce missed follow-ups.",
+      "artifact": "An elements–interconnections–purposes canvas with a stated-versus-inferred purpose contrast and one interconnection change.",
+      "evidence": [
+        "Stated purpose: ensure every patient receives continuous follow-up across clinics and community services.",
+        "Observed metrics: clinics are ranked weekly on local utilisation and local task closure.",
+        "Elements: patients, carers, clinicians, coordinators, clinics, community services, referral forms, and the shared care-plan database.",
+        "Interconnections: referral handoffs, task ownership, funding formulas that reward clinic utilisation, and escalation paths.",
+        "Behaviour: each clinic closes its own task, and no named role owns the whole follow-up after a handoff.",
+        "Intervention tried: adding another referral form left missed follow-ups unchanged."
+      ],
+      "decisions": [
+        {
+          "id": "classify-element",
+          "prompt": "Which item in the Aster fragment is an element rather than an interconnection?",
+          "options": [
+            "The shared care-plan database that stores current plans.",
+            "The handoff rule that assigns follow-up ownership across teams.",
+            "The funding formula that rewards clinic utilisation.",
+            "The escalation path used when a referral is not accepted."
+          ],
+          "expected": "The shared care-plan database that stores current plans.",
+          "feedback": "Handoff rules, funding formulas, and escalation paths are interconnections because they link and govern how elements work together. The database is a component of the system.",
+          "explanation": "Elements are the visible components, and the shared care-plan database is one of them. The other options describe relationships or rules that shape behaviour across components."
+        },
+        {
+          "id": "inferred-purpose",
+          "prompt": "Which statement best describes the operative purpose revealed by the clinic dashboards and task-closure behaviour?",
+          "options": [
+            "Ensure every patient receives continuous follow-up across clinics and community services.",
+            "Maximise each clinic's local utilisation and close local tasks quickly.",
+            "Replace clinic coordinators with a single central booking team.",
+            "Share every patient's full care record with every partner organisation."
+          ],
+          "expected": "Maximise each clinic's local utilisation and close local tasks quickly.",
+          "feedback": "The first option is the stated mission. The other two describe possible structural changes rather than the purpose currently rewarded by the metrics and behaviour.",
+          "explanation": "Weekly rankings on local utilisation and task closure reward clinics for finishing their own work. That operative purpose pulls against end-to-end continuity even though the mission says otherwise."
+        },
+        {
+          "id": "interconnection-change",
+          "prompt": "Which change alters an interconnection so outcomes can change without replacing an element?",
+          "options": [
+            "Rename the referral form so staff can locate it more quickly.",
+            "Add another clinic to the network while keeping current handoff rules.",
+            "Assign a named coordinator end-to-end ownership of follow-up and show handoff acceptance on the shared care plan.",
+            "Ask patients to re-enter their details each time they move between teams."
+          ],
+          "expected": "Assign a named coordinator end-to-end ownership of follow-up and show handoff acceptance on the shared care plan.",
+          "feedback": "Renaming a form or adding a clinic changes or expands elements. Asking patients to repeat work shifts burden without changing ownership or accountability.",
+          "explanation": "Assigning end-to-end ownership and making handoff acceptance visible changes the relationship between existing teams and the shared care plan. The elements stay in place while accountability and feedback change."
+        },
+        {
+          "id": "purpose-conflict",
+          "prompt": "Which evidence most clearly reveals a conflict between Aster's stated purpose and its operative purpose?",
+          "options": [
+            "The mission statement says the network exists to ensure continuity of care for every patient.",
+            "Clinic dashboards rank teams on local utilisation and task closure, and managers review those rankings weekly.",
+            "The shared care plan lists the patient's next appointment date.",
+            "Coordinators use email and spreadsheets to track referrals."
+          ],
+          "expected": "Clinic dashboards rank teams on local utilisation and task closure, and managers review those rankings weekly.",
+          "feedback": "A mission statement alone states an aspiration, and a care-plan field or tracking tool describes an element. The rankings show which behaviour the organization actually rewards.",
+          "explanation": "The weekly rankings allocate attention and status to local utilisation and task closure, revealing an operative purpose that competes with cross-team continuity."
+        }
+      ],
+      "fields": [
+        {
+          "id": "elements-interconnections",
+          "label": "List at least three elements, two interconnections, and the stated purpose for the Aster fragment.",
+          "minLength": 90,
+          "minWords": 14
+        },
+        {
+          "id": "inferred-purpose-field",
+          "label": "State the inferred operative purpose and cite at least two observed metrics or behaviours that support it.",
+          "minLength": 70,
+          "minWords": 10
+        },
+        {
+          "id": "interconnection-change-field",
+          "label": "Describe one interconnection change and predict the outcome it could alter without replacing an element.",
+          "minLength": 70,
+          "minWords": 10
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 60,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-101-02-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which pair correctly defines an element and an interconnection in a system?",
+        "options": [
+          {
+            "id": "a",
+            "text": "An element is a relationship or rule between parts; an interconnection is a part such as a person, clinic, database, or referral form."
+          },
+          {
+            "id": "b",
+            "text": "An element is a long-term goal; an interconnection is a metric used to track progress."
+          },
+          {
+            "id": "c",
+            "text": "An element is a component such as a person or database; an interconnection is a relationship or rule linking components."
+          },
+          {
+            "id": "d",
+            "text": "An element is a repeating pattern; an interconnection is a single event that triggers it."
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "Elements are the components of a system, while interconnections are the relationships, rules, and flows that link them. Option A reverses the definitions, and B and D confuse system structure with goals, metrics, patterns, or events.",
+        "difficulty": "foundational",
+        "concept": "elements and interconnections"
+      },
+      {
+        "id": "ST-101-02-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which statement best distinguishes a stated purpose from an inferred operative purpose?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A stated purpose is the official mission; an operative purpose is inferred from actual resource allocation and behaviour."
+          },
+          {
+            "id": "b",
+            "text": "A stated purpose is always false; an operative purpose is the only purpose that can be observed."
+          },
+          {
+            "id": "c",
+            "text": "A stated purpose is written by technical staff; an operative purpose is written by business staff."
+          },
+          {
+            "id": "d",
+            "text": "A stated purpose is measurable through official metrics; an operative purpose is a belief that cannot be observed in behaviour or budgets."
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Stated purpose is the official aim, while operative purpose is inferred from what the system actually funds, measures, rewards, and does. Option B is too absolute, and C and D misdescribe where purpose comes from.",
+        "difficulty": "foundational",
+        "concept": "stated versus operative purpose"
+      },
+      {
+        "id": "ST-101-02-Q3",
+        "type": "multi-select",
+        "cognitiveLevel": "application",
+        "question": "Which two items in the Aster fragment are elements rather than interconnections?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Patients and carers who move between clinics and community services."
+          },
+          {
+            "id": "b",
+            "text": "The shared care-plan database that stores current plans."
+          },
+          {
+            "id": "c",
+            "text": "The handoff rule that assigns follow-up ownership across teams."
+          },
+          {
+            "id": "d",
+            "text": "The funding formula that rewards clinic utilisation."
+          },
+          {
+            "id": "e",
+            "text": "The escalation path used when a referral is not accepted."
+          }
+        ],
+        "correctOptionIds": [
+          "a",
+          "b"
+        ],
+        "explanation": "Patients, carers, and the shared care-plan database are components of the system. The handoff rule, funding formula, and escalation path are interconnections because they link and govern how components work together.",
+        "difficulty": "developing",
+        "concept": "classifying case components"
+      },
+      {
+        "id": "ST-101-02-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "At Aster, clinics still close their own tasks and handoffs have no named owner. Which change is an interconnection change that could alter outcomes without replacing an element?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Replace the care-plan database with a different product and migrate all care plans before changing any handoff rules or incentives."
+          },
+          {
+            "id": "b",
+            "text": "Hire additional clinic managers to supervise existing teams."
+          },
+          {
+            "id": "c",
+            "text": "Rename the referral form and simplify its layout."
+          },
+          {
+            "id": "d",
+            "text": "Assign a named coordinator end-to-end ownership of follow-up and show handoff acceptance on the shared care plan."
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "Option D changes who owns the handoff and how acceptance becomes visible, which alters relationships between existing elements. Options A, B, and C replace, add, or rename elements without changing the handoff rule or accountability.",
+        "difficulty": "developing",
+        "concept": "selecting an interconnection change"
+      },
+      {
+        "id": "ST-101-02-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Aster's stated mission is continuity of care, but clinics are ranked and funded on local utilisation and local task closure. What purpose is most clearly inferred from these arrangements?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Reduce the total number of clinics in the network."
+          },
+          {
+            "id": "b",
+            "text": "Maximise each clinic's local utilisation and close local tasks quickly."
+          },
+          {
+            "id": "c",
+            "text": "Eliminate all sharing of patient information between organisations to reduce coordination work."
+          },
+          {
+            "id": "d",
+            "text": "Move every coordinator into a single central office."
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "Ranking and funding clinics on local utilisation and task closure rewards local throughput, even though the mission promises continuity. The other options describe changes or outcomes not supported by the metrics.",
+        "difficulty": "developing",
+        "concept": "inferring purpose from metrics"
+      },
+      {
+        "id": "ST-101-02-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "A team can add more referral forms or change handoff ownership. Which comparison best explains why interconnection leverage may matter more than adding an element?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Changing ownership alters coordination and accountability, while adding a form leaves handoff rules and incentives intact."
+          },
+          {
+            "id": "b",
+            "text": "Adding an element is always more powerful because more components automatically increase system capacity and improve coordination."
+          },
+          {
+            "id": "c",
+            "text": "Interconnections never change unless elements are replaced first."
+          },
+          {
+            "id": "d",
+            "text": "Referral forms are mental models, so they cannot affect outcomes."
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Option A explains why the location of the change matters: ownership changes coordination and accountability, while another form leaves the producing relationships intact. B, C, and D are overgeneralised or incorrect claims about elements and interconnections.",
+        "difficulty": "advanced",
+        "concept": "element versus interconnection leverage"
+      },
+      {
+        "id": "ST-101-02-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "A report says Aster's purpose is patient continuity, yet its actions consistently reward clinic throughput and treat missed follow-ups as external noise. Which failure mode does this illustrate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Element swaps"
+          },
+          {
+            "id": "b",
+            "text": "Interconnection mapping"
+          },
+          {
+            "id": "c",
+            "text": "Stock accumulation"
+          },
+          {
+            "id": "d",
+            "text": "Purpose-washing"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "Purpose-washing accepts a flattering statement of purpose while ignoring the rewards and behaviour that reveal a different operative purpose. The report repeats continuity while the actual arrangements reward local throughput.",
+        "difficulty": "developing",
+        "concept": "purpose-washing"
+      },
+      {
+        "id": "ST-101-02-Q8",
+        "type": "multiple-choice",
+        "cognitiveLevel": "artifact",
+        "question": "A learner's Aster canvas lists 'purpose: continuity of care' and 'metrics: clinic utilisation and local task closure' but gives no explanation of how those two purposes conflict. What is the best critique?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The canvas is complete because it includes both a purpose and metrics, and no further explanation of their relationship is required for a systems canvas."
+          },
+          {
+            "id": "b",
+            "text": "The canvas should remove the metrics to avoid confusing the purpose."
+          },
+          {
+            "id": "c",
+            "text": "The canvas hides a purpose conflict: continuity and local-throughput rewards pull in different directions and shape handoff behaviour."
+          },
+          {
+            "id": "d",
+            "text": "The canvas is wrong because a system can have only one purpose at a time."
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "Listing both purpose statements is not enough when they pull in different directions. The canvas should name the conflict, explain its effect on handoffs, and state which purpose currently wins under pressure.",
+        "difficulty": "advanced",
+        "concept": "finding a missing purpose conflict"
+      },
+      {
+        "id": "ST-101-02-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "A learner writes: 'The network's purpose is continuity of care because the mission statement says so and patients deserve follow-up.' Which revision best justifies the purpose statement using observed behaviour?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The purpose is continuity because leadership mentions it in every staff meeting, mission statement, and internal communication across all clinic teams and partner organisations."
+          },
+          {
+            "id": "b",
+            "text": "The purpose is continuity across services, supported by referral completion data and handoff behaviour, while clinic incentives pull toward local throughput."
+          },
+          {
+            "id": "c",
+            "text": "The purpose is local clinic utilisation because every metric is equally important."
+          },
+          {
+            "id": "d",
+            "text": "The purpose cannot be assessed until every clinic has the same software."
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "Option B grounds the purpose claim in observed referral and handoff behaviour while acknowledging the competing incentive. Option A repeats stated intent, C overweights one metric, and D treats a tool as a precondition for purpose analysis.",
+        "difficulty": "advanced",
+        "concept": "justifying purpose with behaviour"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Donella H. Meadows, Thinking in Systems: A Primer (Chelsea Green, 2008)"
+    },
+    {
+      "id": "S3",
+      "title": "Peter Checkland, Systems Thinking, Systems Practice (Wiley, 1981; 1999 edition with soft systems methodology)"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ]
+}

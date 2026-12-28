@@ -1,0 +1,534 @@
+{
+  "id": "ST-201-09",
+  "number": 9,
+  "level": "201",
+  "title": "Rich Pictures and Systems Mapping Workshops",
+  "subtitle": "Surface stakeholders, concerns, flows, conflicts, and uncertainties without forcing premature agreement",
+  "estimatedMinutes": 40,
+  "difficulty": "Intermediate",
+  "prerequisites": [
+    "ST-201-08"
+  ],
+  "outcomes": [
+    "Create a rich picture showing stakeholders, concerns, flows, conflicts, and uncertainties.",
+    "Plan and facilitate a mapping workshop with balanced participation and an audit trail.",
+    "Separate observed agreements, unresolved disputes, and evidence requests."
+  ],
+  "concepts": [
+    "rich picture",
+    "soft systems inquiry",
+    "observation versus interpretation",
+    "workshop facilitation",
+    "dissent log",
+    "evidence request",
+    "text alternative",
+    "confidentiality"
+  ],
+  "openingExample": "In an Aster workshop, clinicians draw referral flow, patients draw missed appointments and communication gaps, and privacy staff draw consent boundaries around who may see what. Each drawing captures a real part of the service, but forcing one immediate agreed picture would erase important disagreement about ownership and trust. The rich picture is valuable because it makes those different concerns visible enough to question and investigate.",
+  "businessLens": "A rich picture workshop surfaces incentives, power differences, values, and lived experience that formal process maps often omit. For business learners, facilitation is a design choice: who speaks first, whose drawing becomes the base layer, and what gets recorded as agreement all affect whose reality is treated as the official map. A good process leaves dissent and unknowns visible, links concerns to decisions, and creates an audit trail of participation and follow-up.",
+  "technicalLens": "A socio-technical rich picture can show systems, data flows, human workarounds, ownership boundaries, and failure paths alongside each other. Technical learners should treat disputed interfaces as findings rather than noise to delete: a disagreement about who owns a consent check or how a record is updated often points directly to an architecture or control risk. The picture should also record where data is stale, incomplete, or manually copied.",
+  "content": [
+    {
+      "heading": "What a rich picture shows",
+      "body": "<p>A rich picture is an informal visual inquiry artifact from soft systems practice. It shows <strong>stakeholders</strong> and their roles, <strong>concerns</strong> and worries, <strong>flows</strong> of people, information, materials, or money, <strong>structures</strong> and boundaries, <strong>conflicts</strong>, and <strong>uncertainties</strong>. It is not a formal process map or causal model. Its job is to help a group see the situation from several perspectives and identify questions worth investigating.</p><p>Use symbols consistently and add a short legend. Distinguish direct observations from interpretations: “41% of follow-up appointments were not booked within seven days” is an observation from the scheduling record, while “patients miss follow-ups because they do not care” is an interpretation. Mark interpretations as such. Uncertainties can be drawn as clouds, question marks, or dotted boundaries, and conflicts as clashes or opposing arrows. A rich picture should be readable without explaining every mark orally, so add a text description or structured summary.</p>"
+    },
+    {
+      "heading": "Facilitate so disagreement stays visible",
+      "body": "<p>Workshops are shaped by power. Seniority, confidence, and familiarity with the room can determine whose account becomes the official map. Counter that with deliberate moves: share the purpose and boundaries in advance, use silent individual drafting before group synthesis, mix small groups so roles are not isolated, invite quieter participants to annotate first, and ask senior participants to speak last. Record who was invited, who attended, and how input was gathered.</p><p>Do not force consensus. Separate three outputs as the workshop proceeds: <strong>observed agreements</strong> that participants and evidence support, <strong>unresolved disputes</strong> where interpretations or interests differ, and <strong>evidence requests</strong> that would help resolve a dispute or fill a gap. A dissent log records each unresolved item neutrally, the positions held, why it matters, and who will follow up. If the group feels pressured to agree, say explicitly that the picture is allowed to contain conflicts.</p>"
+    },
+    {
+      "heading": "Handle information and accessibility responsibly",
+      "body": "<p>Workshop artifacts are shareable data. Use synthetic or properly authorised case details, avoid patient or customer identifiers, and replace examples with aggregate or role-based descriptions where possible. Agree before the workshop what will be captured, who can access the output, and how long drafts are kept. If someone shares a sensitive example, capture the design issue without the identifying detail.</p><p>Visual outputs must be accessible. Provide a text alternative that describes the main actors, concerns, flows, conflicts, uncertainties, and what is missing. Offer multiple ways to contribute, such as words, sticky notes, or spoken input, so the workshop does not reward only confident drawing or presentation. A beautiful picture that only its creator can interpret is not a shared inquiry artifact.</p>"
+    },
+    {
+      "heading": "Turn the picture into inquiry",
+      "body": "<p>A rich picture earns its place by generating better questions. After drafting, review it for missing stakeholders, ignored non-users, handoffs, workarounds, and contradictions between stated purpose and actual behaviour. Convert gaps into a short evidence-request list with an owner, a specific question, a source, and a due date. Keep the picture version-linked to the workshop record so later evidence can show what changed.</p><p>Use the rich picture before causal-loop diagrams, requirements traces, or option design. Its conflicts and uncertainties can seed candidate variables, contested links, service commitments, and risk scenarios. It is not proof of anything by itself: its value lies in what it makes visible, who was included in shaping it, and whether it leads to useful evidence and decisions.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Aster runs a 90-minute mapping workshop with clinicians, coordinators, two patient advisors, community partners, a privacy officer, and a clinic manager. Each participant drafts a small picture before the group combines contributions.",
+    "steps": [
+      "Collect individual drafts and group them into layers: care journey, communication flows, data and consent boundaries, and staff workarounds.",
+      "Mark observed agreements: all groups identify repeated searching for the latest care plan and unclear handoff points after discharge.",
+      "Mark unresolved disputes: clinicians and community partners disagree about who owns consent checks for shared follow-up planning; privacy staff say the policy is clear in principle but ambiguous in shared workflows.",
+      "Mark uncertainties: no one can say how often patients update their own contact details, and the scheduling extract has no reason codes for missed appointments.",
+      "Convert the gaps into evidence requests with owners: privacy officer to clarify consent ownership, scheduling lead to pull missed-appointment patterns, and community partner lead to test a shared confirmation step."
+    ],
+    "result": "The combined rich picture keeps the consent-ownership dispute visible as a labelled boundary rather than forcing agreement. It records two observed agreements, one unresolved dispute, two uncertainties, and three owned evidence requests, with a text summary and no identifying patient details."
+  },
+  "exercise": {
+    "guided": [
+      "Take the supplied partial Aster rich picture and add at least three stakeholders, two flows, two concerns, one conflict, and one uncertainty using a legend.",
+      "Write a text alternative for one region of the picture and label one statement as an observation and one as an interpretation."
+    ],
+    "variation": [
+      "Facilitate a conflicting pair who disagree about who owns a handoff. Use a turn-taking structure and record the dissent in neutral language without forcing agreement.",
+      "Separate the pair’s input into observed agreement, unresolved dispute, and one evidence request with an owner."
+    ],
+    "transfer": [
+      "Deliver a workshop agenda, stakeholder map, rich picture, dissent log, and evidence-request list for the selected case.",
+      "Include participation and confidentiality notes, a text alternative, and one question that would change how the problem is framed.",
+      "Ask a participant or reviewer whether any group’s concern is missing or softened, and record the response."
+    ]
+  },
+  "misconception": {
+    "claim": "A good workshop produces one beautiful, agreed picture that represents the group’s shared view.",
+    "selfCheck": "Check whether dissent, power differences, and unknowns remain visible and actionable after the workshop. Ask who did not contribute, which interpretations were recorded as facts, what remains disputed, and which evidence requests have owners and dates."
+  },
+  "failureModes": [
+    {
+      "mode": "Dominant voices capture the map",
+      "signal": "One or two senior or confident participants speak most of the time, their symbols dominate the final picture, and quieter participants’ concerns disappear in synthesis.",
+      "response": "Use silent drafting, small mixed groups, and structured turn-taking; invite quiet contributors to annotate first and record who was heard or not heard."
+    },
+    {
+      "mode": "Blame enters the artifact",
+      "signal": "The picture or dissent log names individuals or teams as the cause of failures rather than describing roles, incentives, and processes.",
+      "response": "Rewrite items around system conditions and observable patterns, remove personal blame, and focus on what could be redesigned or tested."
+    },
+    {
+      "mode": "False consensus",
+      "signal": "Disputes are smoothed into agreed-sounding language, dissent is absent, and the group leaves without evidence requests.",
+      "response": "Explicitly separate observed agreements, unresolved disputes, and evidence requests, and give dissent a visible place in the output with an owner for follow-up."
+    },
+    {
+      "mode": "Confidential or identifying data captured",
+      "signal": "Drafts contain real patient or customer identifiers, sensitive clinical details, or unapproved case information.",
+      "response": "Stop sharing the draft, remove or generalise identifying details, replace with authorised synthetic facts, and restate confidentiality and retention rules."
+    },
+    {
+      "mode": "Visual-only or inaccessible output",
+      "signal": "The picture is shared as an image with no text alternative, no legend, and no way for someone who cannot see it to interpret the conflicts and flows.",
+      "response": "Add a structured text description, legend, and accessible summary, and ensure contributions can be made without relying on drawing skill."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "Facilitation plan, participation record, rich picture summary, issue and dissent log, and owned evidence-request list.",
+    "technical": "Annotated rich picture with interface and data-flow inventory, text alternative, conflict markers, and links to supporting evidence."
+  },
+  "lab": {
+    "type": "rich-picture",
+    "title": "Aster Mapping Workshop: Picture, Dissent, and Evidence Requests",
+    "description": "Review an Aster workshop transcript and partial rich picture. Choose sound symbol and facilitation moves, classify observations, disputes, and interpretations, protect confidentiality, and produce a usable text alternative and evidence request.",
+    "data": {
+      "scenario": "Aster holds a 40-minute mapping segment about missed follow-ups after discharge. Participants include a clinic manager, two clinicians, a coordinator, a community partner, two patient advisors, and a privacy officer. In the segment, the facilitator spoke for 12 minutes, three senior staff spoke for 16 minutes in total, and the remaining eight participants spoke for 12 minutes in total. A draft picture has been shared containing a real patient name and diagnosis from a local clinic, no text alternative, and a note that consent ownership is ‘agreed by everyone’ even though community partners and privacy staff disagreed.",
+      "artifact": "A revised rich picture summary with legend, text alternatives, observed agreements, unresolved disputes, evidence requests, and confidentiality and accessibility notes.",
+      "evidence": [
+        "In a 40-minute segment, the facilitator spoke 12 minutes, three senior staff spoke 16 minutes, and eight other participants spoke 12 minutes total.",
+        "Coordinator transcript: ‘41% of follow-up appointments were not booked within seven days in the last quarter.’",
+        "Clinician transcript: ‘Patients miss follow-ups because they do not care about their health.’",
+        "Community partner transcript: ‘We are told to check consent before sharing a follow-up plan, but the clinic and community team both believe the other records the check.’",
+        "Privacy officer transcript: ‘The policy states a clear owner in principle, but shared workflows create a gap when two organisations touch the same plan.’",
+        "Draft picture contains the name and diagnosis of a real patient from a local clinic.",
+        "Draft picture has no legend, no text alternative, and labels consent ownership as ‘agreed by everyone’."
+      ],
+      "decisions": [
+        {
+          "id": "interpretationChoice",
+          "prompt": "Which transcript statement is an interpretation rather than an observation?",
+          "options": [
+            "‘41% of follow-up appointments were not booked within seven days in the last quarter.’",
+            "‘Patients miss follow-ups because they do not care about their health.’",
+            "‘The clinic and community team both believe the other records the consent check.’",
+            "‘The policy states a clear owner in principle, but shared workflows create a gap.’"
+          ],
+          "expected": "‘Patients miss follow-ups because they do not care about their health.’",
+          "feedback": "The percentage is a measured observation, and the statements about beliefs and policy describe reported conditions. The claim about patients’ motives is an explanation inferred without evidence.",
+          "explanation": "Attributing missed follow-ups to patients not caring is an interpretation about motive. It should be marked as an interpretation and tested rather than drawn as established fact."
+        },
+        {
+          "id": "conflictSymbol",
+          "prompt": "How should the consent-ownership disagreement be represented in the revised picture?",
+          "options": [
+            "Remove the consent boundary so the picture shows one clinic process without conflict",
+            "Draw the boundary with a conflict marker, name the two roles that disagree, and link it to an evidence request about who records consent",
+            "Label consent ownership as agreed because the policy states an owner in principle",
+            "Move the disagreement to private notes outside the artifact so the picture stays clean"
+          ],
+          "expected": "Draw the boundary with a conflict marker, name the two roles that disagree, and link it to an evidence request about who records consent",
+          "feedback": "Removing the conflict or declaring agreement erases a significant design risk. Moving it outside the artifact makes it easier to lose and harder to act on.",
+          "explanation": "The disagreement is substantive and touches privacy and patient safety, so it should remain visible as a marked conflict tied to a specific evidence request."
+        },
+        {
+          "id": "disputeClassification",
+          "prompt": "How should the disagreement between community partners and privacy staff about consent ownership be classified?",
+          "options": [
+            "Observed agreement, because everyone wants patients to receive follow-up care",
+            "An interpretation to be deleted from the map",
+            "An unresolved dispute with an evidence request to clarify ownership in shared workflows",
+            "A technical defect that the clinic manager can settle without consulting partners"
+          ],
+          "expected": "An unresolved dispute with an evidence request to clarify ownership in shared workflows",
+          "feedback": "Shared goals do not settle ownership, and deleting the dispute hides risk. A single manager cannot resolve a cross-organisational ownership question without the partners and privacy policy interpretation.",
+          "explanation": "The parties disagree about who records the consent check in shared workflows. It is an unresolved dispute that needs an owner, a question, and an evidence request."
+        },
+        {
+          "id": "facilitationMove",
+          "prompt": "The clinic manager arrives and says ‘We all know the problem is patients; let me draw the final map now.’ Which facilitation move best protects balanced participation?",
+          "options": [
+            "Let the manager draw first because seniority will speed up agreement",
+            "Use silent individual drafting and mixed small groups first, invite quieter participants to annotate before whole-group synthesis, and record unresolved points without seeking immediate consensus",
+            "Ask only the clinical staff to vote on the final picture",
+            "Cancel the workshop because the manager has already decided the answer"
+          ],
+          "expected": "Use silent individual drafting and mixed small groups first, invite quieter participants to annotate before whole-group synthesis, and record unresolved points without seeking immediate consensus",
+          "feedback": "Manager-first drawing and voting by one group would amplify dominance. Cancelling avoids the problem but produces no inquiry.",
+          "explanation": "Silent drafting and mixed groups reduce anchoring by the most senior voice, and recording unresolved points prevents false consensus."
+        },
+        {
+          "id": "confidentialityFix",
+          "prompt": "The draft picture contains a real patient’s name and diagnosis. What should the team do?",
+          "options": [
+            "Keep the name so participants remember the case is real",
+            "Replace the name with a role-based anonymous example, remove the identifying diagnosis detail, and record that only authorised synthetic or sanitised case facts may be used",
+            "Encrypt the image file and share the password in the workshop chat",
+            "Move the patient details into the evidence-request list"
+          ],
+          "expected": "Replace the name with a role-based anonymous example, remove the identifying diagnosis detail, and record that only authorised synthetic or sanitised case facts may be used",
+          "feedback": "Keeping or relocating identifying data still exposes it; encryption does not make unapproved collection acceptable. Use anonymous or synthetic details in the artifact.",
+          "explanation": "Workshop artifacts must not contain real personal or confidential data. Replace the identifying details with a role-based example and state the data-handling rule."
+        },
+        {
+          "id": "evidenceRequestQuality",
+          "prompt": "Which evidence request is most actionable?",
+          "options": [
+            "Someone should look into consent at some point",
+            "Privacy officer and community partner lead will clarify who records consent in shared follow-up workflows by reviewing the policy and three anonymised handoff examples, due in two weeks",
+            "Ask the clinic manager whether the current process feels fine",
+            "Add more consent forms to the picture without assigning an owner"
+          ],
+          "expected": "Privacy officer and community partner lead will clarify who records consent in shared follow-up workflows by reviewing the policy and three anonymised handoff examples, due in two weeks",
+          "feedback": "A vague wish or a single manager’s opinion will not resolve a cross-organisational ownership dispute. Forms without an owner do not produce evidence.",
+          "explanation": "An actionable evidence request names an owner, a specific question, a source or method, and a due date, which is what this option provides."
+        }
+      ],
+      "calculations": [
+        {
+          "id": "dominantTalkShare",
+          "label": "Share of the 40-minute segment spoken by the facilitator and three senior staff combined, in percent",
+          "answer": 70,
+          "tolerance": 0,
+          "unit": "%"
+        }
+      ],
+      "fields": [
+        {
+          "id": "pictureSummary",
+          "label": "Write a text-alternative summary of the revised Aster rich picture covering stakeholders, concerns, flows, one conflict, and one uncertainty",
+          "minLength": 110,
+          "minWords": 16
+        },
+        {
+          "id": "dissentEntry",
+          "label": "Record the consent-ownership dispute in neutral language with the positions, why it matters, and the evidence request that follows",
+          "minLength": 100,
+          "minWords": 15
+        },
+        {
+          "id": "workshopSafeguards",
+          "label": "Explain how facilitation, confidentiality, and accessibility will be handled so quieter voices, personal data, and visual-only content are protected",
+          "minLength": 90,
+          "minWords": 14
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 70,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-201-09-Q1",
+        "type": "multi-select",
+        "cognitiveLevel": "recall",
+        "question": "Which THREE elements belong in a rich picture of a service situation?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Stakeholders and their concerns or worries"
+          },
+          {
+            "id": "b",
+            "text": "Flows of people, information, materials, or money"
+          },
+          {
+            "id": "c",
+            "text": "Conflicts, tensions, and uncertainties shown explicitly"
+          },
+          {
+            "id": "d",
+            "text": "Only agreed facts with every dispute removed before sharing"
+          },
+          {
+            "id": "e",
+            "text": "Validated causal equations with measured link polarities"
+          }
+        ],
+        "correctOptionIds": [
+          "a",
+          "b",
+          "c"
+        ],
+        "explanation": "Rich pictures show stakeholders, concerns, flows, structures, conflicts, and uncertainties. They are not formal causal models, and removing disputes destroys a key purpose of the picture.",
+        "difficulty": "Easy",
+        "concept": "Rich-picture elements"
+      },
+      {
+        "id": "ST-201-09-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which statement is an observation rather than an interpretation in a workshop record?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Patients do not care about follow-up appointments because they feel well after discharge from the clinic"
+          },
+          {
+            "id": "b",
+            "text": "41% of follow-up appointments were not booked within seven days last quarter"
+          },
+          {
+            "id": "c",
+            "text": "The referral process is chaotic and poorly designed"
+          },
+          {
+            "id": "d",
+            "text": "Community partners are not committed to shared care"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "A measured percentage from a scheduling record is an observation. Statements about motives, generalised qualities, or commitment are interpretations that need evidence and may be contested.",
+        "difficulty": "Easy",
+        "concept": "Observation versus interpretation"
+      },
+      {
+        "id": "ST-201-09-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "An Aster rich picture contains only a clinic building, a patient stick figure, and one arrow labelled ‘referral’. Which improvement adds the most useful inquiry content?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Add more clinic buildings and departments to show the size of the network and how many sites and teams participate in referrals across the whole network"
+          },
+          {
+            "id": "b",
+            "text": "Replace the stick figure with a more detailed patient drawing"
+          },
+          {
+            "id": "c",
+            "text": "Remove the arrow and add a title"
+          },
+          {
+            "id": "d",
+            "text": "Add stakeholder concerns, handoff and information flows, a disputed consent boundary, and an uncertainty about missed appointments"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "A rich picture becomes useful when it shows multiple perspectives, flows, conflicts, and uncertainties. More buildings or drawing detail do not add inquiry value; removing the only flow reduces it.",
+        "difficulty": "Medium",
+        "concept": "Improving a sparse rich picture"
+      },
+      {
+        "id": "ST-201-09-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "In an Aster workshop, the senior clinic manager speaks first, proposes a complete map, and several community partners have not spoken. Which facilitation move is most inclusive?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Record the manager's map as the base layer and ask the other participants to approve it before the workshop closes and facilitation begins"
+          },
+          {
+            "id": "b",
+            "text": "Use silent drafting and mixed small groups first, invite quieter participants to annotate, and record unresolved points"
+          },
+          {
+            "id": "c",
+            "text": "Ask the manager to present again so everyone understands the official view"
+          },
+          {
+            "id": "d",
+            "text": "Call a vote between the manager’s map and one other drawing"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "Silent drafting, mixed groups, and quieter-first annotation reduce anchoring by seniority and create room for different perspectives. Approval of a senior map, repeated presentation, or a binary vote will tend to entrench dominance.",
+        "difficulty": "Medium",
+        "concept": "Inclusive facilitation"
+      },
+      {
+        "id": "ST-201-09-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Clinic staff and community partners both say they expected the other to record a consent check, and privacy staff say the policy does not clearly assign responsibility in shared workflows. How should this be recorded in the workshop outputs?",
+        "options": [
+          {
+            "id": "a",
+            "text": "As an observed agreement, because everyone agrees there is a gap in who checks consent across shared workflows"
+          },
+          {
+            "id": "b",
+            "text": "As a closed issue, because the policy mentions consent"
+          },
+          {
+            "id": "c",
+            "text": "As an unresolved dispute with neutral description, positions, why it matters, and an owned evidence request"
+          },
+          {
+            "id": "d",
+            "text": "As an interpretation that should be omitted from the map"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "The parties disagree about who records consent in shared workflows, and the policy does not settle practice. It belongs in the dissent log as an unresolved dispute with an evidence request, not as agreement or a closed issue.",
+        "difficulty": "Medium",
+        "concept": "Classifying unresolved disputes"
+      },
+      {
+        "id": "ST-201-09-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Facilitator A pushes a workshop to produce one clean agreed picture by merging objections into general wording. Facilitator B produces a messier picture that marks two disputes and lists three evidence requests. Which outcome is more useful for subsequent design work and why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A is more useful because an agreed picture reduces visible conflict, speeds decisions, and makes the team feel aligned"
+          },
+          {
+            "id": "b",
+            "text": "A is more useful because clean outputs are easier to present to executives"
+          },
+          {
+            "id": "c",
+            "text": "Both are equally useful because facilitation style does not affect the evidence"
+          },
+          {
+            "id": "d",
+            "text": "B is more useful because it preserves disputes and unknowns that point to design risks and testable evidence requests"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "Smoothing objections hides risks and creates false confidence. Keeping disputes and evidence requests visible gives later modelling, requirements, and design work specific questions to resolve.",
+        "difficulty": "Hard",
+        "concept": "Consensus versus dissent-preserving outcomes"
+      },
+      {
+        "id": "ST-201-09-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "A workshop produces a polished map in the manager’s handwriting. Three frontline coordinators’ concerns were mentioned verbally but do not appear, and the manager explains the map to leadership as ‘what the whole team agreed’. What failure has occurred?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The map has too many symbols and needs a simpler legend"
+          },
+          {
+            "id": "b",
+            "text": "Dominant-voice capture and false consensus have turned one perspective into the official record"
+          },
+          {
+            "id": "c",
+            "text": "The workshop should have used a formal causal-loop diagram instead"
+          },
+          {
+            "id": "d",
+            "text": "The evidence requests were too specific and should have been left open-ended so participants could decide later"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "One senior participant shaped the visible artifact and erased other contributions, while the output was presented as collective agreement. The core failure is dominance and false consensus, not symbol count or tool choice.",
+        "difficulty": "Medium",
+        "concept": "Dominant-voice capture"
+      },
+      {
+        "id": "ST-201-09-Q8",
+        "type": "multi-select",
+        "cognitiveLevel": "artifact",
+        "question": "Before sharing an Aster rich-picture package, which TWO problems require correction?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The shared picture image has no legend and no text alternative for participants who cannot see it"
+          },
+          {
+            "id": "b",
+            "text": "The draft includes an identified patient’s name, diagnosis, and clinic visit details from a real record"
+          },
+          {
+            "id": "c",
+            "text": "The package includes a dissent log that records an unresolved consent-ownership dispute"
+          },
+          {
+            "id": "d",
+            "text": "The package marks a consent boundary as disputed rather than agreed"
+          },
+          {
+            "id": "e",
+            "text": "Each evidence request has a named owner, a question, and a due date"
+          }
+        ],
+        "correctOptionIds": [
+          "a",
+          "b"
+        ],
+        "explanation": "Missing accessibility information and real identifying patient data are defects that must be fixed. Keeping a dissent log, marking a dispute, and assigning evidence requests are good practices, not problems.",
+        "difficulty": "Medium",
+        "concept": "Workshop artifact critique"
+      },
+      {
+        "id": "ST-201-09-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "A rich picture marks a missing follow-up confirmation step and lists the evidence request: ‘Coordinator to review 20 anonymised follow-up cases by next Tuesday to find where confirmation fails.’ Why is this map likely to generate useful inquiry?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because the picture is finished and can now replace further investigation, measurement, or stakeholder consultation before any design work begins"
+          },
+          {
+            "id": "b",
+            "text": "Because an owned evidence request with a specific question, source, and date turns an uncertainty into a testable next step"
+          },
+          {
+            "id": "c",
+            "text": "Because it avoids recording any conflicts or assumptions"
+          },
+          {
+            "id": "d",
+            "text": "Because the picture includes every possible stakeholder in the region"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "The value is in converting a visible gap into a bounded, owned investigation. A rich picture does not replace investigation, and completeness or conflict avoidance are not the goal.",
+        "difficulty": "Hard",
+        "concept": "Evidence-request quality"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S3",
+      "title": "Peter Checkland, Systems Thinking, Systems Practice (Wiley, 1981; 1999 edition with soft systems methodology)"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ]
+}

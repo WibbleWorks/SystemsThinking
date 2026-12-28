@@ -1,0 +1,548 @@
+{
+  "id": "ST-201-11",
+  "number": 11,
+  "level": "201",
+  "title": "Divergent Options Building",
+  "subtitle": "Generate genuinely different strategic options before evaluating, anchoring, or filtering them",
+  "estimatedMinutes": 40,
+  "difficulty": "Intermediate",
+  "prerequisites": [
+    "ST-201-10"
+  ],
+  "outcomes": [
+    "Generate at least four options that differ in causal mechanism, ownership, or boundary.",
+    "Include “do nothing for now” or “do something different” where relevant.",
+    "Record the assumptions that would make each option preferable."
+  ],
+  "concepts": [
+    "option divergence",
+    "option versus variant",
+    "causal mechanism",
+    "boundary choice",
+    "ownership choice",
+    "timing option",
+    "assumptions",
+    "reversibility"
+  ],
+  "openingExample": "Meridian’s first proposal is to add more reviewers to clear the manual-review backlog. Other possibilities include simplifying request types and policy rules, redesigning partner responsibilities, introducing a human-approved copilot, buying a case platform, or deferring action while measuring demand. These are not variations on staffing: they change different mechanisms, owners, boundaries, and commitments.",
+  "businessLens": "Divergence explores strategy, operating model, commercial relationships, timing, and risk allocation, not just product features. Business learners should generate options that would fail or succeed for different reasons, record the assumptions that make each preferable, and keep a no-new-investment or defer option visible. Premature feasibility screening and strawman alternatives make a later business case look stronger than the choice really was.",
+  "technicalLens": "Technical options may differ in centralisation, build–buy–partner boundaries, data flows, automation level, integration ownership, and reversibility. Swapping one vendor for another with the same architecture is a variant, not a strategic alternative. Technical learners can strengthen a longlist by naming the mechanism each option changes and the technical assumptions or constraints that would decide between them.",
+  "content": [
+    {
+      "heading": "Diverge before you evaluate",
+      "body": "<p>Option building is a separate phase from evaluation. Its purpose is to widen the space enough that the choice is real, not to rank or reject ideas early. The first plausible proposal creates an anchor, and teams often spend their energy refining variants of it. A <strong>variant</strong> changes a parameter, vendor, or implementation detail inside the same basic mechanism. A genuine <strong>option</strong> changes something that matters: the causal mechanism, the owner or boundary of the service, the commitment to customers, or the timing of investment.</p><p>Use variation lenses to generate deliberately different candidates. Vary <strong>boundary</strong> (one team, whole network, partner ecosystem), <strong>leverage or mechanism</strong> (capacity, rules, information flow, incentives, automation), <strong>ownership</strong> (internal, shared, partner-led), and <strong>timing</strong> (act now, pilot, stage, defer, stop). For each lens, ask what option would become attractive if that dimension were the main constraint. Include a baseline such as “do nothing for now” or “do something different” so the comparison is honest.</p>"
+    },
+    {
+      "heading": "Write options as mechanism statements",
+      "body": "<p>An option is easier to compare when it says how it is expected to work. Write a short mechanism statement: “By changing [mechanism, rule, ownership, or boundary], this option would [expected effect] for [beneficiary], because [plausible causal pathway].” For example: “Simplify standard request types and policy rules so fewer cases require manual review, reducing inflow to the review queue.” That is different from “buy a better case platform”, which names a purchase but not a mechanism.</p><p>Watch for false variety. Four platform vendors or three headcount levels are one option family with variants. If two candidates would change the same loop in the same way and differ only in supplier or user interface, merge them or differentiate them explicitly. If a longlist grows into dozens of overlapping rows, group by mechanism and keep the distinct alternatives visible rather than creating option overload.</p>"
+    },
+    {
+      "heading": "Record assumptions, affected parties, risk, and reversibility",
+      "body": "<p>Each option should carry the assumptions that would make it preferable and the conditions under which it would fail. “Add reviewers” may be preferable if demand is genuinely capacity-bound and the review process is necessary; it is not preferable if most cases are exceptions created by policy complexity. Record who is affected, what main risks exist, how reversible the commitment is, and what evidence would change confidence. This is not an evaluation score; it is the context that makes later evaluation meaningful.</p><p>Reversibility differs sharply across options. A pilot or measurement period may be easy to stop; buying a platform or signing a long partner agreement may create lock-in. Do not rank options by reversibility during divergence, but record it so the later decision can weigh flexibility alongside benefit. Also note whether an option shifts risk or cost to customers, partners, or staff.</p>"
+    },
+    {
+      "heading": "Guard the longlist against common distortions",
+      "body": "<p>A <strong>strawman</strong> is an option described in its weakest form so the preferred option looks better. A <strong>false choice</strong> offers two variants of the same mechanism as if they were the only possibilities. <strong>Premature feasibility filtering</strong> removes options before their assumptions and mechanisms are understood. Hiding the “do nothing for now” or “do something different” option narrows the choice and can conceal the cost of acting.</p><p>Before handing a longlist to evaluation, run a divergence check: does each row differ in mechanism, ownership, boundary, or timing? Is there a baseline or defer option? Are vendors or products being used as proxies for strategic differences? Does each option have its assumptions and affected parties recorded? The longlist need not be long; four to seven genuinely distinct options are usually enough to support a real choice.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Meridian’s manual-review backlog is growing faster than request volume. The operations director proposes adding forty reviewers. A working group builds a longlist using boundary, mechanism, ownership, and timing lenses before any ranking.",
+    "steps": [
+      "Start with the baseline: ‘Do nothing for now’ means measure demand mix, exception causes, and policy-version churn for a quarter before committing staff or capital; its mechanism is learning before committing, and its assumption is that the measurement is cheap enough to inform the next decision.",
+      "Generate a capacity option: add forty reviewers to the current process. Its mechanism is more review throughput inside the existing structure; it is preferable if demand is genuinely capacity-bound and policy complexity is necessary.",
+      "Generate a rules option: simplify standard request types and policy rules so fewer cases need manual review. Its mechanism reduces demand for review itself; it depends on policy owners agreeing which checks can be safely standardised.",
+      "Generate an ownership and boundary option: redesign partner responsibilities so partners pre-verify standard documents under shared service levels and audit rules. Its mechanism shifts verification to the source with a shared control; it depends on partner capability and oversight.",
+      "Generate a technology option: introduce a human-approved copilot that assembles evidence and drafts responses while reviewers retain decisions. Its mechanism reduces search and drafting time without removing human review; it depends on authoritative policy context and provenance controls.",
+      "Check divergence: each option changes a different mechanism, owner, or commitment. Record assumptions, affected stakeholders, main risk, and reversibility for each, without ranking yet."
+    ],
+    "result": "The longlist has five distinct options plus a baseline, each with a mechanism statement, key assumptions, affected parties, risk, and reversibility. The working group has enough variety for a real choice and has not prematurely eliminated the copilot or defer options."
+  },
+  "exercise": {
+    "guided": [
+      "Generate options for a supplied Meridian problem using four variation lenses: boundary, leverage or mechanism, ownership, and timing.",
+      "Label each generated row as an option or a variant, and merge any rows that differ only by vendor name or minor parameter."
+    ],
+    "variation": [
+      "Remove the preferred option from the longlist and generate three replacements without changing vendor names.",
+      "For each replacement, write the assumption that would make it preferable and identify one stakeholder who bears its main risk."
+    ],
+    "transfer": [
+      "Create a selected-case longlist with at least four mechanism-different options, including a baseline or defer option.",
+      "Record mechanism, assumptions, affected stakeholders, main risk, and reversibility for every option.",
+      "Run a divergence check and state what you excluded or merged and why before any feasibility ranking."
+    ]
+  },
+  "misconception": {
+    "claim": "Options are products or implementation variants, so choosing among three vendors or three staffing levels counts as strategic divergence.",
+    "selfCheck": "Check whether each option changes a causal mechanism, owner, boundary, or commitment. If two options would change the same structure in the same way, merge them or differentiate them. Confirm that a baseline or defer option and at least one mechanism-changing alternative are present."
+  },
+  "failureModes": [
+    {
+      "mode": "Strawman alternatives",
+      "signal": "Non-preferred options are described dismissively in one line with obvious flaws, while the preferred option receives detailed favourable assumptions.",
+      "response": "Describe every option in its strongest plausible form, state the assumptions that would make it preferable, and let later evaluation compare risks symmetrically."
+    },
+    {
+      "mode": "Premature feasibility filtering",
+      "signal": "Options are deleted because they seem hard or unfamiliar before their mechanism and assumptions are recorded.",
+      "response": "Keep the longlist open during divergence, record feasibility questions as assumptions or evidence needs, and filter only after evaluation criteria are agreed."
+    },
+    {
+      "mode": "False choice among variants",
+      "signal": "The longlist presents several vendors, staffing levels, or product tiers of the same mechanism as if they were distinct strategies.",
+      "response": "Group rows by mechanism, boundary, ownership, and timing; collapse variants into one row, and generate structural alternatives that change how the problem is produced."
+    },
+    {
+      "mode": "Hiding the no-new-investment option",
+      "signal": "Every option assumes new spend or headcount, and no option considers deferring, measuring, or stopping activity.",
+      "response": "Add an explicit defer or do-nothing baseline with its own assumptions and evidence needs, and compare the cost of action against the cost of waiting."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "Strategy option longlist with mechanism statements, value assumptions, affected stakeholders, risks, reversibility, and a divergence check.",
+    "technical": "Architecture option sketch showing differences in dependency, control ownership, data flow, automation boundary, and reversibility."
+  },
+  "lab": {
+    "type": "options-longlist",
+    "title": "Meridian Divergent Longlist: Options Beyond Adding Reviewers",
+    "description": "Build and test a divergent longlist for Meridian’s manual-review backlog. Distinguish options from variants, add baseline and mechanism-changing alternatives, record assumptions, and catch premature filtering.",
+    "data": {
+      "scenario": "Meridian’s manual-review backlog is growing faster than request volume. The operations director wants to add 40 reviewers. Current handling capacity is about 20 reviews per reviewer per week. A working group must produce a divergent longlist before any investment ranking, including at least one baseline or defer option and options that differ in causal mechanism, ownership, or boundary.",
+      "artifact": "A divergent options longlist with mechanism statements, assumptions, affected stakeholders, risks, reversibility, and a divergence-check note.",
+      "evidence": [
+        "Current manual-review backlog is about 1,200 cases.",
+        "Each reviewer can handle about 20 reviews per week.",
+        "Operations proposes adding 40 reviewers to the existing review process.",
+        "Teams apply the same policy differently, and many cases appear to be exceptions created by policy complexity and duplicate document requests.",
+        "Partner organisations already receive documents from business customers and could pre-verify standard items if shared service levels and audit rules were agreed.",
+        "A human-approved copilot could assemble evidence and draft responses, but policy context must be authoritative and reviewers would remain accountable.",
+        "A case-management platform could be bought and configured, but it would leave the current review rules and partner handoffs largely unchanged."
+      ],
+      "decisions": [
+        {
+          "id": "variantRecognition",
+          "prompt": "The longlist currently has two rows: ‘add 40 reviewers’ and ‘add 40 reviewers plus overtime’. How should the team treat these rows?",
+          "options": [
+            "Treat them as two distinct strategic options because the cost and staffing differ",
+            "Merge them as variants of the same capacity mechanism and generate structurally different options before evaluation",
+            "Delete both rows because adding staff is never leverage",
+            "Keep only the overtime row because it is more flexible"
+          ],
+          "expected": "Merge them as variants of the same capacity mechanism and generate structurally different options before evaluation",
+          "feedback": "Different cost or overtime flexibility does not create a different causal mechanism. Deleting capacity options would also remove a legitimate choice, and choosing between the two variants is premature evaluation.",
+          "explanation": "Both rows increase throughput inside the same review structure, so they belong to one option family. Divergence requires other mechanisms, owners, boundaries, or timing choices."
+        },
+        {
+          "id": "baselineOption",
+          "prompt": "Which missing row best provides a ‘do nothing for now’ baseline?",
+          "options": [
+            "Add ten reviewers and call it a measured pilot",
+            "Buy a platform but delay configuration for a year",
+            "Do nothing for now: spend one quarter measuring demand mix, exception causes, and policy-version churn before committing headcount or capital",
+            "Ask staff to work faster without changing anything"
+          ],
+          "expected": "Do nothing for now: spend one quarter measuring demand mix, exception causes, and policy-version churn before committing headcount or capital",
+          "feedback": "A disguised capacity hire or platform purchase is not a no-investment baseline. ‘Work faster’ changes neither capacity nor structure and gives no learning plan.",
+          "explanation": "The baseline defers major investment while gathering evidence that can improve the later choice. Its assumptions and cost should be recorded like any other option."
+        },
+        {
+          "id": "mechanismOption",
+          "prompt": "Which option differs in causal mechanism from adding reviewers to the existing review process?",
+          "options": [
+            "Hire forty reviewers in a new back-office team",
+            "Simplify standard request types and policy rules so fewer cases require manual review in the first place",
+            "Add a second approval tier to the current review process",
+            "Buy a faster case-management tool for the existing review process"
+          ],
+          "expected": "Simplify standard request types and policy rules so fewer cases require manual review in the first place",
+          "feedback": "Hiring elsewhere, adding a tier, or speeding the tool all keep the same demand for manual review. Simplifying request types and rules changes the mechanism by reducing demand into the queue.",
+          "explanation": "The rules option addresses inflow to the queue by changing policy complexity, not just processing capacity or tool speed."
+        },
+        {
+          "id": "ownershipBoundaryOption",
+          "prompt": "Which row changes ownership and boundary?",
+          "options": [
+            "Expand internal review capacity by twenty percent",
+            "Add weekly status reports for the review queue",
+            "Introduce an internal copilot that drafts responses while Meridian reviewers keep all decisions",
+            "Redesign partner responsibilities so partners pre-verify standard documents under agreed service levels and audit rules"
+          ],
+          "expected": "Redesign partner responsibilities so partners pre-verify standard documents under agreed service levels and audit rules",
+          "feedback": "Internal capacity, reporting, and an internal copilot change parameters or tooling without moving the boundary to partners. Partner pre-verification shifts ownership of first-line verification outside Meridian with shared controls.",
+          "explanation": "Partner pre-verification changes both the boundary of who performs verification and the ownership of that step, creating a genuinely different option."
+        },
+        {
+          "id": "assumptionRecord",
+          "prompt": "For the defer-and-measure baseline, which assumption statement best explains when it is preferable?",
+          "options": [
+            "It is preferable if measuring demand mix, exception causes, and policy churn is cheap enough and fast enough to improve the later decision while commitments remain reversible",
+            "It is preferable if Meridian already knows the rewards of adding reviewers will be immediate and certain",
+            "It is preferable because delaying action is always the safest choice regardless of urgent harm",
+            "It is preferable if partners refuse all responsibility and customers do not notice delays"
+          ],
+          "expected": "It is preferable if measuring demand mix, exception causes, and policy churn is cheap enough and fast enough to improve the later decision while commitments remain reversible",
+          "feedback": "The value of deferral depends on whether it buys decision-relevant information at acceptable cost and delay. Claiming deferral is always safest or only works with certainty ignores trade-offs.",
+          "explanation": "A useful assumption statement names the conditions under which the option would be the better choice and acknowledges its cost in delay."
+        },
+        {
+          "id": "prematureFilter",
+          "prompt": "The operations director says the human-approved copilot is ‘unrealistic’ and wants it deleted from the longlist before assumptions are recorded. What is the best response?",
+          "options": [
+            "Delete it immediately because the director owns the budget",
+            "Describe it in a weak strawman form so it can be rejected legitimately",
+            "Keep the copilot as a longlist option, record its mechanism, assumptions, risks, and feasibility questions, and postpone scoring until the evaluation phase",
+            "Replace it with three different copilot vendors and keep those instead"
+          ],
+          "expected": "Keep the copilot as a longlist option, record its mechanism, assumptions, risks, and feasibility questions, and postpone scoring until the evaluation phase",
+          "feedback": "Deleting early or weakening the option closes divergence prematurely. Listing vendor variants would confuse variants with distinct mechanisms.",
+          "explanation": "Divergence preserves options for evaluation. Recording the copilot’s assumptions lets the team test feasibility later rather than filtering on impression."
+        },
+        {
+          "id": "divergenceCheck",
+          "prompt": "Which assessment best shows that a longlist supports genuine divergence?",
+          "options": [
+            "It has ten rows, all comparing case-management platform vendors",
+            "It has three staffing levels with different costs but the same workflow",
+            "It has four rows that differ in mechanism, ownership, or boundary, includes a baseline or defer option, and records assumptions for each",
+            "It has only the two options the executive team prefers"
+          ],
+          "expected": "It has four rows that differ in mechanism, ownership, or boundary, includes a baseline or defer option, and records assumptions for each",
+          "feedback": "Longer lists of variants do not create divergence. A short list of distinct mechanisms with a baseline and assumptions does.",
+          "explanation": "Divergence is about meaningful structural variety and honest baselines, not row count or executive preference."
+        }
+      ],
+      "calculations": [
+        {
+          "id": "addedWeeklyCapacity",
+          "label": "Weekly review capacity added by 40 reviewers at 20 reviews per reviewer per week, in reviews per week",
+          "answer": 800,
+          "tolerance": 0,
+          "unit": "reviews per week"
+        }
+      ],
+      "fields": [
+        {
+          "id": "longlistMechanisms",
+          "label": "Create a longlist of at least four Meridian options that differ in mechanism, ownership, or boundary, including a baseline or defer option; label each with its causal mechanism",
+          "minLength": 150,
+          "minWords": 22
+        },
+        {
+          "id": "assumptionsRisks",
+          "label": "For two options, record the assumptions that would make each preferable, affected stakeholders, main risk, and reversibility",
+          "minLength": 120,
+          "minWords": 18
+        },
+        {
+          "id": "divergenceCheckNote",
+          "label": "Explain how you checked for strawmen, vendor variants, and premature feasibility filtering, and what you changed",
+          "minLength": 90,
+          "minWords": 14
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 70,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-201-11-Q1",
+        "type": "multi-select",
+        "cognitiveLevel": "recall",
+        "question": "Which FOUR are divergence dimensions used to generate genuinely different options?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Causal mechanism or leverage point"
+          },
+          {
+            "id": "b",
+            "text": "Ownership of the capability or decision"
+          },
+          {
+            "id": "c",
+            "text": "Boundary of the service or system"
+          },
+          {
+            "id": "d",
+            "text": "Timing, such as act now, pilot, stage, or defer"
+          },
+          {
+            "id": "e",
+            "text": "Vendor brand and logo selection"
+          }
+        ],
+        "correctOptionIds": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "explanation": "Divergence varies mechanism, ownership, boundary, and timing. Different vendor brands with the same architecture or ownership are variants, not strategic dimensions.",
+        "difficulty": "Easy",
+        "concept": "Divergence dimensions"
+      },
+      {
+        "id": "ST-201-11-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which pair is best described as two variants rather than two genuinely different options?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Simplify policy rules so fewer cases need review versus create shared partner pre-verification under joint audit arrangements"
+          },
+          {
+            "id": "b",
+            "text": "Add reviewers versus introduce a human-approved drafting copilot"
+          },
+          {
+            "id": "c",
+            "text": "Buy case platform Alpha for the current review workflow versus buy case platform Beta for the same workflow"
+          },
+          {
+            "id": "d",
+            "text": "Measure demand for a quarter versus redesign partner responsibilities"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "Two platforms supporting the same workflow and ownership change the supplier but not the causal mechanism, boundary, or commitment. They are variants of one option family. The other pairs change mechanism, boundary, ownership, or timing.",
+        "difficulty": "Easy",
+        "concept": "Option versus variant"
+      },
+      {
+        "id": "ST-201-11-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Aster’s first proposal is to add ten follow-up coordinators. Which additional option differs in causal mechanism or boundary from that proposal?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Add ten coordinators in a new team with the same follow-up process, reporting line, and referral rules as today"
+          },
+          {
+            "id": "b",
+            "text": "Change referral and scheduling rules so standard referrals follow a shared pathway with a named owner"
+          },
+          {
+            "id": "c",
+            "text": "Give existing coordinators a new spreadsheet template"
+          },
+          {
+            "id": "d",
+            "text": "Ask coordinators to work ten percent more hours"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "The shared pathway and changed referral rules alter how coordination demand is produced and who owns follow-up. More coordinators, a new template, or extra hours change capacity or tooling inside the same mechanism.",
+        "difficulty": "Medium",
+        "concept": "Generating mechanism-different options"
+      },
+      {
+        "id": "ST-201-11-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A Meridian longlist contains four rows, each naming a different case-management platform vendor, with no other options. What is the best improvement?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Add a fifth platform vendor so the list is longer"
+          },
+          {
+            "id": "b",
+            "text": "Add columns scoring each platform's return on investment, implementation risk, vendor support, and integration effort before generating any other options or baselines"
+          },
+          {
+            "id": "c",
+            "text": "Rename the vendors as Option A to Option D to reduce bias"
+          },
+          {
+            "id": "d",
+            "text": "Replace three vendor rows with options varying mechanism, ownership, boundary, and timing, including simplifying rules and partner pre-verification"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "Vendor-only rows test supplier preference, not strategic alternatives. Replacing duplicates with mechanism-, ownership-, boundary-, and timing-different options creates a real longlist, and a baseline or defer option keeps the choice honest.",
+        "difficulty": "Medium",
+        "concept": "Improving a vendor-only longlist"
+      },
+      {
+        "id": "ST-201-11-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which assumption, if true, would most favour Aster’s shared-care-pathway option over adding coordinators inside the current structure?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Most follow-up steps cross organisational boundaries, and partners can agree common permissions, shared measures, and safe standard referrals"
+          },
+          {
+            "id": "b",
+            "text": "Every clinic has spare capacity to absorb partner work immediately without new agreements, shared permissions, outcome measures, or governance"
+          },
+          {
+            "id": "c",
+            "text": "Patients prefer fewer written communications regardless of who provides follow-up"
+          },
+          {
+            "id": "d",
+            "text": "A single platform vendor already sells products to all clinics"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "The pathway option depends on cross-boundary coordination being real and on partners being able to share permissions and measures. Spare capacity alone, communication preference, or vendor presence does not establish the mechanism.",
+        "difficulty": "Medium",
+        "concept": "Assumptions favouring an option"
+      },
+      {
+        "id": "ST-201-11-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Meridian compares two options: an internal human-approved copilot that assembles evidence and drafts responses, and partner-led pre-verification of standard document packs under shared audit rules. Which analysis best compares their ownership and boundary differences?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The copilot is superior because it is internal and keeps all decisions inside Meridian, so ownership and boundary do not matter"
+          },
+          {
+            "id": "b",
+            "text": "Partner pre-verification is superior because moving work outside the organisation always reduces cost, shares risk with partners, avoids internal capacity constraints, and removes the need for Meridian to oversee document checks or audit quality"
+          },
+          {
+            "id": "c",
+            "text": "The copilot keeps decisions inside Meridian but depends on policy context and reviewer capacity; partner pre-verification shifts a boundary and adds dependency and oversight; compare speed, control, risk, reversibility"
+          },
+          {
+            "id": "d",
+            "text": "The two options are identical because both reduce manual review time"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "Both options may reduce review load, but they allocate ownership and boundary differently and create different dependencies and controls. The comparison should make those differences explicit rather than treat one boundary as automatically better.",
+        "difficulty": "Hard",
+        "concept": "Ownership and boundary comparison"
+      },
+      {
+        "id": "ST-201-11-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "A team’s option slide lists: (1) add 20 reviewers, (2) add 40 reviewers, (3) add 60 reviewers, (4) do nothing, described as ‘irresponsible and unacceptable’. The preferred option is (2). What failure does this longlist show?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Good divergence, because it covers three staffing levels plus a baseline, giving the team a clear range of capacity choices to compare"
+          },
+          {
+            "id": "b",
+            "text": "Option overload, because four options are too many to compare"
+          },
+          {
+            "id": "c",
+            "text": "Healthy feasibility filtering, because the baseline was rejected early"
+          },
+          {
+            "id": "d",
+            "text": "A false choice among parameter variants combined with a strawman baseline that narrows the decision to the preferred staffing level"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "Three staffing levels share one capacity mechanism, and the baseline is dismissed in a way that discourages serious comparison. The longlist offers a false choice and a strawman rather than genuine divergence.",
+        "difficulty": "Medium",
+        "concept": "Strawman and false alternative"
+      },
+      {
+        "id": "ST-201-11-Q8",
+        "type": "multi-select",
+        "cognitiveLevel": "artifact",
+        "question": "A Meridian divergence artifact lists options with columns ‘ROI rank’, ‘Vendor score’, and ‘Approved or rejected’, and drops the partner pre-verification option because it ‘seems hard’. Which TWO problems should be corrected?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The artifact ranks and rejects options before mechanisms and assumptions are recorded, closing divergence prematurely"
+          },
+          {
+            "id": "b",
+            "text": "It removes an option on an impression of difficulty rather than recording feasibility questions for later evaluation"
+          },
+          {
+            "id": "c",
+            "text": "It includes a baseline or defer option alongside the other choices"
+          },
+          {
+            "id": "d",
+            "text": "It records affected stakeholders and reversibility for each option"
+          },
+          {
+            "id": "e",
+            "text": "It uses more than three columns, which makes a longlist too complex"
+          }
+        ],
+        "correctOptionIds": [
+          "a",
+          "b"
+        ],
+        "explanation": "Premature ranking and impression-based filtering are divergence failures. Including a baseline, recording stakeholders and reversibility, and using several comparison columns are good practices.",
+        "difficulty": "Medium",
+        "concept": "Divergence artifact critique"
+      },
+      {
+        "id": "ST-201-11-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "A selected-case longlist has five rows: add reviewers, add overtime, buy platform A, buy platform B, and freeze hiring. Which judgment best evaluates whether this longlist supports real choice?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, because five options exceeds the minimum of four, includes a freeze-hiring baseline, and offers both internal staffing and external supplier choices to compare"
+          },
+          {
+            "id": "b",
+            "text": "No, because most rows are capacity or vendor variants of the same mechanism; the longlist needs mechanism-, ownership-, or boundary-changing alternatives"
+          },
+          {
+            "id": "c",
+            "text": "Yes, because platform choice is inherently the most strategic decision"
+          },
+          {
+            "id": "d",
+            "text": "No, because a longlist should never include a freeze-hiring baseline"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "Row count alone does not create divergence. Adding staff variants and platform variants largely test one mechanism family, while the baseline is useful but insufficient. The longlist needs genuinely different mechanisms, ownership, or boundaries.",
+        "difficulty": "Hard",
+        "concept": "Longlist divergence assessment"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S6",
+      "title": "Richard P. Rumelt, Good Strategy Bad Strategy: The Difference and Why It Matters (Crown Business, 2011)"
+    },
+    {
+      "id": "S3",
+      "title": "Peter Checkland, Systems Thinking, Systems Practice (Wiley, 1981; 1999 edition with soft systems methodology)"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ]
+}

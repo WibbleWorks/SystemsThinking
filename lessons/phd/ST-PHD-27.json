@@ -1,0 +1,354 @@
+{
+  "id": "ST-PHD-27",
+  "number": 27,
+  "level": "PhD",
+  "title": "Anticipatory Governance and Negative Externalities",
+  "subtitle": "Design participation, controls, remedy, and stop conditions before harm locks in",
+  "estimatedMinutes": 40,
+  "difficulty": "PhD research",
+  "prerequisites": ["ST-PHD-26"],
+  "outcomes": [
+    "Identify negative externalities and affected parties, including non-users and future stakeholders.",
+    "Design anticipatory governance with participation, controls, owners, triggers, and appeal/remedy.",
+    "Evaluate residual harm and explain when a design should change or stop."
+  ],
+  "concepts": [
+    "negative externalities",
+    "anticipatory governance",
+    "affected non-users and future stakeholders",
+    "participation and voice",
+    "controls owners triggers",
+    "appeal and remedy",
+    "residual harm",
+    "stop conditions and harm displacement"
+  ],
+  "openingExample": "A fictional Meridian Financial service resolves requests faster by shifting documentary work onto customers, while a Northstar Logistics carrier-ranking feature systematically disadvantages smaller carriers. The organising firm benefits while other parties bear costs they did not choose and may have little voice or remedy.",
+  "businessLens": "Anticipation asks who benefits, who bears risk, who has voice, and who can seek remedy before lock-in. Legal compliance is a floor of evidence, not the whole ethical analysis, and a governance plan needs named accountability rather than general statements of intent.",
+  "technicalLens": "Auditability, consent, access controls, disparity monitoring, appeal paths, and rollback make governance operational. Logs alone do not provide fairness or accountability; the design must connect monitoring signals to owners, thresholds, remedies, and changes in system behavior.",
+  "content": [
+    {
+      "heading": "Mapping externalities and affected parties",
+      "body": "<p>A <strong>negative externality</strong> is a cost imposed on others that the benefiting party does not fully bear or account for. In the Northstar ranking example, smaller carriers may lose access to loads, and their customers may see fewer options, while the platform and larger carriers capture the visible benefit.</p><p>Map who benefits, who bears cost, who has voice, and who can seek remedy. Include <strong>non-users</strong> such as patients who are not surveyed, future staff who inherit a fragile process, and excluded carriers who cannot improve their scores without data access. If an affected group cannot participate or appeal, the analysis is incomplete even if the system is lawful.</p>"
+    },
+    {
+      "heading": "From compliance to anticipatory governance",
+      "body": "<p><strong>Compliance</strong> asks whether a proposed action meets stated rules; <strong>ethical acceptability</strong> also asks whether affected parties can contest decisions and whether residual harm is justified. Passing a checklist does not answer who is accountable when the system harms someone in a way the rule did not anticipate.</p><p><strong>Anticipatory governance</strong> builds participation, controls, owners, triggers, and remedy into design before launch. Participation must be substantive: affected parties need timely access to relevant evidence, resources to engage, reason-giving, and a documented route to influence decisions rather than a consultation after choices are fixed.</p>"
+    },
+    {
+      "heading": "Controls, owners, triggers, appeal, and remedy",
+      "body": "<p>Operational governance names <strong>owners</strong> and <strong>triggers</strong>. A disparity monitor without a threshold, decision rule, and accountable owner is only telemetry. Pair preventive controls such as access review and ranking constraints with detective controls such as disparity and complaint monitoring, and corrective controls such as rollback or reallocation.</p><p>An <strong>appeal and remedy path</strong> should be accessible, time-bound, and able to change an outcome, not merely record a complaint. Define who reviews the appeal, what evidence they see, what interim protection exists, and how the remedy is recorded. If the threshold is crossed or harm persists, a pre-agreed trigger should pause expansion, change the ranking policy, or stop the feature.</p>"
+    },
+    {
+      "heading": "Residual harm, displacement, and stop conditions",
+      "body": "<p>Some risk remains after controls. <strong>Residual harm</strong> must be named, assigned, and judged against the benefits and alternatives; pretending it is eliminated weakens accountability. Watch for <strong>harm displacement</strong>, where a control moves cost to another group, such as faster service shifting documentation burden onto customers or smaller carriers.</p><p>State <strong>stop conditions</strong> in advance: what evidence, harm pattern, or failed remedy would make the design change or end. Evaluate whether the governance process is genuine or merely legitimates a predetermined launch. A design should change or stop when affected parties lack effective voice, remedy fails, or residual harm exceeds what the decision-maker can justify.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Northstar's carrier-ranking feature improves headline on-time performance but gives smaller carriers fewer loads. Smaller carriers cannot see or improve the data used in ranking, and they have no route to challenge a drop in allocation.",
+    "steps": [
+      "Map the harm mechanism: ranking uses data smaller carriers cannot access, so lower scores reduce load allocation and reinforce disadvantage.",
+      "Identify affected parties including smaller carriers, their customers, and future entrants, and record who benefits from the current ranking.",
+      "Add contract and access review so data needed to compete is available, and test whether ranking criteria encode structural disadvantage.",
+      "Set disparity monitoring with a pre-registered threshold, a named accountable owner, and a trigger that pauses ranking expansion or changes the policy when the threshold is crossed.",
+      "Provide an accessible appeal route with reason-giving and remedy, and record residual harm and stop conditions in the governance plan."
+    ],
+    "result": "Governance changes the design rather than adding a disclaimer: affected parties gain voice and remedy, the disparity trigger can change pilot scope or ranking policy, and the owner must act on evidence."
+  },
+  "exercise": {
+    "guided": [
+      "Map benefits, harms, and affected parties for a supplied scenario, including non-users and future stakeholders.",
+      "Label each claimed control as preventive, detective, or corrective and identify whether it has an owner and trigger."
+    ],
+    "variation": [
+      "Let an affected-party representative challenge the proposed control and remedy, then revise the plan to answer the challenge.",
+      "Identify one way the control could displace harm to another group."
+    ],
+    "transfer": [
+      "Deliver an anticipatory governance plan with externalities, participation, controls, owners, triggers, appeal and remedy, residual harm, and stop conditions."
+    ]
+  },
+  "misconception": {
+    "claim": "Compliance means ethical acceptance, and externalities are someone else's problem.",
+    "selfCheck": "Name who bears cost without equivalent benefit, voice, or remedy, and test whether compliance alone leaves that burden unaddressed."
+  },
+  "failureModes": [
+    {
+      "mode": "Token participation.",
+      "signal": "Affected parties are consulted after decisions are fixed, without access to evidence, resources, or a route to change the outcome.",
+      "response": "Give affected representatives timely evidence, reason-giving, and documented influence before launch or expansion."
+    },
+    {
+      "mode": "Harm displacement.",
+      "signal": "A process metric improves because work or risk moves to customers, smaller partners, or an unmeasured group.",
+      "response": "Measure costs borne by affected parties and add guardrails against shifting burden."
+    },
+    {
+      "mode": "Unactionable thresholds and unowned governance.",
+      "signal": "A dashboard reports disparity but no owner, trigger action, or decision rule exists.",
+      "response": "Name an accountable owner, pre-register thresholds and actions, and test escalation through a tabletop review."
+    },
+    {
+      "mode": "Inaccessible remedy or governance used to legitimate a predetermined launch.",
+      "signal": "Appeals have no time bound or power to change outcomes, and review occurs only after rollout.",
+      "response": "Design an accessible, time-bound remedy that can reverse decisions and build stop conditions into the launch gate."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "An impact and externality assessment with participation record, remedy process, and accountability charter.",
+    "technical": "An audit, monitoring, and appeal design with disparity tests, trigger logic, access controls, and rollback evidence."
+  },
+  "lab": {
+    "type": "externality-governance",
+    "title": "Anticipatory governance for Northstar carrier ranking",
+    "description": "Analyse the fictional Northstar carrier-ranking pilot for externalities and affected non-users, then design participation, controls, owners, triggers, appeal and remedy, residual harm, and stop conditions.",
+    "data": {
+      "scenario": "A fictional Northstar Logistics pilot ranks carriers using on-time performance and data availability. Large carriers with dashboard access improve their scores; smaller independent carriers lack access and receive fewer loads. Headline reliability improves, but smaller carriers report lost revenue and their customers have fewer options. Northstar wants to expand the ranking across the network.",
+      "artifact": "An anticipatory governance plan covering externalities, affected parties, substantive participation, controls with owners and triggers, appeal and remedy, residual harm, and stop conditions.",
+      "evidence": [
+        "Before the pilot, smaller carriers held 32% of load allocation; after the pilot they hold 18%.",
+        "Ranking inputs include on-time performance and dashboard responsiveness; small carriers cannot access or correct dashboard data.",
+        "The pilot governance group includes Northstar operations and two large carriers, but no small-carrier representative.",
+        "Complaints are logged by customer support with no service-level target or route to change ranking decisions."
+      ],
+      "decisions": [
+        {
+          "id": "affectedNonUser",
+          "prompt": "Which group is the most important affected non-user or excluded voice to include in the governance analysis?",
+          "options": [
+            "Smaller independent carriers without dashboard access and their customers, who lose access without direct voice in ranking design",
+            "Northstar's finance team because margin is uncertain",
+            "Large carriers because their on-time scores are visible",
+            "The IT team because the dashboard requires maintenance"
+          ],
+          "expected": "Smaller independent carriers without dashboard access and their customers, who lose access without direct voice in ranking design",
+          "feedback": "Finance, large carriers, and IT matter, but the direct externality falls on smaller carriers and their customers who bear costs without voice or data access.",
+          "explanation": "The affected non-users are smaller carriers and their customers; they experience lost allocation and options while lacking access to the ranking inputs."
+        },
+        {
+          "id": "participationQuality",
+          "prompt": "Which measure best addresses token participation rather than only informing carriers after decisions?",
+          "options": [
+            "Publish aggregate pilot results in a quarterly newsletter after launch",
+            "Give an affected-carrier representative funded access to disparity evidence, early reason-giving, and a documented challenge route before ranking changes",
+            "Invite one large carrier to a launch event",
+            "Collect anonymous feedback with no commitment to respond"
+          ],
+          "expected": "Give an affected-carrier representative funded access to disparity evidence, early reason-giving, and a documented challenge route before ranking changes",
+          "feedback": "Newsletters, launch events, and anonymous feedback arrive late or lack resources and a route to influence decisions, which is token participation.",
+          "explanation": "Substantive participation provides evidence access, resources, timely reason-giving, and a documented route to challenge decisions before lock-in."
+        },
+        {
+          "id": "triggerOwner",
+          "prompt": "Which owner-and-trigger pair is actionable for the disparity risk?",
+          "options": [
+            "No named owner; review disparity only when someone complains",
+            "Operations controller reviews the metric at year end only",
+            "A named accountable governance lead pauses expansion and escalates when smaller-carrier allocation falls by the pre-registered disparity threshold without a documented benefit",
+            "Vendor support adjusts scores whenever a carrier asks"
+          ],
+          "expected": "A named accountable governance lead pauses expansion and escalates when smaller-carrier allocation falls by the pre-registered disparity threshold without a documented benefit",
+          "feedback": "No owner, annual review, or ad hoc vendor adjustment does not connect a monitoring signal to a timely decision right.",
+          "explanation": "A named owner with a pre-registered threshold and pause/escalate action makes the control operational and auditable."
+        },
+        {
+          "id": "designChangeCondition",
+          "prompt": "When should the design change or stop?",
+          "options": [
+            "Only when an external regulator orders a stop",
+            "Never, because the pilot has already been approved",
+            "When disparity persists after adjustment or appeal evidence shows unremedied harm, using a pre-agreed stop condition and accountable decision",
+            "When a large carrier complains about the ranking"
+          ],
+          "expected": "When disparity persists after adjustment or appeal evidence shows unremedied harm, using a pre-agreed stop condition and accountable decision",
+          "feedback": "Waiting only for a regulator or a powerful carrier, or refusing to stop, leaves affected parties without a timely remedy.",
+          "explanation": "Stop conditions should be pre-agreed and tied to residual harm, failed remedy, or disparity evidence, with an accountable decision path."
+        }
+      ],
+      "calculations": [
+        {
+          "id": "allocationShareFall",
+          "label": "Fall in smaller-carrier allocation share in percentage points: 32% before minus 18% after",
+          "answer": 14,
+          "tolerance": 0,
+          "unit": "percentage points"
+        }
+      ],
+      "fields": [
+        {
+          "id": "externalityMap",
+          "label": "Externalities, affected parties including non-users, and who bears cost without voice",
+          "minLength": 60,
+          "minWords": 8
+        },
+        {
+          "id": "controlsAndParticipation",
+          "label": "Participation, controls, named owners, triggers, and appeal/remedy path",
+          "minLength": 60,
+          "minWords": 8
+        },
+        {
+          "id": "residualHarmAndStop",
+          "label": "Residual harm, harm displacement, and pre-agreed stop or change conditions",
+          "minLength": 60,
+          "minWords": 8
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 80,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-PHD-27-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which option best defines a negative externality and anticipatory governance?",
+        "options": [
+          { "id": "a", "text": "Externality: a cost imposed on others without their choosing it; anticipatory governance: building voice, controls, and remedy in before harm locks in." },
+          { "id": "b", "text": "Externality: a cost the firm records internally; anticipatory governance: reviewing compliance after launch." },
+          { "id": "c", "text": "Externality: any customer complaint; anticipatory governance: adding a liability disclaimer to the service." },
+          { "id": "d", "text": "Externality: a benefit shared by all parties; anticipatory governance: publishing annual accounts." }
+        ],
+        "correctOptionIds": ["a"],
+        "explanation": "A negative externality is a cost borne by others, often without their consent or equivalent benefit. Anticipatory governance designs participation, controls, accountability, and remedy before lock-in rather than relying on after-the-fact compliance or disclaimers.",
+        "difficulty": "foundational",
+        "concept": "externality and anticipatory governance"
+      },
+      {
+        "id": "ST-PHD-27-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which statement best distinguishes legal compliance from ethical acceptability?",
+        "options": [
+          { "id": "a", "text": "Compliance and ethics are identical whenever a regulator has approved the service, because legal approval guarantees affected parties have voice and remedy." },
+          { "id": "b", "text": "Compliance asks whether stated rules are met, while ethical acceptability also asks who bears harm and whether they have voice and remedy." },
+          { "id": "c", "text": "Ethics is only a matter of individual staff belief and cannot be examined in governance." },
+          { "id": "d", "text": "Compliance is stricter than ethics because laws never lag behind harm." }
+        ],
+        "correctOptionIds": ["b"],
+        "explanation": "Legal compliance is a floor: a service can satisfy rules yet still impose unjustified harm on groups with little voice or remedy. Ethical acceptability requires examining affected parties, power, and contestability, not merely rule adherence.",
+        "difficulty": "foundational",
+        "concept": "compliance versus ethical acceptability"
+      },
+      {
+        "id": "ST-PHD-27-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A clinic follow-up assistant improves coordination for clinics that use it, but patients without digital access and community services receive fewer updates. Who is the affected non-user most relevant to the governance analysis?",
+        "options": [
+          { "id": "a", "text": "Patients without digital access and community services bearing the coordination gap without being included in the pilot." },
+          { "id": "b", "text": "The software vendor's sales team tracking adoption because it needs to show that clinics are satisfied with the new workflow." },
+          { "id": "c", "text": "Clinic managers who received the pilot dashboard." },
+          { "id": "d", "text": "Only the clinicians who volunteered for the pilot." }
+        ],
+        "correctOptionIds": ["a"],
+        "explanation": "Affected non-users are people who bear consequences but are outside the pilot sample. Patients without digital access and community services experience the gap while the vendor, pilot managers, and volunteers are users or beneficiaries.",
+        "difficulty": "intermediate",
+        "concept": "affected non-users"
+      },
+      {
+        "id": "ST-PHD-27-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which appeal and remedy path is most credible for a carrier that loses load allocation after ranking?",
+        "options": [
+          { "id": "a", "text": "A generic complaints inbox with no response target or authority to change ranking." },
+          { "id": "b", "text": "A notice that ranking decisions are final because the algorithm is objective." },
+          { "id": "c", "text": "An accessible, time-bound review by someone independent of the ranking owner, with access to evidence, interim protection, recorded reasons, and authority to correct allocation." },
+          { "id": "d", "text": "A route that requires the carrier to buy the same dashboard data it cannot afford." }
+        ],
+        "correctOptionIds": ["c"],
+        "explanation": "A credible remedy is accessible and time-bound, uses an independent reviewer, gives the appellant evidence and reasons, offers interim protection, and can actually change the outcome. An inbox, finality claim, or pay-to-appeal route cannot remedy the harm.",
+        "difficulty": "intermediate",
+        "concept": "appeal and remedy design"
+      },
+      {
+        "id": "ST-PHD-27-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which owner and trigger design would make disparity monitoring actionable?",
+        "options": [
+          { "id": "a", "text": "A dashboard view with no assigned owner and a note to review findings at the next annual planning cycle when staff have time to consider whether any follow-up action might be useful." },
+          { "id": "b", "text": "A named governance owner with a pre-registered disparity threshold, a pause-and-escalate action, and a documented decision deadline." },
+          { "id": "c", "text": "An analyst who emails a monthly chart to all staff without a decision rule." },
+          { "id": "d", "text": "A vendor alert that automatically adjusts scores whenever complaints rise." }
+        ],
+        "correctOptionIds": ["b"],
+        "explanation": "Actionable governance connects a signal to an accountable person, a threshold, a specific action, and a deadline. A dashboard or email without a rule is telemetry, while automatic vendor adjustment hides accountability.",
+        "difficulty": "intermediate",
+        "concept": "owner and trigger design"
+      },
+      {
+        "id": "ST-PHD-27-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Meridian speeds request resolution by requiring customers to enter more information, shifting effort to customers. Which analysis best identifies harm displacement?",
+        "options": [
+          { "id": "a", "text": "Customer effort is fine because the service-level target improved." },
+          { "id": "b", "text": "The only issue is whether the new form renders correctly." },
+          { "id": "c", "text": "Because the firm benefits, the change has no externality to assess." },
+          { "id": "d", "text": "The efficiency gain may depend on moving documentation cost onto customers, including those with lower capacity, so burden and access must be measured before calling the result an improvement." }
+        ],
+        "correctOptionIds": ["d"],
+        "explanation": "Harm displacement occurs when an internal metric improves by transferring cost to another party. Here customer effort and unequal capacity to complete forms are externalities that the resolution-time metric omits, so the benefit claim is incomplete.",
+        "difficulty": "advanced",
+        "concept": "harm displacement"
+      },
+      {
+        "id": "ST-PHD-27-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "Which pattern is a failure of token participation?",
+        "options": [
+          { "id": "a", "text": "Affected parties receive evidence, funded time to review it, and a documented route to challenge decisions before launch." },
+          { "id": "b", "text": "Governance records reasons for choices and commits to respond to challenges within a set time." },
+          { "id": "c", "text": "A representative from an affected group reviews options early and can escalate concerns to an accountable owner." },
+          { "id": "d", "text": "An affected group is invited to a launch session after decisions are fixed, without access to evidence or ability to change the outcome." }
+        ],
+        "correctOptionIds": ["d"],
+        "explanation": "Token participation gives the appearance of voice without power: it happens after choices are set and provides no resources, evidence, or route to influence. The other options describe substantive participation.",
+        "difficulty": "intermediate",
+        "concept": "token participation"
+      },
+      {
+        "id": "ST-PHD-27-Q8",
+        "type": "multiple-choice",
+        "cognitiveLevel": "artifact",
+        "question": "A governance plan lists a disparity monitor and an appeal inbox, but leaves out owners, thresholds, remedies, residual harm, and stop conditions. Which critique is most accurate?",
+        "options": [
+          { "id": "a", "text": "The plan is sufficient because monitoring and an appeal channel already exist." },
+          { "id": "b", "text": "The plan is incomplete: monitoring and a complaint channel have no trigger, accountable owner, remedy authority, or stop condition to change design." },
+          { "id": "c", "text": "The only gap is adding more technical logs to the disparity monitor." },
+          { "id": "d", "text": "The plan should remove the appeal channel to avoid raising expectations." }
+        ],
+        "correctOptionIds": ["b"],
+        "explanation": "A monitor and inbox do not constitute governance unless they connect to thresholds, accountable owners, remedy authority, residual-risk judgement, and stop conditions. More logs do not fix missing decision rights and accountability.",
+        "difficulty": "advanced",
+        "concept": "residual harm and stop conditions"
+      },
+      {
+        "id": "ST-PHD-27-Q9",
+        "type": "constructed-response",
+        "cognitiveLevel": "artifact",
+        "question": "Defend a governance trade-off for the Northstar carrier-ranking pilot. Identify an affected party, explain how you would redesign participation and remedy, name an owner and trigger, and justify the residual risk and when the design should stop or change.",
+        "modelAnswer": "The main affected parties are smaller independent carriers without dashboard access and their customers, who lose load allocation and options while large carriers and Northstar benefit. Because voluntary consultation after launch would be token participation, I would fund a small-carrier representative to access disparity evidence, require reason-giving before ranking changes, and give the role a documented challenge route. The appeal path would be accessible, time-bound, reviewed independently of the ranking owner, provide interim protection where allocation falls, and have authority to correct allocation. Governance ownership sits with a named accountable lead who monitors smaller-carrier allocation share against a pre-registered threshold; if the share falls by more than the agreed margin without a documented benefit, expansion pauses and the ranking policy is reviewed. Residual risk remains that data access improves only slowly and some carriers still face disadvantage; I would record this, publish the remedy performance, and test whether the trigger actually changes decisions. The design should stop or change if disparity persists after adjustment, if appeals show unremedied harm, or if the benefit depends on shifting cost to parties without voice. Compliance approval alone would not justify continuing.",
+        "rubric": [
+          { "criterion": "Identifies affected parties including non-users and explains the externality or harm mechanism.", "points": 2 },
+          { "criterion": "Designs substantive participation and an accessible appeal/remedy path with authority to change outcomes.", "points": 2 },
+          { "criterion": "Names an accountable owner, pre-registered trigger, and action or escalation rule.", "points": 2 },
+          { "criterion": "Evaluates residual harm and states justified stop or change conditions.", "points": 2 }
+        ],
+        "explanation": "A strong defence connects affected parties to substantive voice and remedy, makes monitoring actionable through owners and triggers, and names residual harm and stop conditions rather than treating compliance as sufficient.",
+        "difficulty": "advanced",
+        "concept": "governance trade-offs and residual risk"
+      }
+    ]
+  },
+  "sources": [
+    { "id": "S8", "title": "Nancy G. Leveson, *Engineering a Safer World: Systems Thinking Applied to Safety* (MIT Press, 2011)" },
+    { "id": "S7", "title": "Gary Klein, “Performing a Project Premortem,” *Harvard Business Review* (September 2007)" },
+    { "id": "S14", "title": "Jack Stilgoe, Richard Owen, and Phil Macnaghten, “Developing a Framework for Responsible Innovation,” *Research Policy* 42(9) (2013)" }
+  ],
+  "casePacks": ["northstar", "aster", "meridian"]
+}

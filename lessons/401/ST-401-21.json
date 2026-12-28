@@ -1,0 +1,394 @@
+{
+  "id": "ST-401-21",
+  "number": 21,
+  "level": "401",
+  "title": "Organisational Systems, Incentives, and Team Design",
+  "subtitle": "Map decision rights, information flows, and incentives, then redesign teams around observed behaviour",
+  "estimatedMinutes": 45,
+  "difficulty": "expert",
+  "prerequisites": ["ST-401-20"],
+  "outcomes": [
+    "Map decision rights, incentives, information flows, and team dependencies for a service.",
+    "Diagnose at least one local-optimisation or accountability failure.",
+    "Propose a team or operating change with measures, escalation, and a review trigger."
+  ],
+  "concepts": [
+    "decision rights",
+    "authority and responsibility",
+    "formal and informal incentives",
+    "local optimisation",
+    "information flows",
+    "team interfaces and escalation",
+    "team charter"
+  ],
+  "openingExample": "Northstar depots are measured on local utilisation while independent carriers absorb delay and customers experience network unreliability. The org chart looks clear: each depot has a manager and each manager reports upward. Yet actual decisions reward holding local capacity and handing off difficult loads, because utilisation is visible locally, delay lands elsewhere, and no one has clear authority or timely information to rebalance the network. The org chart is not the operating system.",
+  "businessLens": "Organisation design allocates authority, information, resources, risk, and recognition. Monetary bonuses are only one incentive; workload, status, fear of blame, and local recognition also shape behaviour. Effective change combines shared measures, information access, explicit decision rights, escalation, and review rather than relying on an org-chart redraw or a new bonus alone.",
+  "technicalLens": "Team boundaries influence ownership of interfaces, data, operational response, and technical debt. Moving boxes without changing ownership, decision rights, or information flow can create new integration toil and leave handoffs unowned. Interfaces need named accountable owners, service expectations, data quality ownership, and escalation paths.",
+  "content": [
+    {
+      "heading": "Decision rights, authority, and responsibility",
+      "body": "<p><strong>Authority</strong> is the right to decide or act within a boundary; <strong>responsibility</strong> is the obligation to perform work and answer for outcomes. Confusing them produces accountability theatre: a team is blamed for an outcome it cannot influence, or a committee is responsible for a decision it has no power to make.</p><p>Map the recurring decisions in a service, such as rebalancing load, approving an exception, changing a policy rule, or accepting an interface risk. For each decision, name who is accountable, who must be consulted, who must be informed, and what happens when the decision is urgent. Explicit decision rights reduce escalation gaps and make trade-offs visible.</p>"
+    },
+    {
+      "heading": "Incentives beyond money",
+      "body": "<p>Incentives include pay and bonuses, but also workload, status, recognition, promotion, autonomy, and fear of blame. A team may hoard work because it is measured on local utilisation, avoid sharing data because a local metric exposes weakness, or hide exceptions because escalation carries social cost.</p><p>Observe actual decisions under conflict rather than assumed intent. Ask which behaviour is rewarded, which is punished, what information people can see, and who bears the cost when a local choice shifts delay elsewhere. Incentives are interconnections in the organisational system, not just a compensation line.</p>"
+    },
+    {
+      "heading": "Information flows and interfaces",
+      "body": "<p>Teams can only act on what they can see in time. Delayed, aggregated, or locally filtered information makes cross-team coordination slow and increases blame. A useful interface map names the exchange, the accountable owner on each side, the data or decision quality expected, the cadence, and the escalation path when the interface fails.</p><p>Technical boundaries matter too: an interface between teams may carry operational data, alerts, or change requests. Without ownership and measurable service expectations, integration toil accumulates and technical debt has no home.</p>"
+    },
+    {
+      "heading": "Local optimisation and accountability failures",
+      "body": "<p><strong>Local optimisation</strong> occurs when a team improves its own score by shifting cost, delay, or risk to another party. When a depot protects local utilisation by delaying a carrier handoff, the depot looks efficient while customers and carriers absorb the harm. Average network numbers may hide which depot or customer group is affected.</p><p>Accountability failures include blame shifting, unclear escalation, and change that hides ownership. Signals include no named owner for an interface, recurring disputes about handoffs, exceptions escalating by personal relationship, and team metrics that conflict with end-to-end outcomes. Reorganisation alone can amplify these failures by creating new boundaries without changing decision rights or information flow.</p>"
+    },
+    {
+      "heading": "Designing a team charter and reviewing it against behaviour",
+      "body": "<p>A team charter should state purpose, decision rights, interfaces, shared and local measures, escalation, and a review trigger. Measures should include an end-to-end outcome plus guardrails for local cost, safety, and unequal burden. Prefer daily shared operational information over month-end reports.</p><p>Review the charter against observed behaviour, not stated values. If people cannot access the data, lack authority to act, or are punished for using shared measures, the charter is not operating. Include safeguards against surveillance and retaliation, and record what evidence would trigger a redesign.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Northstar replaces depot utilisation targets with a shared network reliability measure, but depot managers still lack timely cross-depot data and authority to resolve carrier exceptions. Delays continue and managers say they are being held responsible for decisions they cannot make.",
+    "steps": [
+      "Map the decisions: load rebalancing, carrier exception approval, inventory release, and escalation. Identify who currently decides, who holds information, and who bears delay.",
+      "Diagnose the incentive conflict: local utilisation is visible and rewarded, network reliability is shared but weakly weighted, and carrier delay costs appear outside the depot score.",
+      "Add timely shared information: a daily network view of cross-depot load, carrier handoff delay, and exception status with a named data owner and correction process.",
+      "Redesign decision rights: a named network operations lead gets authority to rebalance loads and decide cross-depot exceptions, while depots retain local execution and safety responsibilities.",
+      "Combine measures: network reliability and carrier handoff delay as shared outcomes, with local cost-to-serve and safety as guardrails, rather than replacing one target with another alone.",
+      "Set escalation and review: escalate handoff delays over 45 minutes within two hours; review monthly with a trigger if reliability or depot cost variance breaches its threshold."
+    ],
+    "result": "Replacing the utilisation target alone would have left depots responsible without authority or information. The combined change aligns incentives, information, decision rights, measures, and escalation, and names a review trigger to test whether behaviour actually changes."
+  },
+  "exercise": {
+    "guided": [
+      "Complete a decision-rights and incentive map for a supplied team conflict, listing each recurring decision, accountable owner, consulted parties, information holder, and affected party.",
+      "Mark one formal metric and one informal incentive (workload, status, recognition, or fear) that shape behaviour in the case."
+    ],
+    "variation": [
+      "Move one decision or team boundary, such as giving a network owner cross-depot exception authority or shifting carrier interface ownership. Trace the new dependencies, information needs, and failure modes.",
+      "Identify a hypothetical local-optimisation or blame-shifting pattern after the change and add a guardrail or escalation to detect it."
+    ],
+    "transfer": [
+      "Produce a team charter for your selected case pack with purpose, decision rights, interfaces, shared and local measures, escalation, safeguards, and a review trigger.",
+      "Test the charter against observed behaviour: ask which real decision under conflict would follow the charter and which would not."
+    ]
+  },
+  "misconception": {
+    "claim": "The org chart is the operating system, and incentives are only money.",
+    "selfCheck": "Observe actual decisions under conflict and list authority, information, workload, status, recognition, and risk alongside pay. If the org chart says one thing but decisions follow a local metric or an unstated fear, the operating system is the incentive and information pattern, not the chart."
+  },
+  "failureModes": [
+    {
+      "mode": "Local optimisation",
+      "signal": "A team’s local score improves while delay, cost, or risk rises elsewhere and no shared measure makes the trade-off visible.",
+      "response": "Add an end-to-end outcome and local guardrails, share timely data, and give clear authority to resolve cross-boundary exceptions."
+    },
+    {
+      "mode": "Blame shifting and unclear escalation",
+      "signal": "Handoff failures recur with each team blaming another, no named interface owner, and vague escalation timing.",
+      "response": "Name an accountable interface owner, define escalation triggers and response times, and review actual decisions rather than stated intent."
+    },
+    {
+      "mode": "Boundaries that increase integration toil",
+      "signal": "A reorganisation creates new handoffs, duplicate coordination, or unowned technical/data interfaces.",
+      "response": "Map dependencies and decision rights before changing boundaries, assign interface ownership, and measure coordination load."
+    },
+    {
+      "mode": "Surveillance, retaliation, or hidden accountability",
+      "signal": "Staff avoid sharing bad news, exception data disappears, or monitoring expands without safeguards and purpose.",
+      "response": "Limit data collection to the stated purpose, protect reporting and escalation, track retaliation signals, and make accountability decisions explicit."
+    }
+  ],
+  "lab": {
+    "type": "incentive-map",
+    "title": "Redesign Northstar’s depot decision rights and incentives",
+    "description": "Map the conflict between local depot utilisation and network reliability, choose decision-rights and information-flow changes, and produce a team charter with measures, escalation, and a review trigger.",
+    "data": {
+      "scenario": "Northstar has four depots measured on local utilisation while independent carriers absorb delay and customers experience network unreliability. Depots currently hold excess capacity to protect local utilisation, hand off difficult loads late, and wait for a regional manager to resolve cross-depot exceptions. Illustrative scores are 90 for local utilisation and 50 for network reliability; the current composite weights local utilisation at 80% and network reliability at 20%. About 400 carrier handoffs per month are delayed by an illustrative 35 minutes each. Cross-depot data arrives 24 hours late.",
+      "artifact": "Decision-rights and incentive map, team charter, escalation and review trigger, change-risk review, and weighted-score calculation.",
+      "evidence": [
+        "Four depots; illustrative local utilisation score is 90 and network reliability score is 50.",
+        "Current composite: 80% local utilisation plus 20% network reliability.",
+        "Depot managers can delay handoffs to carriers and hold local capacity to protect utilisation.",
+        "Cross-depot load and exception data reach depots 24 hours late; regional managers hold exception authority.",
+        "Illustrative 400 delayed carrier handoffs per month at 35 minutes each.",
+        "Safety and local cost-to-serve are tracked but not weighted in the current depot score."
+      ],
+      "decisions": [
+        {
+          "id": "localOptimisationDiagnosis",
+          "prompt": "Which diagnosis best explains why Northstar depots optimise locally while network reliability suffers?",
+          "options": [
+            "Depot managers lack training in customer service and need a communication workshop.",
+            "Customers order too late, so depots cannot plan and the org chart is the only problem.",
+            "The transport system is slow, so replacing it will fix carrier handoffs without changing incentives.",
+            "Depot incentives reward local utilisation, carrier delay lands outside the depot score, and depots lack timely cross-depot information and authority to resolve exceptions."
+          ],
+          "expected": "Depot incentives reward local utilisation, carrier delay lands outside the depot score, and depots lack timely cross-depot information and authority to resolve exceptions.",
+          "feedback": "Training, customer timing, or tooling may contribute, but they do not explain why local decisions systematically shift delay to carriers while being rewarded for it.",
+          "explanation": "Local optimisation is produced by the interaction of incentives, information delay, and decision-rights boundaries, not by individual attitude alone."
+        },
+        {
+          "id": "decisionRightRedesign",
+          "prompt": "Which decision-right change best addresses the cross-depot exception problem?",
+          "options": [
+            "Keep all depot authority and add a monthly network dashboard for awareness.",
+            "Give a named network operations owner authority to rebalance loads and decide cross-depot exceptions, while depots retain local execution and safety responsibilities.",
+            "Remove all depot metrics and let depot managers coordinate informally by phone.",
+            "Transfer all exception decisions to carriers so Northstar avoids responsibility."
+          ],
+          "expected": "Give a named network operations owner authority to rebalance loads and decide cross-depot exceptions, while depots retain local execution and safety responsibilities.",
+          "feedback": "A dashboard without authority leaves escalation unchanged; removing measures loses guardrails; delegating to carriers without accountability shifts risk outside governance.",
+          "explanation": "The change gives authority to the role best placed to see the network trade-off while preserving local responsibilities and explicit accountability."
+        },
+        {
+          "id": "incentiveAndInformation",
+          "prompt": "Which combination of measures and information flow is most likely to change behaviour?",
+          "options": [
+            "Publish a monthly depot utilisation ranking and keep cross-depot data with regional managers.",
+            "Replace all local metrics with a single network reliability score and wait for behaviour to improve.",
+            "Provide a daily shared view of cross-depot load, carrier handoff delay, and exception status with a named data owner, while using network reliability and handoff delay as shared outcomes plus local cost and safety guardrails.",
+            "Add a small bonus for collaboration and keep the current 80/20 weighting and delayed reporting."
+          ],
+          "expected": "Provide a daily shared view of cross-depot load, carrier handoff delay, and exception status with a named data owner, while using network reliability and handoff delay as shared outcomes plus local cost and safety guardrails.",
+          "feedback": "Rankings and delayed data reinforce local optimisation; replacing local measures removes guardrails; a small bonus without information and authority is a weak intervention.",
+          "explanation": "Shared outcomes, local guardrails, and timely shared information connect the incentive to decisions depots can actually make."
+        },
+        {
+          "id": "escalationReview",
+          "prompt": "Which escalation and review trigger best fits the revised charter?",
+          "options": [
+            "Review annually, with no escalation threshold so managers use judgment.",
+            "Escalate every carrier delay directly to the depot manager and blame the depot in the monthly review.",
+            "Escalate handoff delays over 45 minutes to the named network operations lead within two hours; review the change monthly with a trigger if network reliability falls below target or depot cost variance exceeds 8%.",
+            "Escalate only when a customer complains publicly, and review the charter only after a missed quarter."
+          ],
+          "expected": "Escalate handoff delays over 45 minutes to the named network operations lead within two hours; review the change monthly with a trigger if network reliability falls below target or depot cost variance exceeds 8%.",
+          "feedback": "No threshold leaves escalation unclear; blame and public-complaint triggers are reactive and unfair; delaying review hides whether the change worked.",
+          "explanation": "A concrete escalation threshold, named authority, monthly review, and measurable trigger make the operating change testable and reversible."
+        }
+      ],
+      "calculations": [
+        {
+          "id": "currentCompositeScore",
+          "label": "Current composite depot score (80% × local utilisation 90 + 20% × network reliability 50)",
+          "answer": 82,
+          "tolerance": 0,
+          "unit": "points"
+        },
+        {
+          "id": "sharedCompositeScore",
+          "label": "Illustrative shared-weighted score (40% × local score 90 + 60% × network reliability 50)",
+          "answer": 66,
+          "tolerance": 0,
+          "unit": "points"
+        },
+        {
+          "id": "carrierHandoffDelayMinutes",
+          "label": "Illustrative monthly carrier handoff delay (400 delayed handoffs × 35 minutes)",
+          "answer": 14000,
+          "tolerance": 0,
+          "unit": "minutes per month"
+        }
+      ],
+      "fields": [
+        {
+          "id": "decisionRightsMap",
+          "label": "Decision-rights map: for rebalancing, exception approval, inventory release, and escalation, name the accountable owner, consulted parties, information holder, and affected parties",
+          "minLength": 60,
+          "minWords": 9
+        },
+        {
+          "id": "incentiveMap",
+          "label": "Incentive map: list formal metrics, informal incentives, information flows, local gains, and shifted costs",
+          "minLength": 50,
+          "minWords": 8
+        },
+        {
+          "id": "teamCharter",
+          "label": "Team charter: state purpose, interfaces with names, shared and local measures, escalation, and review trigger",
+          "minLength": 60,
+          "minWords": 9
+        },
+        {
+          "id": "changeRiskReview",
+          "label": "Change-risk review: identify integration toil, retaliation or surveillance risk, baseline behaviour to observe, and how you will revise the change",
+          "minLength": 50,
+          "minWords": 8
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 80,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-401-21-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which list names the core dimensions to map in organisational systems and team design?",
+        "explanation": "Organisation design includes decision rights, incentives, information flows, team dependencies and interfaces, measures, and escalation or review triggers.",
+        "difficulty": "easy",
+        "concept": "team-design dimensions",
+        "options": [
+          { "id": "a", "text": "Office layout, job titles, meeting cadence, and headcount" },
+          { "id": "b", "text": "Decision rights, incentives, information flows, team dependencies and interfaces, measures, and escalation or review triggers" },
+          { "id": "c", "text": "Budget codes, reporting lines, performance ratings, and annual goals" },
+          { "id": "d", "text": "Technical architecture, vendor contracts, support tickets, and release dates" }
+        ],
+        "correctOptionIds": ["b"]
+      },
+      {
+        "id": "ST-401-21-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "How do authority and responsibility differ in decision-rights design?",
+        "explanation": "Authority is the right to decide or act; responsibility is the obligation to perform and answer for outcomes. Confusing them creates accountability gaps.",
+        "difficulty": "easy",
+        "concept": "authority versus responsibility",
+        "options": [
+          { "id": "a", "text": "Authority is the right to decide or act; responsibility is the obligation to perform work and answer for outcomes" },
+          { "id": "b", "text": "Authority is the obligation to attend meetings; responsibility is the right to approve budgets" },
+          { "id": "c", "text": "Authority belongs to the org chart; responsibility belongs only to the finance team" },
+          { "id": "d", "text": "They are interchangeable terms for any person who is consulted on a decision" }
+        ],
+        "correctOptionIds": ["a"]
+      },
+      {
+        "id": "ST-401-21-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Northstar depots are measured on local utilisation while carriers absorb delay and customers experience network unreliability. Which incentive conflict does this create?",
+        "explanation": "Depots are rewarded for local utilisation while the cost of late handoffs lands on carriers and customers, so local optimisation is rational for the depot and harmful to the network.",
+        "difficulty": "medium",
+        "concept": "incentive conflict mapping",
+        "options": [
+          { "id": "a", "text": "Depot managers are rewarded for customer reliability and therefore refuse to share data" },
+          { "id": "b", "text": "Carriers are rewarded for network reliability and therefore delay handoffs to depots" },
+          { "id": "c", "text": "Customers are rewarded for depot utilisation and therefore order more late in the day" },
+          { "id": "d", "text": "Depots are rewarded for local utilisation, while delay and cost are shifted to carriers and the network with little or no penalty in the depot score" }
+        ],
+        "correctOptionIds": ["d"]
+      },
+      {
+        "id": "ST-401-21-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A depot holds back vehicles and delays a carrier handoff to protect its local utilisation score. Which diagnosis best fits?",
+        "explanation": "The depot improves its own local score by shifting delay and cost to carriers and customers, which is local optimisation rather than an individual attitude problem.",
+        "difficulty": "medium",
+        "concept": "local optimisation",
+        "options": [
+          { "id": "a", "text": "A minor scheduling error with no structural cause" },
+          { "id": "b", "text": "A clear alignment of local and network incentives" },
+          { "id": "c", "text": "Local optimisation: the depot improves its local score by shifting delay and cost outside its measure" },
+          { "id": "d", "text": "A privacy violation caused by sharing carrier data" }
+        ],
+        "correctOptionIds": ["c"]
+      },
+      {
+        "id": "ST-401-21-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Northern depots frequently need cross-depot load rebalancing that currently waits for a regional manager. Which change is the best decision-right redesign?",
+        "explanation": "A named network operations owner with authority to rebalance and decide cross-depot exceptions, supported by timely data, changes the actual decision right instead of adding a dashboard.",
+        "difficulty": "medium",
+        "concept": "decision-right redesign",
+        "options": [
+          { "id": "a", "text": "Keep authority with regional managers and add a monthly report showing delays" },
+          { "id": "b", "text": "Give a named network operations owner authority to rebalance loads and decide cross-depot exceptions, with depots retained for local execution and safety" },
+          { "id": "c", "text": "Ask depot managers to coordinate informally without changing measures or data access" },
+          { "id": "d", "text": "Remove all depot performance measures and let each depot set its own goals" }
+        ],
+        "correctOptionIds": ["b"]
+      },
+      {
+        "id": "ST-401-21-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Northstar’s leaders propose reorganising depots into a new division. Which analysis best compares an org-chart change with an incentive and decision-rights intervention?",
+        "explanation": "Reorganising without changing information, measures, and decision rights can reproduce local optimisation under new boundaries and add integration toil; behavioural changes require aligning those elements.",
+        "difficulty": "hard",
+        "concept": "org-chart versus incentive intervention",
+        "options": [
+          { "id": "a", "text": "The reorganisation is sufficient because reporting lines determine all behaviour" },
+          { "id": "b", "text": "Only bonus amounts matter; information flows and decision rights are irrelevant once pay changes" },
+          { "id": "c", "text": "The org chart should be ignored entirely because structure never affects interfaces or ownership" },
+          { "id": "d", "text": "Reorganising without changing information, measures, and decision rights can recreate local optimisation under new boundaries and add integration toil; combine shared outcomes, timely data, and explicit exception rights" }
+        ],
+        "correctOptionIds": ["d"]
+      },
+      {
+        "id": "ST-401-21-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "Which pattern most clearly signals blame shifting across a team interface?",
+        "explanation": "Blame shifting appears when handoff failures recur, each side blames the other, no interface owner is named, and escalation timing is vague.",
+        "difficulty": "medium",
+        "concept": "blame shifting",
+        "options": [
+          { "id": "a", "text": "Handoff failures recur, each team blames the other, no one owns the interface, and escalation timing is described as “as soon as possible”" },
+          { "id": "b", "text": "An interface owner records delays and escalates within a named time threshold" },
+          { "id": "c", "text": "Teams review shared reliability data together and agree a corrective action" },
+          { "id": "d", "text": "A decision right is documented and tested against observed behaviour" }
+        ],
+        "correctOptionIds": ["a"]
+      },
+      {
+        "id": "ST-401-21-Q8",
+        "type": "multi-select",
+        "cognitiveLevel": "artifact",
+        "question": "Review this charter fragment: “Carrier handoff interface: owned by operations generally; escalation: as soon as possible. Depot cost guardrail: monthly review owned by the finance partner. Cross-depot exception decisions: network operations lead.” Which two findings are interface or accountability gaps?",
+        "explanation": "The handoff interface lacks a named accountable owner and the escalation has no time threshold; the cost guardrail and exception decision right are already specified.",
+        "difficulty": "medium",
+        "concept": "interface ownership critique",
+        "options": [
+          { "id": "a", "text": "The depot cost guardrail has a named monthly review owner" },
+          { "id": "b", "text": "The carrier handoff interface has no named accountable owner" },
+          { "id": "c", "text": "Escalation is described as “as soon as possible” with no time threshold or trigger" },
+          { "id": "d", "text": "Cross-depot exception decisions name the network operations lead" }
+        ],
+        "correctOptionIds": ["b", "c"]
+      },
+      {
+        "id": "ST-401-21-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "A new Northstar charter says depots will collaborate on shared reliability. In practice, depot managers still override network rebalancing requests, cross-depot data arrives a day late, and depot bonuses still depend overwhelmingly on local utilisation. Which evaluation is best?",
+        "explanation": "Observed decisions reveal that decision rights, information flow, and incentives still support local optimisation, so the charter is not operating as designed.",
+        "difficulty": "hard",
+        "concept": "charter evaluation against behaviour",
+        "options": [
+          { "id": "a", "text": "The charter is working because collaboration is written in the purpose statement" },
+          { "id": "b", "text": "The charter is irrelevant because only individual attitudes matter" },
+          { "id": "c", "text": "The charter is not aligned with observed decision rights, information flow, and incentives; redesign authority, data timing, and measures before expecting collaborative behaviour" },
+          { "id": "d", "text": "The charter is working because network reliability is mentioned in monthly reports" }
+        ],
+        "correctOptionIds": ["c"]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S2",
+      "title": "Peter M. Senge, *The Fifth Discipline: The Art and Practice of the Learning Organization* (rev. ed., Doubleday, 2006)"
+    },
+    {
+      "id": "S3",
+      "title": "Peter Checkland, *Systems Thinking, Systems Practice* (Wiley, 1981; 1999 edition with soft systems methodology)"
+    },
+    {
+      "id": "S1",
+      "title": "Donella H. Meadows, *Thinking in Systems: A Primer* (Chelsea Green, 2008)"
+    },
+    {
+      "id": "S12",
+      "title": "Jay R. Galbraith, *Designing Organizations: Strategy, Structure, and Process at the Business Unit and Enterprise Levels* (Jossey-Bass; edition varies)"
+    }
+  ],
+  "evidenceOptions": {
+    "business": "Incentive and decision-rights map, team charter with measures and escalation, and change-risk review.",
+    "technical": "Ownership and interface map with operational escalation paths, data ownership, and dependency measures."
+  },
+  "casePacks": ["northstar", "aster", "meridian"]
+}

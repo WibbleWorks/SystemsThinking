@@ -1,0 +1,53 @@
+{
+  "title": "Starting-point diagnostic",
+  "ungraded": true,
+  "locksContent": false,
+  "instructions": "Choose the option that best describes your current experience. This is ungraded and never locks course content; it only suggests optional support.",
+  "areas": [
+    {
+      "id": "terminology",
+      "question": "How confident are you with systems-thinking terminology?",
+      "options": ["I am new to these terms", "I know some terms", "I am confident using them"],
+      "support": "Use the selected response to choose optional terminology support; no response restricts access.",
+      "optionSupport": [
+        "Start with the glossary and Level 101 foundation lessons before attempting transfer exercises.",
+        "Skim glossary terms, then use lesson outcomes to focus practice on unfamiliar concepts.",
+        "Use terminology as a reference while focusing effort on boundary, evidence, and design judgements."
+      ]
+    },
+    {
+      "id": "artifacts",
+      "question": "How comfortable are you reading causal diagrams, maps, service blueprints, and economic models?",
+      "options": ["I need guided examples", "I can read them with support", "I can critique them independently"],
+      "support": "Use the selected response to choose optional artifact-reading support; no response restricts access.",
+      "optionSupport": [
+        "Work through worked examples and text alternatives before attempting independent diagrams or models.",
+        "Use the artifact templates with a checklist, then explain one causal loop, map, or blueprint unaided.",
+        "Attempt independent diagram and model critique, then compare your reasoning against model answers."
+      ]
+    },
+    {
+      "id": "evidenceFormat",
+      "question": "Which evidence format do you prefer for your first artifact?",
+      "options": ["Business canvas or decision memo", "Technical specification or model", "A mix of both"],
+      "support": "Both routes address the same outcomes; choose the format that helps you explain evidence and accountability.",
+      "optionSupport": [
+        "Choose the business canvas or decision memo route and interpret technical evidence in plain language.",
+        "Choose the technical specification or model route and explain business outcomes and affected parties.",
+        "Combine both routes, assigning each dossier section the format that best demonstrates evidence and accountability."
+      ]
+    },
+    {
+      "id": "reviewTopics",
+      "question": "Which prerequisite topics should you review first?",
+      "options": ["Systems and stakeholders", "Feedback and modelling", "Strategy, Wardley, and risk", "No specific topic yet"],
+      "support": "Use the selected response to choose a review path; no diagnostic response restricts access.",
+      "optionSupport": [
+        "Review Level 101 boundary, stakeholder, and problem-statement lessons covering purpose, incentives, and authority.",
+        "Review stock/flow, causal-loop, archetype, and simulation lessons covering feedback and delays.",
+        "Review Level 301–401 options, Wardley Mapping, positioning, economics, service design, pre-mortems, and governance lessons.",
+        "Browse lesson outcomes and source notes, then choose a review path; no diagnostic response restricts access."
+      ]
+    }
+  ]
+}

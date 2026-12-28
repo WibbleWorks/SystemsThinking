@@ -1,0 +1,549 @@
+{
+  "id": "ST-201-12",
+  "number": 12,
+  "level": "201",
+  "title": "Representing Options: Strategy, Service, and Architecture Cards",
+  "subtitle": "Make one option legible and challengeable across three matched cards with shared assumptions and decision fields",
+  "estimatedMinutes": 45,
+  "difficulty": "Intermediate",
+  "prerequisites": [
+    "ST-201-11"
+  ],
+  "outcomes": [
+    "Represent one option consistently on strategy, service, and architecture cards.",
+    "Detect missing or contradictory assumptions across the three cards.",
+    "Compare options using a shared set of decision fields."
+  ],
+  "concepts": [
+    "strategy card",
+    "service card",
+    "architecture card",
+    "option identity",
+    "assumption version",
+    "cross-card coherence",
+    "service commitment",
+    "shared decision fields"
+  ],
+  "openingExample": "Three Northstar proposals all call themselves an ‘operations copilot’, but one changes customer promises, one changes carrier collaboration, and one only adds a drafting tool for controllers. Matching strategy, service, and architecture cards expose that these are not the same option and help the team compare them on common fields rather than on the shared label.",
+  "businessLens": "The strategy card states the diagnosis, beneficiary, value mechanism, resources, risks, and measures. The service card states the user journey, channels, human responsibilities, and service commitments. Business learners use these cards to test whether a claimed value mechanism is matched by an actual service experience and whether the measures reward the intended outcome rather than local activity.",
+  "technicalLens": "The architecture card states components, data and control flows, dependencies, non-functional needs, and failure behaviour. Technical learners use it to test whether the service commitments can be sustained under realistic conditions and whether the architecture is silently prescribing a strategy. All three cards carry the same option ID and assumption version so contradictions cannot hide behind separate documents.",
+  "content": [
+    {
+      "heading": "Three cards for one option",
+      "body": "<p>A matched card set represents one option on three complementary views. The <strong>strategy card</strong> explains why the option should work: diagnosis, intended beneficiary, value mechanism, required resources, main risks, and measures. The <strong>service card</strong> explains how the beneficiary experiences it: user journey, channels, human responsibilities, service commitments, and fallback or escalation paths. The <strong>architecture card</strong> explains what must be true technically: components, data and control flows, dependencies, non-functional needs, failure behaviour, and safeguards.</p><p>Every card carries the same <strong>option ID</strong>, <strong>assumption version</strong>, date, and owner. That sounds administrative until the cards disagree: one card may say status data is shared in real time while another assumes a daily batch. Versioning makes the contradiction visible and traceable. Cards are summaries for comparison, not exhaustive specifications, so use enough detail to test coherence without turning each card into a separate project plan.</p>"
+    },
+    {
+      "heading": "Check coherence across the three cards",
+      "body": "<p>Cross-check the mechanism chain. If the strategy card claims fewer delivery exceptions through joint carrier handling, the service card should assign responsibility for joint exception handling, and the architecture card should provide the shared status and audit interfaces that let both parties see and act on the same exception. If the strategy claims faster responses through a human-approved copilot, the service card should define who reviews drafts and the architecture card should provide authoritative policy context, provenance, and permission controls.</p><p>Look for four common breaks: a service commitment with no technical capability or control behind it; an architecture choice that assumes a different diagnosis or value mechanism; measures that do not match the claimed outcome; and hidden assumptions present on one card but contradicted on another. Each card should be readable on its own, but its claims must survive being read together. Where a contradiction appears, resolve it by revising the assumption, scope, commitment, control, or option itself, and record the change.</p>"
+    },
+    {
+      "heading": "Avoid lock-in and incomparable formats",
+      "body": "<p>An architecture card can silently prescribe strategy when it names a specific platform, integration pattern, or workflow before the diagnosis and value mechanism are settled. That does not mean architecture should wait until everything else is fixed; technical constraints are legitimate evidence that can reshape an option. The safeguard is to make the dependency explicit and compare options that differ in mechanism before committing to a technical pattern.</p><p>Incomparable option formats create another failure: one option gets a detailed ten-page case while another gets a single slide, so the detailed option appears stronger simply because it has more words. Use a shared set of decision fields across options: diagnosis, beneficiary, value mechanism, service commitment, required capability and control, main risk, reversibility, evidence status, and open assumptions. Detail should answer those fields, not expand unevenly across options.</p>"
+    },
+    {
+      "heading": "Compare options with shared fields",
+      "body": "<p>When comparing options, read across the same field on each card set. Ask which option changes which mechanism, who owns the commitment, what control makes the promise credible, what would cause failure, whether the commitment is reversible, and which assumptions remain open. Note where an option is stronger on one field and weaker on another rather than collapsing everything into a single score too early.</p><p>Use the card set to expose hidden assumptions and contradictions for later evaluation. Store card sets together with their assumption version and supporting evidence, and record which option fields changed since the previous version. The goal is not more documentation; it is a fair, challengeable representation that lets business and technical reviewers see the same option and make a real comparison.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Northstar wants to compare a carrier-collaboration option with an internal drafting copilot. The team writes a complete card set for the carrier-collaboration option before comparing it on shared fields.",
+    "steps": [
+      "Write the strategy card: diagnosis is that late-order exceptions are handled separately by Northstar and carriers, causing rework and delays; beneficiary is customers and operations controllers; value mechanism is joint exception handling with a single exception queue; measures include exception cycle time and carrier on-time performance.",
+      "Write the service card: journey is customer promise → confirmed exception → joint review with carrier → revised delivery commitment communicated to customer; human responsibility is a named operations controller and carrier contact; commitment is an update within an agreed window.",
+      "Write the architecture card: shared status interface, exception event contract, audit log, and permission model; non-functional needs include freshness and availability; failure behaviour includes fallback to manual phone escalation if the shared queue is unavailable.",
+      "Cross-check: the strategy claims fewer exceptions, the service card assigns joint handling, and the architecture card supplies shared status and audit interfaces. A gap appears because the architecture card has no freshness control for carrier status, so add a freshness monitor and owner to the architecture card and align the service commitment.",
+      "Compare with the drafting copilot using the same fields: beneficiary, mechanism, commitment, control, risk, reversibility, and open assumptions. Record that the copilot mainly reduces controller drafting time, while the carrier option changes the cross-organisational exception mechanism."
+    ],
+    "result": "The carrier-collaboration option has a coherent three-card set with resolved freshness gap. On shared fields it differs clearly from the drafting copilot in mechanism, ownership, and boundary, so reviewers can compare them fairly without treating the shared ‘copilot’ label as meaningful."
+  },
+  "exercise": {
+    "guided": [
+      "Complete strategy, service, and architecture cards for a fully specified example option, carrying the same option ID and assumption version on all three cards.",
+      "Shade one field on each card that needs evidence or an owner, and write a one-line check that links each service commitment to a technical control."
+    ],
+    "variation": [
+      "Convert a business-led strategy card into service and architecture cards, and resolve at least two gaps between them.",
+      "Record the assumption version change and what evidence or decision caused each revision."
+    ],
+    "transfer": [
+      "Produce matched card sets for at least three genuinely different selected-case options using shared decision fields.",
+      "Cross-check each set for contradictions, missing assumptions, unsupported commitments, and hidden architecture lock-in.",
+      "Compare the options on the shared fields without rewarding unnecessary detail, and list the open assumptions that evaluation must test."
+    ]
+  },
+  "misconception": {
+    "claim": "More detail makes a better card, and each card can stand alone.",
+    "selfCheck": "Cross-check option ID, assumption version, diagnosis, owners, measures, commitments, controls, and failure behaviour across all three cards. Ask whether a claim on one card is supported by a mechanism on another and whether every option is presented at the same level of detail."
+  },
+  "failureModes": [
+    {
+      "mode": "Architecture silently prescribes strategy",
+      "signal": "The architecture card fixes a platform or workflow before the diagnosis and value mechanism are settled, and alternatives are framed around that architecture.",
+      "response": "Make the architectural assumption explicit, return to the diagnosis, and compare mechanism-different options on shared fields before committing to the architecture."
+    },
+    {
+      "mode": "Unsupported service promises",
+      "signal": "The service card commits to a response or accuracy level that the architecture card’s capabilities, controls, and failure behaviour cannot sustain.",
+      "response": "Trace the commitment to specific capabilities and controls, add fallback and transparency, or revise the commitment and record the decision."
+    },
+    {
+      "mode": "Hidden assumptions and version drift",
+      "signal": "Cards use different option IDs or assumption versions, or one card assumes real-time data while another assumes batch updates.",
+      "response": "Reconcile IDs and versions, list the conflicting assumptions side by side, and resolve them with an owner and evidence before comparing options."
+    },
+    {
+      "mode": "Incomparable formats that reward detail",
+      "signal": "One option has long detailed cards while another has short cards, and reviewers treat length as evidence of quality.",
+      "response": "Normalise every option to the same shared decision fields and evaluate coherence, evidence, control strength, and risk rather than document volume."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "Strategy and service cards with diagnosis, beneficiary, value mechanism, commitments, investment rationale, measures, and stakeholder responsibilities.",
+    "technical": "Architecture cards with components, interfaces, data contracts, control ownership, non-functional requirements, failure behaviour, and links to supporting evidence."
+  },
+  "lab": {
+    "type": "option-cards",
+    "title": "Northstar Card Coherence Review: Three ‘Copilot’ Proposals",
+    "description": "Review a mismatched set of strategy, service, and architecture cards for Northstar options. Detect contradictions and hidden assumptions, align measures and controls, assess comparability, and rewrite a coherent matched card set.",
+    "data": {
+      "scenario": "Northstar’s leadership has three proposals all labelled ‘operations copilot’. Option NS-A promises customers proactive exception notices. Option NS-B proposes joint carrier exception handling. Option NS-C adds a drafting assistant for controllers. Draft cards show mismatched IDs and assumption versions: the NS-B strategy card assumes carriers share real-time status, the NS-B service card promises updates ‘as soon as data arrives’ with a two-hour exception response, and the NS-B architecture card relies on a daily batch status file with no freshness monitor or evening fallback. A vendor demonstration has already locked the architecture card to a single-carrier workflow before the diagnosis was agreed. Option NS-B affects about 300 exceptions per week; roughly 30 percent are expected to need joint handling, averaging 8 minutes each.",
+      "artifact": "A coherent strategy, service, and architecture card set for one option with shared option ID and assumption version, resolved contradictions, aligned measures and controls, and a shared-field comparison note.",
+      "evidence": [
+        "NS-B strategy diagnosis: separate Northstar and carrier exception handling causes rework and late-order delays.",
+        "NS-B strategy claim: fewer exceptions through joint exception handling with one shared exception queue.",
+        "NS-B service promise: exception update within two hours and a named Northstar controller plus carrier contact.",
+        "NS-B architecture draft: daily batch status file, no freshness monitor, and no evening fallback; architecture card ID says NS-C and assumption version v1 while strategy says NS-B v2.",
+        "Architecture card names a single-carrier workflow chosen during a vendor demonstration before diagnosis was agreed.",
+        "NS-B affects about 300 exceptions per week; roughly 30 percent are expected to need joint handling, averaging 8 minutes each."
+      ],
+      "decisions": [
+        {
+          "id": "optionIdentity",
+          "prompt": "Three proposals are all called ‘operations copilot’. What best explains why they are not the same option?",
+          "options": [
+            "They use different product names, so they should be compared by vendor reputation",
+            "They differ in beneficiary, value mechanism, ownership, and service commitment, which only become visible on matched cards",
+            "They all use software, so they are variants of one option",
+            "They have different budgets, which is the only strategic difference"
+          ],
+          "expected": "They differ in beneficiary, value mechanism, ownership, and service commitment, which only become visible on matched cards",
+          "feedback": "A shared label or budget does not define an option. The cards show different mechanisms, beneficiaries, and commitments, which is what makes them genuinely different.",
+          "explanation": "The three proposals change different things: customer promises, carrier collaboration, or controller drafting. Matched cards expose those differences."
+        },
+        {
+          "id": "crossCardMismatch",
+          "prompt": "Which statement identifies the central contradiction in the NS-B card set?",
+          "options": [
+            "The service card promises a two-hour exception update and named joint owners, while the architecture card supplies only a daily batch file with no freshness monitor or evening fallback",
+            "The strategy card names a beneficiary, while the architecture card lists components",
+            "The service card names a controller, while the strategy card states a diagnosis",
+            "The architecture card carries an option ID, which duplicates the strategy card ID"
+          ],
+          "expected": "The service card promises a two-hour exception update and named joint owners, while the architecture card supplies only a daily batch file with no freshness monitor or evening fallback",
+          "feedback": "Naming beneficiaries, diagnosis, components, and shared IDs is normal practice. The contradiction is between the two-hour service commitment and the daily batch capability with no fallback.",
+          "explanation": "The service promise cannot be sustained by the architecture card. Either the capability and controls need revision or the commitment must change."
+        },
+        {
+          "id": "alignmentChoice",
+          "prompt": "Which measure and control pair best aligns with the NS-B service promise?",
+          "options": [
+            "Measure portal page views and control by adding a monthly satisfaction survey",
+            "Measure controller login counts and control by reminding carriers to send files daily",
+            "Measure exception cycle time and update freshness, with a named owner, a freshness monitor, and an evening manual escalation fallback",
+            "Measure the number of vendor features demonstrated and control by training slides"
+          ],
+          "expected": "Measure exception cycle time and update freshness, with a named owner, a freshness monitor, and an evening manual escalation fallback",
+          "feedback": "Page views, logins, and feature counts are activity measures that do not reveal whether the two-hour commitment is met, and surveys alone do not control failure.",
+          "explanation": "The measures reflect the two-hour update promise and the control makes stale data visible and provides a fallback when the shared feed fails."
+        },
+        {
+          "id": "assumptionConflict",
+          "prompt": "The strategy card assumes carriers share real-time status, while the architecture card specifies a daily batch file. What is the best resolution?",
+          "options": [
+            "Add a statement to the strategy card that real-time is ‘preferably’ true and leave the service promise unchanged",
+            "Ignore the conflict because strategy and architecture cards serve different audiences",
+            "Remove the service commitment so no assumption can be contradicted",
+            "Record the conflicting assumptions on one versioned card set, agree a carrier data contract and realistic freshness target, add a freshness control and fallback, and revise the service commitment if needed"
+          ],
+          "expected": "Record the conflicting assumptions on one versioned card set, agree a carrier data contract and realistic freshness target, add a freshness control and fallback, and revise the service commitment if needed",
+          "feedback": "Weakening wording or hiding the conflict leaves the promise unsupported. Deleting the commitment avoids the problem rather than designing a coherent service.",
+          "explanation": "Contradictory assumptions must be surfaced, versioned, and resolved through a shared decision that aligns the strategy assumption, service commitment, and architecture capability."
+        },
+        {
+          "id": "architectureLockIn",
+          "prompt": "The architecture card fixes a single-carrier workflow chosen during a vendor demonstration before the diagnosis was agreed. What is the main risk?",
+          "options": [
+            "None, because a vendor demonstration provides strong evidence for the best workflow",
+            "The architecture is silently prescribing strategy and narrowing the options to the demonstrated pattern, so other mechanisms cannot be compared fairly",
+            "The card has too few components and needs more technical detail before any strategy discussion",
+            "The vendor should have provided a longer slide deck"
+          ],
+          "expected": "The architecture is silently prescribing strategy and narrowing the options to the demonstrated pattern, so other mechanisms cannot be compared fairly",
+          "feedback": "A demonstration is not evidence of strategic fit. Adding detail or slides would deepen the lock-in rather than fix the sequence.",
+          "explanation": "Technical choices made before the diagnosis and option comparison can frame the problem around one product. The assumption should be made explicit and alternatives compared on shared fields."
+        },
+        {
+          "id": "comparabilityJudgment",
+          "prompt": "Option A has an eight-page architecture card, while Options B and C have one-page cards. Which comparison practice is best?",
+          "options": [
+            "Reward Option A because it has the most detail and therefore the strongest plan",
+            "Compare all options using the same shared decision fields and assumption version, judging coherence, mechanism, control strength, risk, and reversibility rather than document length",
+            "Ask each option owner to write as much as possible so the lengths match",
+            "Compare options only on cost because card detail is subjective"
+          ],
+          "expected": "Compare all options using the same shared decision fields and assumption version, judging coherence, mechanism, control strength, risk, and reversibility rather than document length",
+          "feedback": "Detail volume is not evidence quality and can hide gaps. Matching long documents would waste effort, and cost-only comparison ignores mechanism and risk.",
+          "explanation": "Shared fields make options comparable on substance rather than volume, and assumption versions ensure the comparison is against the same basis."
+        },
+        {
+          "id": "failureBehaviourGap",
+          "prompt": "The NS-B service card promises a two-hour exception update, but the architecture card’s failure behaviour says shared queue outages ‘wait until the next daily refresh’. What should change?",
+          "options": [
+            "Add a fallback such as an evening manual escalation path and outage alert to the architecture card, and adjust the service commitment or staffing to match what can be sustained",
+            "Delete the failure behaviour field so the architecture card only shows the happy path",
+            "Keep both statements because failure behaviour is only for engineers",
+            "Change the option ID on the architecture card so the mismatch disappears"
+          ],
+          "expected": "Add a fallback such as an evening manual escalation path and outage alert to the architecture card, and adjust the service commitment or staffing to match what can be sustained",
+          "feedback": "Deleting failure behaviour hides the gap, and changing the ID does not fix the unsupported promise. The service and architecture cards must agree on degraded conditions.",
+          "explanation": "Failure behaviour is part of the service commitment. The architecture card needs a fallback and alert, or the promise and resourcing need revision."
+        }
+      ],
+      "calculations": [
+        {
+          "id": "jointHandlingHours",
+          "label": "Estimated weekly time for joint handling of NS-B exceptions, in hours per week (300 exceptions, 30 percent joint, 8 minutes each)",
+          "answer": 12,
+          "tolerance": 0,
+          "unit": "hours per week"
+        }
+      ],
+      "fields": [
+        {
+          "id": "threeCards",
+          "label": "Write matched strategy, service, and architecture card entries for one Northstar option using the same option ID and assumption version, covering diagnosis, beneficiary, value mechanism, journey, human responsibilities, commitments, components, controls, and failure behaviour",
+          "minLength": 170,
+          "minWords": 26
+        },
+        {
+          "id": "contradictionFix",
+          "label": "Identify one cross-card contradiction or unsupported promise in the scenario, explain what does not fit, and state the revision that resolves it",
+          "minLength": 100,
+          "minWords": 15
+        },
+        {
+          "id": "sharedComparison",
+          "label": "Name the shared fields you would use to compare two options and explain why they prevent a detailed card set from automatically winning",
+          "minLength": 90,
+          "minWords": 14
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 70,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-201-12-Q1",
+        "type": "multi-select",
+        "cognitiveLevel": "recall",
+        "question": "Which THREE statements correctly describe the purposes of the strategy, service, and architecture cards?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The strategy card states diagnosis, beneficiary, value mechanism, resources, risks, and measures"
+          },
+          {
+            "id": "b",
+            "text": "The service card states user journey, channels, human responsibilities, and service commitments"
+          },
+          {
+            "id": "c",
+            "text": "The architecture card states components, data and control flows, dependencies, non-functional needs, and failure behaviour"
+          },
+          {
+            "id": "d",
+            "text": "Each card should use a different option ID so the views can be compared independently"
+          },
+          {
+            "id": "e",
+            "text": "The architecture card should define the beneficiary and value mechanism, while the strategy card lists component dependencies"
+          }
+        ],
+        "correctOptionIds": [
+          "a",
+          "b",
+          "c"
+        ],
+        "explanation": "The three cards represent strategy, service experience, and technical architecture of the same option. They share one option ID and assumption version; responsibilities are not swapped between strategy and architecture.",
+        "difficulty": "Easy",
+        "concept": "Three card purposes"
+      },
+      {
+        "id": "ST-201-12-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which item belongs on an architecture card rather than a strategy card?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The intended beneficiary and the value mechanism expected to reduce missed follow-ups across clinics and community partners"
+          },
+          {
+            "id": "b",
+            "text": "Dependencies, data and control flows, and failure behaviour under degraded conditions"
+          },
+          {
+            "id": "c",
+            "text": "The diagnosis of why current service performance falls short"
+          },
+          {
+            "id": "d",
+            "text": "The main strategic risks and the measures of beneficiary outcome"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "Architecture cards carry components, flows, dependencies, non-functional needs, and failure behaviour. Diagnosis, beneficiary, value mechanism, and strategic measures belong on the strategy card.",
+        "difficulty": "Easy",
+        "concept": "Strategy versus architecture content"
+      },
+      {
+        "id": "ST-201-12-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "An Aster strategy card says shared care coordination will reduce missed follow-ups. The service card says a named coordinator confirms the next step with the patient within two working days. Which architecture card entry completes a coherent set?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A monthly survey of clinic staff satisfaction with the coordination programme, plus a summary of patient attendance trends and partner meeting minutes across all sites"
+          },
+          {
+            "id": "b",
+            "text": "A marketing page describing the coordination programme to patients"
+          },
+          {
+            "id": "c",
+            "text": "A list of all clinics in the network with their opening hours"
+          },
+          {
+            "id": "d",
+            "text": "A shared follow-up task list, an alert after two working days without confirmation, and a manual fallback when a partner feed is unavailable"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "The architecture card needs the capability and control that make the two-day confirmation commitment credible: shared status visibility, an overdue alert, and fallback when data is unavailable.",
+        "difficulty": "Medium",
+        "concept": "Completing a matched card set"
+      },
+      {
+        "id": "ST-201-12-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A Northstar card set says on the strategy card that proactive exception notices will reduce late surprises. The service card promises notice within one hour of a confirmed exception. The architecture card relies on a carrier batch file that updates once daily and has no exception-alert path. What is the main cross-card contradiction?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The one-hour notice promise is not supported by the daily batch capability or any alert control, so promise and architecture cannot both stand"
+          },
+          {
+            "id": "b",
+            "text": "The strategy card mentions late surprises, which is a customer concern rather than a diagnosis, so it belongs on the service card instead of on a strategy card alongside beneficiary and measures"
+          },
+          {
+            "id": "c",
+            "text": "The architecture card names a batch file, which is too technical for a card set"
+          },
+          {
+            "id": "d",
+            "text": "The service card should not name a time window because commitments belong only on the strategy card"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "A one-hour promise requires freshness and alert capability that a daily batch file cannot supply. The cards contradict each other on feasibility and need a revised capability, control, or commitment.",
+        "difficulty": "Medium",
+        "concept": "Detecting cross-card contradiction"
+      },
+      {
+        "id": "ST-201-12-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A Meridian service card promises that every exception receives a response within two hours. Which measure and control pair best aligns with that commitment?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Measure weekly portal logins and control by adding a reminder banner and monthly report to managers about platform adoption and usage"
+          },
+          {
+            "id": "b",
+            "text": "Measure the number of policy documents uploaded and control by annual training"
+          },
+          {
+            "id": "c",
+            "text": "Measure elapsed time from confirmed exception to first response and resolution, with a queue-age alert, named owner, and escalation"
+          },
+          {
+            "id": "d",
+            "text": "Measure employee satisfaction with the case tool and control by purchasing more licences"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "The measure tracks the actual commitment, and the queue-age alert, owner, and escalation control make breaches visible and actionable. Activity measures and licences do not demonstrate response timeliness.",
+        "difficulty": "Medium",
+        "concept": "Aligning measures and controls"
+      },
+      {
+        "id": "ST-201-12-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Two Meridian options are represented on matched cards. Option 1 uses an internal copilot to assemble evidence and draft responses; Option 2 simplifies policy rules so fewer requests need manual review. Which comparison best uses shared decision fields?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Option 1 is better because its architecture card lists more components, integrations, data flows, and failure controls than Option 2, showing a more thorough, better-evidenced technical design that reviewers can trust to deliver value with lower implementation risk and stronger control coverage"
+          },
+          {
+            "id": "b",
+            "text": "Option 1 speeds existing reviews through drafting support while keeping review demand; Option 2 cuts review demand by simplifying rules but needs policy-owner agreement; compare controls, risk, reversibility, and evidence"
+          },
+          {
+            "id": "c",
+            "text": "Option 2 is better because policy change is always more strategic than automation"
+          },
+          {
+            "id": "d",
+            "text": "The options cannot be compared because one is a tool and the other is a rule"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "A shared-field comparison articulates the different mechanisms and the different assumptions, controls, and risks each requires. It avoids rewarding detail or declaring one type of option inherently superior.",
+        "difficulty": "Hard",
+        "concept": "Comparing options on shared fields"
+      },
+      {
+        "id": "ST-201-12-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "A team starts option work by selecting a single vendor platform and configuring its workflow. Only later do they write a strategy card to justify the choice. What failure does this illustrate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Good technical leadership, because architecture constraints should always come first and strategy should be written to match the selected platform"
+          },
+          {
+            "id": "b",
+            "text": "Incomparable option formats, because the strategy card was written late"
+          },
+          {
+            "id": "c",
+            "text": "A missing service card, because service design comes before strategy"
+          },
+          {
+            "id": "d",
+            "text": "Architecture-led solution lock-in: an early technical choice has silently prescribed the strategy and narrowed the options to fit the platform"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "Architecture can inform strategy, but choosing a platform and workflow before the diagnosis and alternatives are framed locks the team into one option. The strategy card then rationalises the choice instead of guiding it.",
+        "difficulty": "Medium",
+        "concept": "Architecture-led lock-in"
+      },
+      {
+        "id": "ST-201-12-Q8",
+        "type": "multi-select",
+        "cognitiveLevel": "artifact",
+        "question": "Reviewing a card set, which TWO issues indicate hidden assumptions or cross-card incoherence that must be fixed before comparison?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The strategy card carries option ID NS-B and assumption version v2, while the architecture card carries NS-C and version v1"
+          },
+          {
+            "id": "b",
+            "text": "The service card promises two-hour exception updates, while the architecture card has only a daily batch feed with no alert or fallback"
+          },
+          {
+            "id": "c",
+            "text": "All three cards use the same shared decision fields for beneficiary, commitments, controls, risk, and reversibility"
+          },
+          {
+            "id": "d",
+            "text": "The architecture card states its failure behaviour and control ownership"
+          },
+          {
+            "id": "e",
+            "text": "The strategy card records a main risk and a beneficiary measure"
+          }
+        ],
+        "correctOptionIds": [
+          "a",
+          "b"
+        ],
+        "explanation": "Mismatched IDs and assumption versions signal version drift, and an unsupported service promise signals cross-card incoherence. Using shared fields and recording risks, measures, failure behaviour, and ownership are good practice.",
+        "difficulty": "Medium",
+        "concept": "Card artifact critique"
+      },
+      {
+        "id": "ST-201-12-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Option A’s card set is fifteen pages long and names many components and vendors. Option B’s card set is two pages and clearly links its diagnosis, commitment, control, failure behaviour, and open assumptions. How should reviewers assess comparability?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Judge both on shared decision fields and a coherent mechanism chain, treating extra detail and component names as unearned unless they answer a field with evidence"
+          },
+          {
+            "id": "b",
+            "text": "Choose Option A because more detail always means a more thorough design and demonstrates that the team has considered more failure modes, controls, and dependencies than a concise card set"
+          },
+          {
+            "id": "c",
+            "text": "Ask Option B to add at least ten more pages so the cards look equally serious"
+          },
+          {
+            "id": "d",
+            "text": "Ignore both card sets and compare only the vendor names"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Comparability depends on shared fields, coherence, evidence, control strength, risk, and reversibility, not document volume. Extra detail matters only when it substantiates a required decision field.",
+        "difficulty": "Hard",
+        "concept": "Comparability without detail bias"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S6",
+      "title": "Richard P. Rumelt, Good Strategy Bad Strategy: The Difference and Why It Matters (Crown Business, 2011)"
+    },
+    {
+      "id": "S9",
+      "title": "Mary Jo Bitner, Amy L. Ostrom, and Felicia N. Morgan, “Service Blueprinting: A Practical Technique for Service Innovation,” California Management Review 50(3) (2008)"
+    },
+    {
+      "id": "S17",
+      "title": "Eric L. Trist and Kenneth W. Bamforth, “Some Social and Psychological Consequences of the Longwall Method of Coal-Getting,” Human Relations 4(1) (1951)"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ]
+}

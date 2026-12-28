@@ -1,0 +1,522 @@
+{
+  "id": "ST-301-17",
+  "number": 17,
+  "level": "301",
+  "title": "Service Blueprints and Socio-Technical Architecture",
+  "subtitle": "Connect visible experience to backstage work, roles, technology, and degraded paths",
+  "estimatedMinutes": 45,
+  "difficulty": "advanced",
+  "prerequisites": [
+    "ST-301-16"
+  ],
+  "outcomes": [
+    "Produce a blueprint showing user actions, frontstage/backstage work, handoffs, and supporting technology.",
+    "Assign socio-technical responsibilities and at least one failure/escalation path.",
+    "Explain how the blueprint changes a business or technical design decision."
+  ],
+  "concepts": [
+    "service blueprint layers",
+    "line of visibility",
+    "frontstage and backstage work",
+    "handoffs and ownership",
+    "socio-technical roles",
+    "degraded operation and escalation",
+    "invisible labour"
+  ],
+  "openingExample": "An Aster patient sees a reminder, but safe delivery depends on coordinator verification, consent, current guidance, and an escalation route. The visible message is only the tip of the service system; the backstage work and technology determine whether the promise is safe.",
+  "businessLens": "Blueprints connect experience to channels, human work, policies, handoffs, service measures, and accountability, including invisible labour. A service promise that ignores verification, escalation, or weekend capacity is not an operating commitment the organisation can keep.",
+  "technicalLens": "The same artifact maps applications, data provenance, permissions, integrations, monitoring, and degraded operation. Architecture diagrams alone omit the human service around them, and technology fallbacks that bypass privacy or safety controls create new harm.",
+  "content": [
+    {
+      "heading": "From user journey to full service blueprint",
+      "body": "<p>A user journey shows what a person experiences. A service blueprint adds the work behind that experience: frontstage human actions, backstage work, handoffs, supporting processes and technology, evidence of service, measures, and lines of visibility and interaction.</p><p>Why this matters: the visible reminder may look simple while its safety depends on consent, provenance checking, current guidance, draft verification, and an escalation owner. Mapping only the screen hides the workload and accountability that make the service real. Blueprints make invisible labour and cross-team dependencies visible enough to budget, assign, and test.</p><ul><li><strong>User actions:</strong> what the patient or customer does.</li><li><strong>Frontstage work:</strong> visible staff or channel actions.</li><li><strong>Backstage work:</strong> unseen verification, preparation, and handoffs.</li><li><strong>Supporting technology:</strong> apps, data sources, permissions, and monitoring.</li></ul>"
+    },
+    {
+      "heading": "Socio-technical roles and accountability",
+      "body": "<p>A blueprint should assign responsibilities across people, process, policy, and technology. Name who verifies consent and provenance, who owns guidance freshness, who can stop or escalate a case, and who supports degraded operation. Roles can include the patient or carer, coordinator, clinician, privacy or clinical safety officer, operations owner, and IT support.</p><p>Why ownership matters: an escalation path with no owner is not an escalation path. Technology can draft or route, but a named human or accountable role must own safety-sensitive decisions and exceptions. Record handoff points and service measures so workload, backlog, and time to escalation are observable rather than hidden.</p>"
+    },
+    {
+      "heading": "Failure paths and degraded operation",
+      "body": "<p>Design failure behaviour explicitly. What happens when the care plan is stale, consent is missing, the assistant is unavailable, guidance updates conflict, or an urgent need appears? A safe degraded path detects the condition, pauses unsafe automation, routes the case to a controlled manual queue with visible ownership, uses an accessible alternative channel, logs the fallback, and escalates urgent cases.</p><p>Why degraded paths matter: a fallback that silently keeps throughput by skipping consent checks is not resilience; it is a new hazard. Test the failure path, define triggers and recovery, and connect the blueprint to a business or technical design change such as revised hours, added ownership, a freshness requirement, or an architecture control.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Aster's assistant drafts follow-up reminders. The product request says only 'send the patient a reminder'. The team maps the service to see what safe delivery requires.",
+    "steps": [
+      "Place the patient's action above the line of visibility: receiving a reminder and choosing a response or alternative channel.",
+      "Map backstage work: a coordinator verifies identity, consent, and care-plan provenance; the assistant drafts; a current approved guidance source supplies content; low confidence or conflict routes to a named coordinator or clinician.",
+      "Identify handoffs and supporting technology: the care plan, consent record, guidance source, assistant, accessibility channel, and audit log each need an owner and freshness expectation.",
+      "Design the degraded path: if guidance is stale or the assistant is unavailable, pause automated drafting, move the case to the standard manual coordinator queue with visible ownership, log the fallback, and escalate urgent needs.",
+      "Record how the artifact changes a design decision: add a named weekend escalation owner, require guidance freshness checks, and revise a 24-hour promise until staffing and guidance support it."
+    ],
+    "result": "Why this matters: a 'send message' feature is unsafe without verification, provenance, current guidance, and escalation. The blueprint changes the service promise, staffing, ownership, and technical controls, not just the interface."
+  },
+  "exercise": {
+    "guided": [
+      "Complete a happy-path blueprint from a supplied Aster service fragment with user actions, frontstage and backstage work, technology, and handoffs.",
+      "Label the line of visibility and name one role accountable for each handoff."
+    ],
+    "variation": [
+      "Inject stale guidance data and component unavailability into the blueprint; add detection, fallback, ownership, and accessible communication.",
+      "Add a service measure that exposes verification workload, backlog, or time to escalation."
+    ],
+    "transfer": [
+      "Deliver a selected-case service blueprint with frontstage and backstage work, socio-technical responsibilities, supporting technology, measures, and two failure paths.",
+      "Explain how the blueprint changes a business or technical design decision, such as a service promise, staffing, control, or architecture priority."
+    ]
+  },
+  "misconception": {
+    "claim": "A blueprint is a UX journey, and an architecture diagram is enough.",
+    "selfCheck": "Check for human work, handoffs, policy, data and control support, failure behaviour, accessible channels, and named accountability. If one is missing, the blueprint is incomplete."
+  },
+  "failureModes": [
+    {
+      "mode": "Invisible labour",
+      "signal": "The blueprint shows only the user-facing message or screen and omits coordinator verification, preparation, support, or rework.",
+      "response": "Add backstage work, workload measures, and staffing or capacity implications to the blueprint."
+    },
+    {
+      "mode": "Unowned escalation",
+      "signal": "A failure path says 'escalate' or 'contact support' without a named role, trigger, or response time.",
+      "response": "Assign an accountable role, define the trigger and channel, and test that the escalation actually reaches authority."
+    },
+    {
+      "mode": "Unsafe or inaccessible fallback",
+      "signal": "The degraded path bypasses consent or privacy checks, hides the outage, or uses only an inaccessible channel.",
+      "response": "Route to a controlled manual queue with verification, visible ownership, accessible alternatives, audit logging, and recovery."
+    },
+    {
+      "mode": "Automation accountability gap",
+      "signal": "The assistant drafts or sends while no human or role owns review, low-confidence handling, or final action.",
+      "response": "Bound automation to drafting or recommendation, require human approval for safety-sensitive actions, and name the accountable owner."
+    },
+    {
+      "mode": "Service promise unsupported by architecture or operations",
+      "signal": "The promise states a response time or coverage that guidance freshness, permissions, or weekend capacity cannot sustain.",
+      "response": "Change the design or revise the promise to what the socio-technical system can safely deliver, and record the decision."
+    }
+  ],
+  "evidenceOptions": {
+    "business": "Service blueprint with journey, workload, policy, ownership, service measures, and facilitated fallback evidence.",
+    "technical": "Socio-technical blueprint with data and control flow, permissions, monitoring, accessibility channel, and escalation test evidence."
+  },
+  "lab": {
+    "type": "service-blueprint",
+    "title": "Aster reminder service blueprint and degraded path",
+    "description": "Map the Aster follow-up reminder service from patient action through backstage work, roles, technology, and failure paths. Complete the decisions and artifact fields; blank or placeholder entries do not pass.",
+    "data": {
+      "scenario": "Aster wants a reminder service for patients after referral. The service must respect consent, use current approved guidance, keep a human accountable, and remain safe when data is stale or components are unavailable. All cases are fictional and synthetic.",
+      "artifact": "A service blueprint with lines of visibility, frontstage and backstage steps, handoffs, socio-technical roles, supporting technology, measures, and degraded escalation paths.",
+      "evidence": [
+        "Patient action: receives a follow-up reminder on an accessible channel and can respond or ask a question.",
+        "Coordinator backstage work: verifies identity, consent, and care-plan provenance before a message is drafted.",
+        "Assistant drafts reminder text; low confidence, conflict, missing consent, or stale guidance routes to a named coordinator or responsible clinician.",
+        "Guidance source updates periodically; a stale or unavailable guidance feed must block automated drafting.",
+        "Roles: patient or carer, coordinator on duty, responsible clinician, clinical safety officer, privacy officer, operations owner, IT on-call.",
+        "Current service promise draft says every patient gets a follow-up within 24 hours, but weekend coordinator cover and escalation ownership are unresolved.",
+        "Alternative channel is required for patients with low digital confidence or accessibility needs."
+      ],
+      "decisions": [
+        {
+          "id": "visible-layer",
+          "prompt": "What belongs above the line of visibility in the blueprint?",
+          "options": [
+            "Database schema and batch jobs",
+            "Patient or carer receiving a reminder and choosing a response channel or asking a question",
+            "Coordinator's behind-the-scenes provenance check only",
+            "Clinical safety officer's policy review"
+          ],
+          "expected": "Patient or carer receiving a reminder and choosing a response channel or asking a question",
+          "feedback": "Database jobs, backstage provenance checks, and policy review sit below or outside the visible interaction; the patient-facing action belongs above the line.",
+          "explanation": "Above the line of visibility are user actions and frontstage interactions; backstage verification and supporting systems sit below."
+        },
+        {
+          "id": "backstage-handoff",
+          "prompt": "Which backstage sequence best supports a safe reminder?",
+          "options": [
+            "Assistant drafts and sends directly; coordinator reviews only complaints",
+            "Coordinator verifies identity, consent, and care-plan provenance, then assistant drafts, current approved guidance is checked, and low confidence or conflict routes to a named coordinator or clinician",
+            "IT support sends the message from a spreadsheet",
+            "Clinician approves every routine reminder manually even when guidance is current"
+          ],
+          "expected": "Coordinator verifies identity, consent, and care-plan provenance, then assistant drafts, current approved guidance is checked, and low confidence or conflict routes to a named coordinator or clinician",
+          "feedback": "Direct send and spreadsheet sending skip verification and provenance; manual approval of every routine reminder ignores risk-based routing and does not fix missing ownership.",
+          "explanation": "The safe path combines verification, provenance, current guidance, bounded automation, and escalation of uncertainty to named roles."
+        },
+        {
+          "id": "escalation-owner",
+          "prompt": "Who should own escalation when the care plan is stale or consent is missing?",
+          "options": [
+            "No one; the message is sent with a disclaimer",
+            "A named coordinator on duty, with clinical escalation to the responsible clinician and a visible escalation log and backlog",
+            "The patient's carer, who must phone the clinic",
+            "The vendor's support inbox, which is not accountable for clinical content"
+          ],
+          "expected": "A named coordinator on duty, with clinical escalation to the responsible clinician and a visible escalation log and backlog",
+          "feedback": "A disclaimer does not create safety, shifting all escalation to a carer hides accountability, and a vendor inbox does not own clinical decisions.",
+          "explanation": "Escalation needs a named role with authority, a clinical route, and a visible log so urgent cases are not lost."
+        },
+        {
+          "id": "degraded-path",
+          "prompt": "What is the safest degraded path when the assistant or current guidance is unavailable?",
+          "options": [
+            "Send cached last drafts without review and hide the outage",
+            "Pause automated drafting, route cases to the standard manual coordinator queue with visible ownership, use an accessible alternative channel, log the fallback, and escalate urgent needs",
+            "Skip all reminders with no record or owner",
+            "Let any staff member bypass consent checks to keep throughput"
+          ],
+          "expected": "Pause automated drafting, route cases to the standard manual coordinator queue with visible ownership, use an accessible alternative channel, log the fallback, and escalate urgent needs",
+          "feedback": "Cached drafts and consent bypasses create safety and privacy harm; silently skipping reminders leaves urgent needs unmanaged without a record.",
+          "explanation": "A safe degraded path preserves essential service and accountability while preventing unsafe or unauthorised messages."
+        },
+        {
+          "id": "promise-mismatch",
+          "prompt": "The draft promise says 'every patient gets a follow-up within 24 hours', but weekend cover and escalation ownership are unresolved. What should the blueprint change?",
+          "options": [
+            "Keep the promise and add a disclaimer to the reminder",
+            "Change the service design or ownership, guidance freshness, weekend capacity, and escalation—or revise the promise to what the socio-technical system can safely sustain",
+            "Remove the escalation path to reduce workload",
+            "Let the assistant invent current guidance to fill gaps"
+          ],
+          "expected": "Change the service design or ownership, guidance freshness, weekend capacity, and escalation—or revise the promise to what the socio-technical system can safely sustain",
+          "feedback": "A disclaimer does not make an unkeepable promise safe; removing escalation or fabricating guidance creates new harm.",
+          "explanation": "Service promises must match the people, policy, technology, and escalation capacity that actually operate the service."
+        },
+        {
+          "id": "service-measures",
+          "prompt": "Which measures best make the blueprint's hidden work and failure paths visible?",
+          "options": [
+            "Only the number of reminders sent",
+            "Coordinator verification workload, time to escalation, backlog of unowned cases, stale-guidance blocks, and accessible-channel completion",
+            "Only model confidence scores",
+            "Only vendor uptime percentage"
+          ],
+          "expected": "Coordinator verification workload, time to escalation, backlog of unowned cases, stale-guidance blocks, and accessible-channel completion",
+          "feedback": "Message count and uptime can look healthy while verification burden, unresolved escalation, or inaccessible channels harm the service.",
+          "explanation": "Balanced service measures expose workload, equity, safety, and backlog rather than only visible activity."
+        }
+      ],
+      "fields": [
+        {
+          "id": "blueprint-layers",
+          "label": "Describe user actions, frontstage work, backstage work, supporting technology, handoffs, and the line of visibility.",
+          "minLength": 60,
+          "minWords": 10
+        },
+        {
+          "id": "roles-accountability",
+          "label": "Assign socio-technical roles and named accountability for verification, consent, guidance freshness, escalation, and support.",
+          "minLength": 50,
+          "minWords": 8
+        },
+        {
+          "id": "degraded-escalation-path",
+          "label": "Design at least one degraded path and escalation route with detection, fallback, owner, accessible channel, and recovery.",
+          "minLength": 60,
+          "minWords": 10
+        },
+        {
+          "id": "design-decision-change",
+          "label": "Explain how the blueprint evidence changes a business or technical design decision, promise, staffing, or architecture control.",
+          "minLength": 50,
+          "minWords": 8
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 75,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-301-17-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which list names the layers of a service blueprint?",
+        "explanation": "A service blueprint includes user actions, frontstage work, backstage work, supporting processes and technology, evidence, handoffs, and lines of visibility and interaction.",
+        "difficulty": "easy",
+        "concept": "service blueprint layers",
+        "options": [
+          {
+            "id": "a",
+            "text": "User actions, frontstage work, backstage work, supporting processes and technology, and evidence or physical cues, with handoffs and lines of visibility"
+          },
+          {
+            "id": "b",
+            "text": "Only wireframes and screen colours with a separate diagram of database tables and API endpoints, because the user experience and technical architecture together replace the need for backstage human work"
+          },
+          {
+            "id": "c",
+            "text": "Only database tables and API endpoints"
+          },
+          {
+            "id": "d",
+            "text": "Only the organisation chart and budget"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "ST-301-17-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "How does a full service blueprint differ from a user journey map?",
+        "explanation": "A journey map focuses mainly on the user's visible experience; a blueprint also shows backstage work, handoffs, supporting technology, measures, and failure or escalation paths.",
+        "difficulty": "easy",
+        "concept": "journey versus blueprint",
+        "options": [
+          {
+            "id": "a",
+            "text": "A journey map already includes all backstage work, policy, technology, and failure paths"
+          },
+          {
+            "id": "b",
+            "text": "A blueprint is only a marketing persona"
+          },
+          {
+            "id": "c",
+            "text": "A blueprint shows frontstage and backstage work, handoffs, supporting technology, measures, and failure or escalation paths; a journey map focuses mainly on the user's visible experience"
+          },
+          {
+            "id": "d",
+            "text": "They are identical and cannot be distinguished"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      },
+      {
+        "id": "ST-301-17-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "In Aster's reminder service, which item belongs backstage rather than above the line of visibility?",
+        "explanation": "The coordinator's consent and provenance verification is backstage work; the patient's visible reminder and response belong above the line.",
+        "difficulty": "medium",
+        "concept": "frontstage and backstage mapping",
+        "options": [
+          {
+            "id": "a",
+            "text": "The patient receives a reminder and chooses whether to respond or ask a question through the accessible channel shown on the screen"
+          },
+          {
+            "id": "b",
+            "text": "A coordinator verifies consent and care-plan provenance before a draft is sent"
+          },
+          {
+            "id": "c",
+            "text": "The carer reads the reminder on an accessible channel"
+          },
+          {
+            "id": "d",
+            "text": "The patient asks a question about the appointment"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      },
+      {
+        "id": "ST-301-17-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which escalation ownership is safest when a patient's care plan is stale or consent is missing?",
+        "explanation": "Escalation requires a named role with authority, a clinical route, and a visible log. Sending with no owner or relying on the vendor or patient hides accountability.",
+        "difficulty": "medium",
+        "concept": "escalation ownership",
+        "options": [
+          {
+            "id": "a",
+            "text": "No owner; send a generic reminder without checking consent or care-plan freshness, and rely on the patient to notice any problem and contact the clinic later"
+          },
+          {
+            "id": "b",
+            "text": "The patient must notice the problem and phone later"
+          },
+          {
+            "id": "c",
+            "text": "A named coordinator on duty owns escalation, with clinical review by the responsible clinician and a visible escalation log and backlog"
+          },
+          {
+            "id": "d",
+            "text": "The software vendor owns clinical decisions through a support inbox"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      },
+      {
+        "id": "ST-301-17-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "The assistant and current guidance feed are unavailable. Which degraded path is best?",
+        "explanation": "The safest degraded path pauses unsafe automation, routes to a controlled manual queue with visible ownership, keeps an accessible channel, logs the fallback, and escalates urgent needs.",
+        "difficulty": "medium",
+        "concept": "degraded path design",
+        "options": [
+          {
+            "id": "a",
+            "text": "Send cached drafts automatically and hide the outage"
+          },
+          {
+            "id": "b",
+            "text": "Skip all reminders with no record or owner"
+          },
+          {
+            "id": "c",
+            "text": "Allow any staff member to bypass consent checks to keep throughput"
+          },
+          {
+            "id": "d",
+            "text": "Pause automated drafting, route cases to the standard manual coordinator queue with visible ownership, use an accessible alternative channel, log the fallback, and escalate urgent needs"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ]
+      },
+      {
+        "id": "ST-301-17-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "A promise says 'every patient gets a follow-up within 24 hours', but guidance updates weekly, weekend coordinator cover is absent, and urgent cases have no escalation owner. Which response is best?",
+        "explanation": "The promise must match the socio-technical system. Change ownership, guidance freshness, weekend capacity, and escalation, or revise the promise to what can be safely sustained.",
+        "difficulty": "hard",
+        "concept": "service and architecture mismatch",
+        "options": [
+          {
+            "id": "a",
+            "text": "Keep the promise unchanged and add a disclaimer to the reminder reminding patients that weekend guidance and urgent escalation may differ from the weekday service"
+          },
+          {
+            "id": "b",
+            "text": "Remove the escalation path to reduce workload"
+          },
+          {
+            "id": "c",
+            "text": "Let the assistant invent current guidance to fill gaps"
+          },
+          {
+            "id": "d",
+            "text": "Change the socio-technical design or revise the promise to what ownership, guidance freshness, staffing, and escalation can actually sustain"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ]
+      },
+      {
+        "id": "ST-301-17-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "A service blueprint omits the coordinator's manual verification and shows only the patient-facing message and the app. What failure does this illustrate?",
+        "explanation": "Invisible labour and accountability gaps make the service appear simpler, cheaper, and safer than it is, hiding the human work that verification and escalation require.",
+        "difficulty": "medium",
+        "concept": "invisible labour and accountability",
+        "options": [
+          {
+            "id": "a",
+            "text": "Invisible labour and accountability gaps that make the service look cheaper and safer than it is"
+          },
+          {
+            "id": "b",
+            "text": "Complete socio-technical mapping with all frontstage and backstage roles visible, including coordinator verification work and named escalation ownership"
+          },
+          {
+            "id": "c",
+            "text": "A clear degraded path with named ownership"
+          },
+          {
+            "id": "d",
+            "text": "A blueprint that appropriately removes human work"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "ST-301-17-Q8",
+        "type": "multiple-choice",
+        "cognitiveLevel": "artifact",
+        "question": "Review this fallback: 'If the assistant is down, staff should use the old spreadsheet and skip consent checks so messages still go out.' What is the strongest finding?",
+        "explanation": "The fallback bypasses consent and privacy controls and lacks ownership, audit, and recovery. It should route to a controlled manual queue with verification, accessible alternatives, and escalation.",
+        "difficulty": "medium",
+        "concept": "unsafe fallback critique",
+        "options": [
+          {
+            "id": "a",
+            "text": "The fallback is safe because keeping message throughput high matters most during an outage, and staff using the old spreadsheet can skip consent checks as long as they mention it to a supervisor afterwards"
+          },
+          {
+            "id": "b",
+            "text": "The fallback bypasses safety and privacy controls and has no owner, audit, or communication plan; it should route to a controlled manual queue with verification and escalation"
+          },
+          {
+            "id": "c",
+            "text": "The fallback is fine because spreadsheets are easy to use"
+          },
+          {
+            "id": "d",
+            "text": "The fallback lacks only a nicer user interface"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      },
+      {
+        "id": "ST-301-17-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "How should blueprint evidence change a design decision?",
+        "explanation": "Blueprints are decision artifacts. By exposing unowned handoffs, invisible workload, unsafe fallbacks, and accessibility gaps, they can change service promises, staffing, controls, and architecture priorities.",
+        "difficulty": "medium",
+        "concept": "blueprint evidence changing design",
+        "options": [
+          {
+            "id": "a",
+            "text": "It should only confirm the original roadmap and never change scope, ownership, staffing, service promises, or architecture priorities because blueprints are documentation after design"
+          },
+          {
+            "id": "b",
+            "text": "It should replace the need for user research"
+          },
+          {
+            "id": "c",
+            "text": "It should be filed without affecting service promises or architecture"
+          },
+          {
+            "id": "d",
+            "text": "It can reveal unowned handoffs, unsafe fallbacks, or hidden workload that should change service promises, staffing, technology controls, or architecture priorities"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S9",
+      "title": "Mary Jo Bitner, Amy L. Ostrom, and Felicia N. Morgan, “Service Blueprinting: A Practical Technique for Service Innovation,” California Management Review 50(3) (2008)"
+    },
+    {
+      "id": "S17",
+      "title": "Eric L. Trist and Kenneth W. Bamforth, “Some Social and Psychological Consequences of the Longwall Method of Coal-Getting,” Human Relations 4(1) (1951)"
+    },
+    {
+      "id": "S8",
+      "title": "Nancy G. Leveson, Engineering a Safer World: Systems Thinking Applied to Safety (MIT Press, 2011)"
+    }
+  ],
+  "casePacks": [
+    "northstar",
+    "aster",
+    "meridian"
+  ]
+}

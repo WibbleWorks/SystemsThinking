@@ -1,0 +1,389 @@
+{
+  "id": "ST-401-20",
+  "number": 20,
+  "level": "401",
+  "title": "Metrics, Leading Indicators, and Feedback Governance",
+  "subtitle": "Design outcome, leading, and guardrail measures with named owners, limits, and trigger-linked action",
+  "estimatedMinutes": 40,
+  "difficulty": "expert",
+  "prerequisites": ["ST-401-19"],
+  "outcomes": [
+    "Define an outcome metric, leading indicator, and guardrail for one design.",
+    "Specify source, owner, frequency, limitations, and a trigger-linked action for each.",
+    "Diagnose how a metric could change behaviour or displace harm."
+  ],
+  "concepts": [
+    "outcome metric",
+    "leading indicator",
+    "guardrail metric",
+    "feedback governance",
+    "trigger-linked action",
+    "Goodhart-style gaming",
+    "data provenance"
+  ],
+  "openingExample": "Meridian’s average resolution speed improves while rework and unfair exception handling rise. The dashboard reports success because the metric and its governance reward the wrong behaviour: agents close requests quickly, reopened work moves outside the headline number, and small-business exceptions are denied more often. The problem is not a shortage of dashboards; it is a poorly chosen target without guardrails or an owner able to act.",
+  "businessLens": "Lagging outcomes show results after the fact; leading indicators may provide earlier warning; guardrails constrain harm and displacement. Governance assigns who interprets signals, who owns the data definition, and who has authority to change policy or workflow when a trigger fires.",
+  "technicalLens": "Metric quality depends on event definitions, provenance, identity, deduplication, sampling, freshness, and missing data. More telemetry does not repair a poorly chosen target: a precise dashboard can still measure the wrong event or hide the population that bears the cost.",
+  "content": [
+    {
+      "heading": "Outcome, leading, and guardrail metrics",
+      "body": "<p>An <strong>outcome metric</strong> states the result the service is trying to produce, such as requests resolved correctly within policy. A <strong>leading indicator</strong> is a candidate earlier signal that may predict that outcome, such as evidence completeness at first review. A <strong>guardrail metric</strong> constrains harm or displacement, such as rework rate, speed, fairness gap, privacy incidents, or support burden.</p><p>Leading indicators are hypotheses, not proof of causation. Pair each candidate leading indicator with the outcome it is supposed to predict, the mechanism linking them, and evidence that the relationship holds across cases and over time. If the evidence is absent, treat it as a candidate and test it rather than presenting it as a validated early-warning system.</p>"
+    },
+    {
+      "heading": "Governance cards and trigger-linked action",
+      "body": "<p>Every metric needs a governance card: definition, source system, accountable owner, review cadence, known limitations, trigger threshold, and the action that follows a breach. A named owner must have authority to interpret the signal and change policy, workflow, or the metric set.</p><ul><li><strong>Source and provenance:</strong> where the event comes from and how it is transformed.</li><li><strong>Owner:</strong> the role accountable for interpretation and response, not a shared inbox.</li><li><strong>Cadence and freshness:</strong> how often the signal updates and how stale it may be before decisions are unsafe.</li><li><strong>Limitation:</strong> who or what may be missing, miscounted, or misclassified.</li><li><strong>Trigger and action:</strong> the observable condition, duration, responder, and required change.</li></ul><p>An alert without an owner or action creates alert fatigue and is not governance.</p>"
+    },
+    {
+      "heading": "Metrics change behaviour and can displace harm",
+      "body": "<p>People respond to what is measured, recognised, and enforced. A speed target can encourage premature closure, reopening work later so the headline looks better, or rejecting complex cases to protect the average. This is often described as Goodhart-style gaming: when a measure becomes a target, behaviour optimises the measure rather than the outcome.</p><p>Look for displacement: rework moved to another queue, burden shifted to customers or support staff, or harm concentrated in an averaged-away group. Average performance can hide inequity. Metrics can also become surveillance if individual-level data is collected without necessity, consent, or safeguards, so define the minimum data needed and who may view it.</p>"
+    },
+    {
+      "heading": "Data quality, provenance, and limitations",
+      "body": "<p>Before interpreting a metric, inspect event definitions, identity, deduplication, sampling, freshness, and missingness. Reopened requests may not link to the original request ID; a shared inbox may create duplicate records; a nightly snapshot may lag an operational change. If these gaps are invisible, a dashboard can confidently report the wrong thing.</p><p>State limitations alongside the number and report missing data instead of dropping it silently. Data-quality checks belong in the metric specification, and a material data-quality failure should itself have a trigger and owner.</p>"
+    },
+    {
+      "heading": "Testing a leading indicator and reviewing the metric set",
+      "body": "<p>To test whether a leading indicator has supporting evidence, compare it prospectively with the later outcome across relevant cohorts, examine lag and alternative explanations, and look for disconfirming cases. A correlation observed once, or a plausible story, is not enough to claim causation or universal validity.</p><p>Review the metric set when behaviour changes, when a guardrail breach reveals displacement, or when the population or workflow shifts. The owner should record what was learned, what changed, and what evidence would reverse the decision.</p>"
+    }
+  ],
+  "workedExample": {
+    "scenario": "Meridian’s request-resolution dashboard reports faster average resolution, but the rework rate, exception-denial gap for small-business customers, and missing evidence at first review have worsened. Leadership asks for a credible metric and governance redesign.",
+    "steps": [
+      "Separate the metric tree: the lagging outcome is requests resolved correctly within policy; the candidate leading indicator is evidence completeness at first review; guardrails are speed, rework rate, fairness gap, and support burden.",
+      "Attach a governance card to each metric with definition, source, named owner, cadence, limitation, trigger, and action. For example, evidence completeness comes from the case record at first review, owned by the operations quality lead, reviewed weekly, and limited by cases that arrive without structured evidence.",
+      "Inspect data quality: verify that reopened requests link to the original request ID, deduplicate shared-inbox records, and report missing classifications rather than excluding them.",
+      "Set a trigger and action: if rework exceeds 12% or the small-business fairness gap exceeds 4 percentage points for two consecutive weeks, the named operations owner pauses the speed target, audits a sample, and documents a policy or workflow change within five business days.",
+      "Test the leading relationship before treating evidence completeness as causal: track completeness and later correct resolution across cohorts, check lag and confounders, and record disconfirming cases."
+    ],
+    "result": "The redesigned metric set reports correct outcomes with harm guardrails, assigns authority to act, and treats the leading indicator as a testable hypothesis. A guardrail breach triggers investigation and action instead of a celebratory speed dashboard."
+  },
+  "exercise": {
+    "guided": [
+      "Classify supplied metrics for a Meridian service as outcome, leading, or guardrail, and state one limitation for each.",
+      "Draft a governance card for one metric with source, owner, cadence, limitation, trigger, and action."
+    ],
+    "variation": [
+      "Show how a team could game one supplied metric, then redesign the metric set and governance so the behaviour is detected or less rewarding.",
+      "Add a data-quality failure to the scenario, such as duplicated inbox records or stale outcomes, and revise the interpretation and owner response."
+    ],
+    "transfer": [
+      "Deliver a metric tree and governance cards for your selected case pack. Include outcome, candidate leading indicator, guardrails, source, owner, cadence, limitation, trigger, action, and a plan to test the leading relationship.",
+      "Ask a reviewer to identify which alert would fail without an owner or action and what behaviour your metric set might accidentally reward."
+    ]
+  },
+  "misconception": {
+    "claim": "More metrics are always better, and a leading indicator proves causation once it correlates with an outcome.",
+    "selfCheck": "Check the behaviour each metric induces, the burden of collecting it, and the evidence for its predictive relationship. If you cannot name the mechanism, test, and disconfirming evidence for a leading indicator, call it a candidate rather than proof."
+  },
+  "failureModes": [
+    {
+      "mode": "Vanity metrics and target gaming",
+      "signal": "Headline speed or closure counts improve while rework, reopenings, or exceptions move outside the reported number.",
+      "response": "Redefine the outcome, add guardrails for rework and displacement, audit reopenings, and change the incentive or decision rule that rewards the gaming."
+    },
+    {
+      "mode": "Alerts without authority or action",
+      "signal": "Breach notifications go to a shared inbox or dashboard with no named owner, threshold duration, or required response.",
+      "response": "Assign a named owner with authority, define a trigger-linked action and deadline, and remove alerts that nobody can act on."
+    },
+    {
+      "mode": "Stale, duplicated, or manipulated data",
+      "signal": "Reopened cases are unlinked, shared inboxes create duplicate records, or missing categories are silently excluded.",
+      "response": "Reconcile event definitions and identity, deduplicate, track freshness and missingness, and add a data-quality trigger and owner."
+    },
+    {
+      "mode": "Averaged inequity and surveillance",
+      "signal": "Aggregate results look stable while a subgroup’s denial or delay rate rises; individual-level monitoring expands without a stated purpose.",
+      "response": "Report disaggregated guardrails for affected groups, define minimum necessary data and access controls, and review for unequal burden and privacy harm."
+    }
+  ],
+  "lab": {
+    "type": "metrics-governance",
+    "title": "Design Meridian’s metric tree and governance cards",
+    "description": "Build a balanced metric set, reconcile the illustrative data, define trigger-linked actions, and diagnose how the metric could change behaviour or hide harm.",
+    "data": {
+      "scenario": "Meridian reports that average resolution speed improved from 6.0 to 4.8 hours for an illustrative 1,200 requests per month, while rework rose from 8% to 14%, evidence completeness at first review fell from 72% to 58%, and the exception-denial rate is 9% for small-business customers versus 3% for large-business customers. Reopened requests are not linked to their original request ID and some shared-inbox items are duplicated.",
+      "artifact": "Metric tree, governance cards with source/owner/cadence/limitation/trigger/action, data-quality diagnosis, and behavioural risk review.",
+      "evidence": [
+        "Illustrative monthly volume: 1,200 requests.",
+        "Average resolution speed improved from 6.0 to 4.8 hours.",
+        "Rework rate rose from 8% to 14% of requests.",
+        "Evidence completeness at first review fell from 72% to 58%.",
+        "Exception-denial rate is 9% for small-business customers and 3% for large-business customers.",
+        "Reopened requests lack the original request ID, and shared-inbox records can duplicate the same request."
+      ],
+      "decisions": [
+        {
+          "id": "balancedMetricSet",
+          "prompt": "Which metric set is best balanced for Meridian?",
+          "options": [
+            "Average resolution time only, because it is the headline lagging outcome.",
+            "Requests resolved correctly within policy as the outcome, evidence completeness at first review as a candidate leading indicator, and speed, rework, fairness gap, and support burden as guardrails.",
+            "Number of dashboards and alert volume, because more telemetry improves control.",
+            "Staff login rate and ticket closure count, because they are easy to collect."
+          ],
+          "expected": "Requests resolved correctly within policy as the outcome, evidence completeness at first review as a candidate leading indicator, and speed, rework, fairness gap, and support burden as guardrails.",
+          "feedback": "Single speed targets invite premature closure; dashboard volume and login counts measure activity rather than correct resolution or harm.",
+          "explanation": "A balanced set combines a correct-outcome measure with a candidate early signal and guardrails that make displacement and inequity visible."
+        },
+        {
+          "id": "triggerAction",
+          "prompt": "Which trigger-and-action pair gives Meridian usable feedback governance?",
+          "options": [
+            "When rework exceeds 12% or the small-business fairness gap exceeds 4 percentage points for two consecutive weeks, the named operations owner pauses the speed target, audits a sample, and documents the policy or workflow change within five business days.",
+            "Email the dashboard to all managers every month and ask them to pay attention.",
+            "Automatically close open exceptions when the fairness alert fires so the queue looks balanced.",
+            "Wait for the quarterly review and only then ask whether the numbers look unusual."
+          ],
+          "expected": "When rework exceeds 12% or the small-business fairness gap exceeds 4 percentage points for two consecutive weeks, the named operations owner pauses the speed target, audits a sample, and documents the policy or workflow change within five business days.",
+          "feedback": "Generic distribution, closing exceptions, and waiting for a quarterly review lack a named owner, threshold, and authority-linked action.",
+          "explanation": "The trigger specifies the condition, duration, accountable role, and required response, so a guardrail breach changes behaviour."
+        },
+        {
+          "id": "dataQuality",
+          "prompt": "Reopened requests are not linked to the original request ID and shared-inbox items can duplicate the same request. What is the best response before trusting the dashboard?",
+          "options": [
+            "Ignore the issue because the average speed metric is unaffected by definitional details.",
+            "Reconcile event definitions and request identity, deduplicate records, report missing or unclassified cases, and add a data-quality trigger and owner before interpreting outcomes.",
+            "Add more telemetry from every inbox and staff device so the dataset is larger.",
+            "Exclude small-business exceptions from the dashboard because they complicate the average."
+          ],
+          "expected": "Reconcile event definitions and request identity, deduplicate records, report missing or unclassified cases, and add a data-quality trigger and owner before interpreting outcomes.",
+          "feedback": "Ignoring identity and duplication understates rework and equity gaps; more telemetry or excluding a group hides the problem.",
+          "explanation": "Data quality is part of the metric definition: linkage, deduplication, missingness, and provenance must be repaired and governed."
+        },
+        {
+          "id": "gamingBehaviour",
+          "prompt": "A team marks requests resolved at first response and reopens them later so the speed target looks strong. Which redesign best addresses the behaviour?",
+          "options": [
+            "Keep the speed target and add a reminder to staff to be honest.",
+            "Remove all measurement and rely on team judgment.",
+            "Redefine resolution using verified correct outcome, link reopenings to the original request, keep speed as a guardrail rather than the sole target, and review the incentive with the accountable owner.",
+            "Add a second speed target with a shorter deadline to force accuracy."
+          ],
+          "expected": "Redefine resolution using verified correct outcome, link reopenings to the original request, keep speed as a guardrail rather than the sole target, and review the incentive with the accountable owner.",
+          "feedback": "Reminders do not change the incentive; removing measurement loses feedback; another speed target intensifies the same displacement.",
+          "explanation": "The gaming is a design flaw. Fix the outcome definition, make reopening visible, and align incentives and authority so speed cannot be optimised by hiding work."
+        }
+      ],
+      "calculations": [
+        {
+          "id": "reworkIncreaseCases",
+          "label": "Additional rework cases per month from the rise in rework rate (1,200 × (14% − 8%))",
+          "answer": 72,
+          "tolerance": 0,
+          "unit": "rework cases per month"
+        },
+        {
+          "id": "incompleteAtFirstReview",
+          "label": "Requests per month missing complete evidence at first review (1,200 × (100% − 58%))",
+          "answer": 504,
+          "tolerance": 0,
+          "unit": "requests per month"
+        },
+        {
+          "id": "fairnessGap",
+          "label": "Fairness gap between small-business and large-business exception-denial rates (9% − 3%)",
+          "answer": 6,
+          "tolerance": 0,
+          "unit": "percentage points"
+        }
+      ],
+      "fields": [
+        {
+          "id": "metricTree",
+          "label": "Metric tree: define the outcome, candidate leading indicator, and at least two guardrails with event definitions",
+          "minLength": 50,
+          "minWords": 8
+        },
+        {
+          "id": "governanceCards",
+          "label": "Governance cards: for each metric state source, owner, cadence, limitation, trigger, and action",
+          "minLength": 60,
+          "minWords": 9
+        },
+        {
+          "id": "behaviouralRiskReview",
+          "label": "Behavioural risk review: explain how the metric could be gamed or displace harm, including subgroup effects, and how the design mitigates it",
+          "minLength": 50,
+          "minWords": 8
+        },
+        {
+          "id": "leadingEvidenceTest",
+          "label": "Leading-indicator test: state the predictive hypothesis, comparison, lag, confounders, and disconfirming evidence you would examine",
+          "minLength": 50,
+          "minWords": 8
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "passingScore": 80,
+    "sampleSize": 5,
+    "questions": [
+      {
+        "id": "ST-401-20-Q1",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "Which statement correctly distinguishes lagging outcomes, leading indicators, and guardrails?",
+        "explanation": "Lagging outcomes show results after the fact, leading indicators may provide earlier warning as testable hypotheses, and guardrails constrain harm or displacement.",
+        "difficulty": "easy",
+        "concept": "metric types",
+        "options": [
+          { "id": "a", "text": "Leading indicators report final outcomes after the quarter, lagging metrics predict them, and guardrails are bonus targets" },
+          { "id": "b", "text": "All three are synonyms for key performance indicators and differ only in how they are displayed" },
+          { "id": "c", "text": "Lagging outcomes show results after the fact, leading indicators may provide earlier warning as testable hypotheses, and guardrails constrain harm or displacement" },
+          { "id": "d", "text": "Guardrails are chosen because they always improve fastest, and leading indicators prove causation immediately" }
+        ],
+        "correctOptionIds": ["c"]
+      },
+      {
+        "id": "ST-401-20-Q2",
+        "type": "multiple-choice",
+        "cognitiveLevel": "recall",
+        "question": "What makes a metric governance owner meaningful?",
+        "explanation": "An owner is a named role with authority to interpret the signal and change policy or workflow when a trigger fires; a shared inbox or passive viewer is not governance.",
+        "difficulty": "easy",
+        "concept": "governance owner",
+        "options": [
+          { "id": "a", "text": "A shared inbox that receives all metric alerts so anyone can look at them" },
+          { "id": "b", "text": "A named role with authority to interpret the signal and change policy or workflow when a trigger fires" },
+          { "id": "c", "text": "The team that built the dashboard, regardless of which decisions the metric affects" },
+          { "id": "d", "text": "A committee that meets annually to approve the dashboard layout" }
+        ],
+        "correctOptionIds": ["b"]
+      },
+      {
+        "id": "ST-401-20-Q3",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Meridian wants a balanced metric set for request resolution. Which set best fits the design?",
+        "explanation": "The set pairs a lagging outcome with a candidate leading indicator and guardrails for speed, rework, and fairness, unlike a single speed target or activity counts.",
+        "difficulty": "medium",
+        "concept": "balanced metric set",
+        "options": [
+          { "id": "a", "text": "Average resolution time as the sole target, with a monthly dashboard screenshot" },
+          { "id": "b", "text": "Number of alerts and dashboard views as the outcome, with staff logins as the guardrail" },
+          { "id": "c", "text": "Exception volume only, because exceptions are easy to count" },
+          { "id": "d", "text": "Requests resolved correctly within policy as the outcome, evidence completeness at first review as a candidate leading indicator, and speed, rework, and fairness gap as guardrails" }
+        ],
+        "correctOptionIds": ["d"]
+      },
+      {
+        "id": "ST-401-20-Q4",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "Which trigger-and-action pair best defines feedback governance for a rework guardrail?",
+        "explanation": "A usable trigger names a threshold and duration, a role with authority, and a concrete action; a dashboard email or auto-closing exceptions does not.",
+        "difficulty": "medium",
+        "concept": "trigger and action",
+        "options": [
+          { "id": "a", "text": "If rework exceeds 12% for two consecutive weeks, the named operations owner pauses the speed target, audits a sample, and documents a policy or workflow change within five business days" },
+          { "id": "b", "text": "If rework rises at all, send the dashboard to all managers with a note to monitor it" },
+          { "id": "c", "text": "If rework rises, automatically close open exceptions so the queue looks smaller" },
+          { "id": "d", "text": "If rework is discussed in the quarterly review, form a working group to consider a future threshold" }
+        ],
+        "correctOptionIds": ["a"]
+      },
+      {
+        "id": "ST-401-20-Q5",
+        "type": "multiple-choice",
+        "cognitiveLevel": "application",
+        "question": "A dashboard shows rework falling, but reopened requests are not linked to their original request ID and a nightly snapshot misses same-day closures. What is the best diagnosis?",
+        "explanation": "Unlinked reopens and stale snapshots are identity, definition, and freshness limitations that can understate rework; reconcile and report before interpreting the trend.",
+        "difficulty": "medium",
+        "concept": "data-quality limitation",
+        "options": [
+          { "id": "a", "text": "The metric is valid because dashboards are automated and therefore objective" },
+          { "id": "b", "text": "Event identity, linkage, and freshness are compromised, so rework is likely understated; reconcile definitions and linkage, report missingness, and add a data-quality owner before acting on the trend" },
+          { "id": "c", "text": "The solution is to collect more telemetry from every staff device to increase sample size" },
+          { "id": "d", "text": "Rework should be removed from the metric set because it is hard to measure" }
+        ],
+        "correctOptionIds": ["b"]
+      },
+      {
+        "id": "ST-401-20-Q6",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Agents at Meridian close requests quickly to meet a speed target and reopen them later as new requests. Rework rises in a separate queue and customers wait longer overall. Which interpretation is best?",
+        "explanation": "The metric has induced displacement: work moves to a less visible queue while the target appears met, so the definition, guardrails, and incentive need redesign.",
+        "difficulty": "hard",
+        "concept": "metric-induced behaviour",
+        "options": [
+          { "id": "a", "text": "The trend proves agents are faster, so the target should be tightened further" },
+          { "id": "b", "text": "The trend is random variation and does not require a governance response" },
+          { "id": "c", "text": "The metric is rewarding premature closure and displaced rework; link reopened work to the original request, add a correct-outcome measure and rework guardrail, and review the incentive with the owner" },
+          { "id": "d", "text": "The correct response is to hide the rework queue from agents so they focus on speed" }
+        ],
+        "correctOptionIds": ["c"]
+      },
+      {
+        "id": "ST-401-20-Q7",
+        "type": "multiple-choice",
+        "cognitiveLevel": "failure",
+        "question": "Which pattern is the clearest example of Goodhart-style target gaming?",
+        "explanation": "Goodhart-style gaming occurs when optimising a target displaces the real outcome, such as closing cases without resolving them or denying exceptions to protect an average.",
+        "difficulty": "medium",
+        "concept": "Goodhart-style gaming",
+        "options": [
+          { "id": "a", "text": "A team reviews a data-quality limitation and reports missing cases alongside the metric" },
+          { "id": "b", "text": "An owner pauses a target after a guardrail breach and audits a sample" },
+          { "id": "c", "text": "A leading indicator is tested against later outcomes across cohorts before use" },
+          { "id": "d", "text": "Staff close requests without resolving them or deny difficult exceptions to meet a target while the underlying outcome worsens" }
+        ],
+        "correctOptionIds": ["d"]
+      },
+      {
+        "id": "ST-401-20-Q8",
+        "type": "multi-select",
+        "cognitiveLevel": "artifact",
+        "question": "Review this alert inventory: (1) “Rework alert: routed to a shared inbox with no named owner; action says review dashboard later.” (2) “Fairness alert: breach notification has no trigger-linked action or authority.” (3) “Rework alert records event definition and data owner.” (4) “Fairness alert lists the weekly review calendar entry.” Which two findings are the most serious governance gaps?",
+        "explanation": "The first two alerts lack the owner and trigger-linked action required for governance; recording a definition or a calendar entry does not close those gaps.",
+        "difficulty": "medium",
+        "concept": "alert governance critique",
+        "options": [
+          { "id": "a", "text": "The rework alert has no named owner and no concrete action" },
+          { "id": "b", "text": "The fairness alert has no trigger-linked action or authority to respond" },
+          { "id": "c", "text": "The rework alert records its event definition and data owner" },
+          { "id": "d", "text": "The fairness alert appears in a weekly review calendar" }
+        ],
+        "correctOptionIds": ["a", "b"]
+      },
+      {
+        "id": "ST-401-20-Q9",
+        "type": "multiple-choice",
+        "cognitiveLevel": "analysis",
+        "question": "Meridian wants to treat “evidence completeness at first review” as a leading indicator of correct resolution. Which evidence test is most appropriate?",
+        "explanation": "A leading indicator is a hypothesis: test it prospectively against later outcomes across cohorts, examine lag and confounders, and look for disconfirming cases before claiming causation.",
+        "difficulty": "hard",
+        "concept": "leading-indicator evidence",
+        "options": [
+          { "id": "a", "text": "Track completeness and later correct resolution prospectively across cohorts, examine lag, confounders, missingness, and disconfirming cases before treating the relationship as causal" },
+          { "id": "b", "text": "Observe that completeness and resolution both rose in one month and conclude the leading indicator is proven" },
+          { "id": "c", "text": "Ask managers whether completeness feels like a good early warning and adopt it if they agree" },
+          { "id": "d", "text": "Replace the outcome metric with completeness so the dashboard has fewer columns" }
+        ],
+        "correctOptionIds": ["a"]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Donella H. Meadows, *Thinking in Systems: A Primer* (Chelsea Green, 2008)"
+    },
+    {
+      "id": "S8",
+      "title": "Nancy G. Leveson, *Engineering a Safer World: Systems Thinking Applied to Safety* (MIT Press, 2011)"
+    },
+    {
+      "id": "S13",
+      "title": "Andy Neely, “The Evolution of Performance Measurement Research,” *International Journal of Operations & Production Management* 25(12) (2005)"
+    }
+  ],
+  "evidenceOptions": {
+    "business": "Metric tree, incentive and behavioural risk analysis, governance charter, and trigger-linked action register.",
+    "technical": "Dashboard and telemetry specification with event definitions, data-quality tests, guardrails, provenance, and alert-runbook links."
+  },
+  "casePacks": ["northstar", "aster", "meridian"]
+}
