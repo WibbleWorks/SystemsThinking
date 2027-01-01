@@ -1,5 +1,7 @@
 # Systems Thinking & Design
 
+**Project knowledge wiki:** [`wiki/index.md`](wiki/index.md) — compiled architecture and domain context.
+
 A self-contained curriculum and static interactive course for **30 lessons across 101–PhD**, serving mixed business and technical learners.
 
 > **Status:** Interactive course implemented and validated at the technical level. Human release gates from the curriculum blueprint remain open and are not claimed; see [`docs/RELEASE_GATE.md`](docs/RELEASE_GATE.md).
